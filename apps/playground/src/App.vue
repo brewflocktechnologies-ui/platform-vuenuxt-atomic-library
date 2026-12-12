@@ -21,10 +21,15 @@ const title = 'Platform UI playground'
       <section class="space-y-2">
         <h2 class="text-sm text-muted">PButton (kit)</h2>
         <div class="flex gap-2">
-          <PButton color="primary" icon="i-lucide-send">Primary</PButton>
+          <PButton data-testid="kit-button" color="primary" icon="i-lucide-send">Primary</PButton>
           <PButton color="neutral" variant="outline">Outline</PButton>
           <PButton color="error" variant="soft" loading>Loading</PButton>
         </div>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-sm text-muted">Chat tokens as Tailwind utilities</h2>
+        <div data-testid="owner-ai" class="size-6 rounded-sm bg-owner-ai" />
       </section>
 
       <UInput placeholder="Search" icon="i-lucide-search" />

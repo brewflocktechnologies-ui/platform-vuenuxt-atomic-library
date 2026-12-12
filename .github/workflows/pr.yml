@@ -221,6 +221,79 @@ jobs:
           path: apps/storybook/storybook-static
       - run: pnpm --filter storybook exec playwright test tests/theme.spec.ts tests/contrast-rendered.spec.ts
 
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Package files are correct (exports, types, ESM only)
+        run: pnpm check:packages
+
+  bundle-size:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Kit JavaScript stays under 60 KB gzip (Vue, Nuxt UI and tokens excluded)
+        run: pnpm size
+
+  api-report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: The committed API report matches the build
+        run: pnpm api:check
+      - name: A breaking API change needs a major changeset
+        if: github.event_name == 'pull_request'
+        run: node scripts/api-report.mjs --breaking origin/${{ github.base_ref }}
+
+  pack-playground:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest and the newest Nuxt UI the kit supports (peer range ^4.13).
+        nuxt-ui: ['4.13.0', 'latest']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Install the packed packages in a clean app, build it and run it in a browser
+        run: node scripts/pack-consumer.mjs --nuxt-ui ${{ matrix.nuxt-ui }}
+
   # Reserved gate names (enabled in later steps so branch protection is set once):
   tokens:
     runs-on: ubuntu-latest
@@ -262,18 +335,6 @@ jobs:
     if: false
     runs-on: ubuntu-latest
     steps: [{ run: echo "Step 04" }]
-  bundle-size:
-    if: false
-    runs-on: ubuntu-latest
-    steps: [{ run: echo "Step 06" }]
-  api-report:
-    if: false
-    runs-on: ubuntu-latest
-    steps: [{ run: echo "Step 06" }]
-  pack-playground:
-    if: false
-    runs-on: ubuntu-latest
-    steps: [{ run: echo "Step 06" }]
   docs:
     if: false
     runs-on: ubuntu-latest

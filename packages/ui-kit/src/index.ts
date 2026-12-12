@@ -1,3 +1,5 @@
 export { PREFIX } from './constants'
 export { PButton } from './atoms/Button'
+export { components, type ComponentName } from './components'
+export { PlatformUI, platformUiOptionsKey, type PlatformUIOptions } from './plugin'
 export * from './theme'

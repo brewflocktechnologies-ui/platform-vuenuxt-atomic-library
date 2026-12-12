@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "packageRules": [
+    {
+      "description": "A Nuxt UI release needs the parity and visual tests before the kit takes it.",
+      "matchPackageNames": ["@nuxt/ui"],
+      "labels": ["nuxt-ui-upgrade"],
+      "groupName": "Nuxt UI"
+    }
+  ]
+}

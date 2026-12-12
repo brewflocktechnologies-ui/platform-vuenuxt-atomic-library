@@ -1,0 +1,9 @@
+[
+  {
+    "name": "PButton",
+    "layer": "atom",
+    "lifecycle": "beta",
+    "wraps": "UButton",
+    "description": "A button. Same props, slots and events as Nuxt UI's UButton."
+  }
+]

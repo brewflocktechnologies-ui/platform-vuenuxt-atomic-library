@@ -1,0 +1,13 @@
+/*
+  Kit CSS. It contains only the kit's own additions and the design tokens (including the chat token
+  aliases). It does NOT contain Tailwind or Nuxt UI CSS: the app generates those, so there is one copy.
+
+  Use it after Tailwind and Nuxt UI in the app's main CSS:
+
+    @import 'tailwindcss';
+    @import '@nuxt/ui';
+    @import '@brewflocktechnologies-ui/ui-kit/style.css';
+    @source '../node_modules/@brewflocktechnologies-ui/ui-kit/dist';
+*/
+@import '@brewflocktechnologies-ui/ui-tokens/tokens.css';
+@import '@brewflocktechnologies-ui/ui-tokens/tailwind.css';

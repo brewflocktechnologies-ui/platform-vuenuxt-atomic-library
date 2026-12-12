@@ -1,0 +1,45 @@
+{
+  "package": "@brewflocktechnologies-ui/ui-kit",
+  "exports": {
+    ".": {
+      "allowedPrimaryPalettes": "readonly [\"green\", \"orange\", \"emerald\", \"teal\", \"cyan\", \"sky\", \"indigo\", \"violet\", \"purple\", \"fuchsia\", \"pink\", \"slate\", \"gray\", \"zinc\", \"neutral\", \"stone\", \"mauve\", \"olive\", \"mist\", \"taupe\"]",
+      "applyDensity": "(value: Density, target?: HTMLElement, persist?: boolean) => void",
+      "applyFavicon": "(url: string, doc?: Document) => void",
+      "applyTenantTheme": "(seed: TenantSeed, root?: HTMLElement) => SeedResult",
+      "basePrimaryPalette": "\"green\"",
+      "BrandingCheck": "type BrandingCheck",
+      "clearTenantTheme": "(root?: HTMLElement) => void",
+      "ComponentName": "type \"PButton\"",
+      "components": "{ readonly PButton: typeof PButton; }",
+      "Density": "type Density",
+      "FAVICON_LIMITS": "{ readonly formats: readonly [\"image/svg+xml\", \"image/png\", \"image/x-icon\", \"image/vnd.microsoft.icon\"]; readonly maxBytes: number; }",
+      "LOGO_LIMITS": "{ readonly formats: readonly [\"image/svg+xml\", \"image/png\", \"image/webp\"]; readonly maxBytes: number; }",
+      "PButton": "typeof UButton",
+      "PlatformUI": "Plugin<[PlatformUIOptions?]>",
+      "PlatformUIOptions": "type PlatformUIOptions",
+      "platformUiOptionsKey": "InjectionKey<Required<Omit<PlatformUIOptions, 'registerComponents'>>>",
+      "PREFIX": "\"P\"",
+      "readCachedTheme": "() => CachedTheme",
+      "sampleSeeds": "readonly string[]",
+      "STORAGE_KEYS": "{ readonly theme: \"p-theme\"; readonly density: \"p-density\"; /** Same key and values as Nuxt UI's own colour mode (`useDark` from VueUse): dark, light or auto. */ readonly mode: \"vueuse-color-scheme\"; }",
+      "TenantBranding": "type TenantBranding",
+      "TenantSeed": "type TenantSeed",
+      "themeBootstrapScript": "string",
+      "ThemeModePreference": "type ThemeModePreference",
+      "useDensity": "() => { density: Ref<Density, Density>; set: (value: Density, target?: HTMLElement) => void; }",
+      "useTenantTheme": "() => { primary: Ref<string, string>; apply: (seed: TenantSeed) => SeedResult; clear: () => void; }",
+      "useThemeMode": "() => { preference: Ref<BasicColorSchema, BasicColorSchema>; resolved: ComputedRef<BasicColorMode>; }",
+      "validateBrandingFile": "(file: { type: string; size: number; }, limits: { formats: readonly string[]; maxBytes: number; }, label?: string) => BrandingCheck",
+      "validateTenantSeed": "(input: unknown) => SeedResult"
+    },
+    "./vite": {
+      "platformThemeBootstrap": "(options?: ThemeBootstrapOptions) => Plugin<any>",
+      "ThemeBootstrapOptions": "type ThemeBootstrapOptions"
+    },
+    "./resolver": {
+      "componentNames": "readonly [\"PButton\"]",
+      "PlatformUIResolver": "() => { type: \"component\"; resolve: (name: string) => ResolvedComponent; }",
+      "ResolvedComponent": "type ResolvedComponent"
+    }
+  }
+}

@@ -17,10 +17,17 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./style.css": "./dist/style.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./resolver": {
+      "types": "./dist/resolver.d.ts",
+      "import": "./dist/resolver.js"
+    },
     "./vite": {
       "types": "./dist/vite.d.ts",
       "import": "./dist/vite.js"
-    }
+    },
+    "./components.json": "./dist/components.json"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
@@ -29,7 +36,9 @@
   "scripts": {
     "build": "vite build && vue-tsc -p tsconfig.build.json",
     "typecheck": "vue-tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints style.css tokens.css --ignore-rules internal-resolution-error",
+    "size": "size-limit"
   },
   "peerDependencies": {
     "@nuxt/ui": "^4.13.0",
@@ -54,5 +63,13 @@
   "dependencies": {
     "@brewflocktechnologies-ui/ui-tokens": "workspace:*",
     "@vueuse/core": "^14.4.0"
-  }
+  },
+  "size-limit": [
+    {
+      "name": "kit JavaScript, gzip (Vue, Nuxt UI and the tokens are not included)",
+      "path": "dist/**/*.js",
+      "gzip": true,
+      "limit": "60 kB"
+    }
+  ]
 }
