@@ -1,0 +1,1 @@
+"# platform-vuenuxt-atomic-library" 
