@@ -49,3 +49,11 @@ Latest versions found on the npm registry on 2026-12-12. "Chosen" is what the re
 - **Self-test:** a story whose "kit" side differs by one pixel must fail the comparison (`tests/selftest.spec.ts`).
 - **Icons** are inline SVG from the bundled `@iconify-json/lucide` collection. No network request is needed (decision C8 confirmed).
 - **Accessibility gate:** axe finds no serious or critical issues on any story except for `color-contrast`, which is switched off in `tests/a11y.spec.ts` until the Step 05 audit.
+
+## Step 05 findings (theming and contrast)
+
+- **Nuxt UI's default theme does not reach WCAG AA.** 27 of 62 default pairs fail (see `docs/contrast-audit.md`): for example white text on the solid green is 2.22:1 in light mode, and the default focus outline (primary at 25%) is 1.4 to 1.7:1. Each is waived with a usage rule in `packages/tokens/src/a11y-waivers.json`. All waivers are marked `approvedBy: null` until the design lead signs them off.
+- **Tenant palettes:** 20 of 26 Tailwind palettes are allowed. Rejected: `blue`, `red`, `rose` (hue within 10 degrees of info or error), and `amber`, `yellow`, `lime` (primary text less legible than the default green). The rule for the rest is "no worse than the default" on every primary-dependent text pair, because a stricter rule would reject all palettes in light mode.
+- **Nuxt UI generates `--ui-color-*` in JavaScript** inside `@layer theme`; the tenant colours are written as inline styles on `:root`, which win. Verified in a real browser: a solid `UButton` paints with the tenant colour, with no rebuild.
+- **Colour mode:** Nuxt UI's Vue plugin uses VueUse `useDark` with storage key `vueuse-color-scheme`. The kit's `useThemeMode` uses the same key and values (`dark`, `light`, `auto`), so they cannot disagree.
+- **Only literal OKLCH** is written for tenant colours, because Tailwind only emits palette variables that a stylesheet uses.

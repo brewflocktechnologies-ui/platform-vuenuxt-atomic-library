@@ -184,6 +184,43 @@ jobs:
             apps/storybook/playwright-report
             apps/storybook/test-results
 
+  contrast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm tokens:build
+      - name: Contrast of the base theme and 10 sample tenant themes, light and dark
+        run: pnpm --filter @brewflocktechnologies-ui/ui-tokens contrast
+      - name: The audit document is current
+        run: |
+          pnpm --filter @brewflocktechnologies-ui/ui-tokens contrast:write
+          git diff --exit-code docs/contrast-audit.md packages/tokens/src/a11y-waivers.json
+
+  contrast-rendered:
+    needs: storybook-build
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm tokens:build
+      - uses: actions/download-artifact@v4
+        with:
+          name: storybook-static
+          path: apps/storybook/storybook-static
+      - run: pnpm --filter storybook exec playwright test tests/theme.spec.ts tests/contrast-rendered.spec.ts
+
   # Reserved gate names (enabled in later steps so branch protection is set once):
   tokens:
     runs-on: ubuntu-latest
@@ -225,10 +262,6 @@ jobs:
     if: false
     runs-on: ubuntu-latest
     steps: [{ run: echo "Step 04" }]
-  contrast:
-    if: false
-    runs-on: ubuntu-latest
-    steps: [{ run: echo "Step 05" }]
   bundle-size:
     if: false
     runs-on: ubuntu-latest

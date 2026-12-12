@@ -35,3 +35,16 @@ export const ControlsAtDensity: StoryObj = {
       h(UInput as Component, { placeholder: 'Input' }),
     ]),
 }
+
+/** Every control that uses the tenant's primary colour. The contrast test runs axe on this story for each theme. */
+export const PrimaryComponents: StoryObj = {
+  render: () => () =>
+    h('div', { class: 'flex flex-wrap items-center gap-3' }, [
+      ...['solid', 'outline', 'soft', 'subtle', 'ghost', 'link'].map((variant) =>
+        h(UButton as Component, { color: 'primary', variant }, () => variant),
+      ),
+      h(UBadge as Component, { color: 'primary', variant: 'solid' }, () => 'Solid'),
+      h(UBadge as Component, { color: 'primary', variant: 'subtle' }, () => 'Subtle'),
+      h('div', { 'data-probe': 'primary', class: 'size-6 rounded-sm bg-primary' }),
+    ]),
+}

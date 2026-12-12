@@ -5,10 +5,21 @@ import vue from '@vitejs/plugin-vue'
 export default defineConfig({
   plugins: [vue()],
   build: {
-    lib: { entry: 'src/index.ts', formats: ['es'], fileName: 'index' },
+    lib: {
+      entry: { index: 'src/index.ts', vite: 'src/vite.ts' },
+      formats: ['es'],
+    },
     cssCodeSplit: false,
     rollupOptions: {
-      external: [/^vue($|\/)/, /^vue-router($|\/)/, /^@nuxt\/ui($|\/)/, /^tailwindcss($|\/)/],
+      external: [
+        /^vue($|\/)/,
+        /^vue-router($|\/)/,
+        /^@nuxt\/ui($|\/)/,
+        /^tailwindcss($|\/)/,
+        /^@vueuse\//,
+        /^@brewflocktechnologies-ui\//,
+        /^vite$/,
+      ],
     },
   },
 })

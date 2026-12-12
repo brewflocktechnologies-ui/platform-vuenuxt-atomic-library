@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildOutputs } from './emit.ts'
+import { computeThemeData, themeTs } from './theme.ts'
 import { loadTokens, readSourceFiles } from './model.ts'
 import { validate } from './validate.ts'
 
@@ -31,6 +32,9 @@ for (const name of [
 }
 mkdirSync(resolve(src, 'generated'), { recursive: true })
 writeFileSync(resolve(src, 'generated/tokens.ts'), out.generatedTs)
+const theme = computeThemeData(tokens)
+writeFileSync(resolve(src, 'generated/theme.ts'), themeTs(theme))
+writeFileSync(resolve(dist, 'allowed-primary-palettes.json'), `${JSON.stringify(theme, null, 2)}\n`)
 
 const count = new Set(tokens.map((t) => t.path)).size
 console.log(

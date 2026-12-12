@@ -1,19 +1,7 @@
 /**
- * Tenant primary colours reviewers can switch to in the toolbar. `base` is Nuxt UI's default (green).
- * The same list drives the contrast CI in Step 05.
+ * Tenant primary colours reviewers can switch to in the toolbar: Nuxt UI's default (`green`) plus the
+ * first allowed palettes. The same list drives the contrast CI.
  */
-export const tenantSeeds = [
-  'base',
-  'blue',
-  'indigo',
-  'violet',
-  'purple',
-  'pink',
-  'rose',
-  'red',
-  'orange',
-  'teal',
-  'cyan',
-] as const
+import { sampleSeeds } from '@brewflocktechnologies-ui/ui-kit'
 
-export type TenantSeed = (typeof tenantSeeds)[number]
+export const tenantSeeds = sampleSeeds

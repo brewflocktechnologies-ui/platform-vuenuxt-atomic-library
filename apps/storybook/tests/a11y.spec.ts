@@ -1,11 +1,12 @@
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { runAxe } from './axe'
 import { modes, readStories, storyUrl } from './stories'
 
 /**
- * Rules switched off, each with the step that turns it back on.
- * color-contrast: Nuxt UI's defaults fail AA in places (see Foundations/Contrast). Step 05 audits
- * every pair and replaces this switch with a reviewed waiver list.
+ * Rules switched off here.
+ * color-contrast: Nuxt UI's defaults fail AA in places. Each failing pair is documented and waived in
+ * docs/contrast-audit.md (packages/tokens/src/a11y-waivers.json), checked by `pnpm contrast`, and
+ * tests/contrast-rendered.spec.ts checks that no tenant theme is worse than the default in the browser.
  */
 const WAIVED = ['color-contrast']
 
@@ -18,11 +19,9 @@ for (const story of stories) {
     }) => {
       await page.goto(storyUrl(story.id, mode))
       await page.locator('#storybook-root > *').first().waitFor()
-      const results = await new AxeBuilder({ page })
-        .include('#storybook-root')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
-        .disableRules(WAIVED)
-        .analyze()
+      const results = await runAxe(page, (b) =>
+        b.withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).disableRules(WAIVED),
+      )
       const blocking = results.violations.filter(
         (v) => v.impact === 'serious' || v.impact === 'critical',
       )

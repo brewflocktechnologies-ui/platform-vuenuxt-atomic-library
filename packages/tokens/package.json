@@ -19,7 +19,12 @@
     "./nuxt-ui.css": "./dist/nuxt-ui.css",
     "./docs.json": "./dist/docs.json",
     "./figma.tokens.json": "./dist/figma.tokens.json",
-    "./figma.tokens-studio.json": "./dist/figma.tokens-studio.json"
+    "./figma.tokens-studio.json": "./dist/figma.tokens-studio.json",
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "import": "./dist/theme/index.js"
+    },
+    "./allowed-primary-palettes.json": "./dist/allowed-primary-palettes.json"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
@@ -32,7 +37,9 @@
     "build:tokens": "tsx build/run.ts",
     "build": "pnpm build:tokens && tsc -p tsconfig.build.json",
     "typecheck": "pnpm build:tokens && tsc --noEmit -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run && tsx scripts/contrast.ts",
+    "contrast": "tsx scripts/contrast.ts",
+    "contrast:write": "tsx scripts/contrast.ts --write"
   },
   "devDependencies": {
     "@nuxt/ui": "^4.13.2",

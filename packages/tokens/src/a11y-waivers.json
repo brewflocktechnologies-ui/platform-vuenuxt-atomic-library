@@ -1,0 +1,220 @@
+{
+  "waivers": {
+    "boundary.input@dark": {
+      "ratio": 1.72,
+      "floor": 1.72,
+      "needed": 3,
+      "reason": "Nuxt UI default input outline",
+      "usageRule": "Inputs always carry a visible label, and their state is shown with text or an icon as well as the outline.",
+      "approvedBy": null
+    },
+    "boundary.input@light": {
+      "ratio": 1.49,
+      "floor": 1.48,
+      "needed": 3,
+      "reason": "Nuxt UI default input outline",
+      "usageRule": "Inputs always carry a visible label, and their state is shown with text or an icon as well as the outline.",
+      "approvedBy": null
+    },
+    "feedback.error.soft@light": {
+      "ratio": 3.3,
+      "floor": 3.3,
+      "needed": 4.5,
+      "reason": "Nuxt UI default: coloured text on the page or on its tint",
+      "usageRule": "Do not carry long or critical copy in this colour. Use text-default for the sentence and the colour for an icon or short label.",
+      "approvedBy": null
+    },
+    "feedback.error.solid@light": {
+      "ratio": 3.81,
+      "floor": 3.8,
+      "needed": 4.5,
+      "reason": "Nuxt UI default: inverted text on the solid colour",
+      "usageRule": "Never use solid fill as the only signal. Pair it with an icon or label, and keep the text short.",
+      "approvedBy": null
+    },
+    "feedback.error.text@light": {
+      "ratio": 3.81,
+      "floor": 3.8,
+      "needed": 4.5,
+      "reason": "Nuxt UI default: coloured text on the page or on its tint",
+      "usageRule": "Do not carry long or critical copy in this colour. Use text-default for the sentence and the colour for an icon or short label.",
+      "approvedBy": null
+    },
+    "feedback.info.soft@light": {
+      "ratio": 3.34,
+      "floor": 3.33,
+      "needed": 4.5,
+      "reason": "Nuxt UI default: coloured text on the page or on its tint",
+      "usageRule": "Do not carry long or critical copy in this colour. Use text-default for the sentence and the colour for an icon or short label.",
+      "approvedBy": null
+    },
+    "feedback.info.solid@light": {
+      "ratio": 3.76,
+      "floor": 3.76,
+      "needed": 4.5,
+      "reason": "Nuxt UI default: inverted text on the solid colour",
+      "usageRule": "Never use solid fill as the only signal. Pair it with an icon or label, and keep the text short.",
+      "approvedBy": null
+    },
+    "feedback.info.text@light": {
+      "ratio": 3.76,
+      "floor": 3.76,
+      "needed": 4.5,
+      "reason": "Nuxt UI default: coloured text on the page or on its tint",
+      "usageRule": "Do not carry long or critical copy in this colour. Use text-default for the sentence and the colour for an icon or short label.",
+      "approvedBy": null
+    },
+    "feedback.neutral.soft@light": {
+      "ratio": 4.21,
+      "floor": 4.21,
+      "needed": 4.5,
+      "reason": "Nuxt UI default: coloured text on the page or on its tint",
+      "usageRule": "Do not carry long or critical copy in this colour. Use text-default for the sentence and the colour for an icon or short label.",
+      "approvedBy": null
+    },
+    "feedback.primary.soft@light": {
+      "ratio": 2.04,
+      "floor": 2.03,
+      "needed": 4.5,
+      "reason": "Nuxt UI default: coloured text on the page or on its tint",
+      "usageRule": "Do not carry long or critical copy in this colour. Use text-default for the sentence and the colour for an icon or short label.",
+      "approvedBy": null
+    },
+    "feedback.primary.solid@light": {
+      "ratio": 2.22,
+      "floor": 2.21,
+      "needed": 4.5,
+      "reason": "Nuxt UI default: inverted text on the solid colour",
+      "usageRule": "Never use solid fill as the only signal. Pair it with an icon or label, and keep the text short.",
+      "approvedBy": null
+    },
+    "feedback.primary.text@light": {
+      "ratio": 2.22,
+      "floor": 2.21,
+      "needed": 4.5,
+      "reason": "Nuxt UI default: coloured text on the page or on its tint",
+      "usageRule": "Do not carry long or critical copy in this colour. Use text-default for the sentence and the colour for an icon or short label.",
+      "approvedBy": null
+    },
+    "feedback.secondary.soft@light": {
+      "ratio": 3.34,
+      "floor": 3.33,
+      "needed": 4.5,
+      "reason": "Nuxt UI default: coloured text on the page or on its tint",
+      "usageRule": "Do not carry long or critical copy in this colour. Use text-default for the sentence and the colour for an icon or short label.",
+      "approvedBy": null
+    },
+    "feedback.secondary.solid@light": {
+      "ratio": 3.76,
+      "floor": 3.76,
+      "needed": 4.5,
+      "reason": "Nuxt UI default: inverted text on the solid colour",
+      "usageRule": "Never use solid fill as the only signal. Pair it with an icon or label, and keep the text short.",
+      "approvedBy": null
+    },
+    "feedback.secondary.text@light": {
+      "ratio": 3.76,
+      "floor": 3.76,
+      "needed": 4.5,
+      "reason": "Nuxt UI default: coloured text on the page or on its tint",
+      "usageRule": "Do not carry long or critical copy in this colour. Use text-default for the sentence and the colour for an icon or short label.",
+      "approvedBy": null
+    },
+    "feedback.success.soft@light": {
+      "ratio": 2.04,
+      "floor": 2.03,
+      "needed": 4.5,
+      "reason": "Nuxt UI default: coloured text on the page or on its tint",
+      "usageRule": "Do not carry long or critical copy in this colour. Use text-default for the sentence and the colour for an icon or short label.",
+      "approvedBy": null
+    },
+    "feedback.success.solid@light": {
+      "ratio": 2.22,
+      "floor": 2.21,
+      "needed": 4.5,
+      "reason": "Nuxt UI default: inverted text on the solid colour",
+      "usageRule": "Never use solid fill as the only signal. Pair it with an icon or label, and keep the text short.",
+      "approvedBy": null
+    },
+    "feedback.success.text@light": {
+      "ratio": 2.22,
+      "floor": 2.21,
+      "needed": 4.5,
+      "reason": "Nuxt UI default: coloured text on the page or on its tint",
+      "usageRule": "Do not carry long or critical copy in this colour. Use text-default for the sentence and the colour for an icon or short label.",
+      "approvedBy": null
+    },
+    "feedback.warning.soft@light": {
+      "ratio": 1.79,
+      "floor": 1.78,
+      "needed": 4.5,
+      "reason": "Nuxt UI default: coloured text on the page or on its tint",
+      "usageRule": "Do not carry long or critical copy in this colour. Use text-default for the sentence and the colour for an icon or short label.",
+      "approvedBy": null
+    },
+    "feedback.warning.solid@light": {
+      "ratio": 1.91,
+      "floor": 1.91,
+      "needed": 4.5,
+      "reason": "Nuxt UI default: inverted text on the solid colour",
+      "usageRule": "Never use solid fill as the only signal. Pair it with an icon or label, and keep the text short.",
+      "approvedBy": null
+    },
+    "feedback.warning.text@light": {
+      "ratio": 1.91,
+      "floor": 1.91,
+      "needed": 4.5,
+      "reason": "Nuxt UI default: coloured text on the page or on its tint",
+      "usageRule": "Do not carry long or critical copy in this colour. Use text-default for the sentence and the colour for an icon or short label.",
+      "approvedBy": null
+    },
+    "focus.button@dark": {
+      "ratio": 1.73,
+      "floor": 1.72,
+      "needed": 3,
+      "reason": "Nuxt UI default focus indicator",
+      "usageRule": "Keyboard users must still see which control has focus. Do not remove or restyle the focus outline.",
+      "approvedBy": null
+    },
+    "focus.button@light": {
+      "ratio": 1.25,
+      "floor": 1.24,
+      "needed": 3,
+      "reason": "Nuxt UI default focus indicator",
+      "usageRule": "Keyboard users must still see which control has focus. Do not remove or restyle the focus outline.",
+      "approvedBy": null
+    },
+    "focus.input@light": {
+      "ratio": 2.22,
+      "floor": 2.21,
+      "needed": 3,
+      "reason": "Nuxt UI default focus indicator",
+      "usageRule": "Keyboard users must still see which control has focus. Do not remove or restyle the focus outline.",
+      "approvedBy": null
+    },
+    "text.dimmed/bg.default@dark": {
+      "ratio": 3.74,
+      "floor": 3.74,
+      "needed": 4.5,
+      "reason": "Nuxt UI default text colour",
+      "usageRule": "Use only for supplementary text (placeholders, helper text, timestamps), never for the only copy that explains an action.",
+      "approvedBy": null
+    },
+    "text.dimmed/bg.default@light": {
+      "ratio": 2.63,
+      "floor": 2.63,
+      "needed": 4.5,
+      "reason": "Nuxt UI default text colour",
+      "usageRule": "Use only for supplementary text (placeholders, helper text, timestamps), never for the only copy that explains an action.",
+      "approvedBy": null
+    },
+    "text.muted/bg.elevated@light": {
+      "ratio": 4.35,
+      "floor": 4.34,
+      "needed": 4.5,
+      "reason": "Nuxt UI default text colour",
+      "usageRule": "Use only for supplementary text (placeholders, helper text, timestamps), never for the only copy that explains an action.",
+      "approvedBy": null
+    }
+  }
+}

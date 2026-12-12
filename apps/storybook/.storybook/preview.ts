@@ -4,6 +4,12 @@ import { h } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import ui from '@nuxt/ui/vue-plugin'
 import UApp from '@nuxt/ui/components/App.vue'
+import {
+  applyDensity,
+  applyTenantTheme,
+  basePrimaryPalette,
+  clearTenantTheme,
+} from '@brewflocktechnologies-ui/ui-kit'
 import { tenantSeeds } from '../src/tenantSeeds'
 import './storybook.css'
 
@@ -17,17 +23,20 @@ setup((app) => {
   app.use(ui)
 })
 
-/** Applies the toolbar state to <html>. The tenant seed is wired to useTenantTheme() in Step 05. */
+/** Applies the toolbar state to <html>, with the same functions the app uses after sign-in. */
 function applyGlobals(globals: Record<string, string | undefined>) {
   const root = document.documentElement
   root.classList.toggle('dark', globals.mode === 'dark')
-  root.dataset.density = globals.density ?? 'comfortable'
+  applyDensity(globals.density === 'compact' ? 'compact' : 'comfortable', root, false)
   root.dir = globals.dir ?? 'ltr'
-  root.dataset.tenantSeed = globals.tenantSeed ?? 'base'
+  const seed = globals.tenantSeed ?? basePrimaryPalette
+  root.dataset.tenantSeed = seed
+  if (seed === basePrimaryPalette) clearTenantTheme(root)
+  else applyTenantTheme({ primary: seed }, root)
 }
 
 const preview: Preview = {
-  initialGlobals: { mode: 'light', density: 'comfortable', dir: 'ltr', tenantSeed: 'base' },
+  initialGlobals: { mode: 'light', density: 'comfortable', dir: 'ltr', tenantSeed: 'green' },
   globalTypes: {
     mode: {
       description: 'Colour mode',

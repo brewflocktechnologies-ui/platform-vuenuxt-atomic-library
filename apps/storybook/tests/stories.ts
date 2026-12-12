@@ -23,5 +23,16 @@ export function readStories(): StoryEntry[] {
 export const modes = ['light', 'dark'] as const
 export type Mode = (typeof modes)[number]
 
-export const storyUrl = (id: string, mode: Mode, extra = '') =>
-  `/iframe.html?id=${id}&viewMode=story&globals=mode:${mode}${extra}`
+export interface Globals {
+  seed?: string
+  density?: 'comfortable' | 'compact'
+}
+
+export const storyUrl = (id: string, mode: Mode, extra = '', globals: Globals = {}) => {
+  const g = [
+    `mode:${mode}`,
+    globals.seed && `tenantSeed:${globals.seed}`,
+    globals.density && `density:${globals.density}`,
+  ]
+  return `/iframe.html?id=${id}&viewMode=story&globals=${g.filter(Boolean).join(';')}${extra}`
+}

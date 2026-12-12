@@ -16,6 +16,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "import": "./dist/vite.js"
     }
   },
   "publishConfig": {
@@ -46,5 +50,9 @@
     "vue-component-meta": "^3.4.1",
     "vue-router": "^5.7.1",
     "vue-tsc": "^3.0.0"
+  },
+  "dependencies": {
+    "@brewflocktechnologies-ui/ui-tokens": "workspace:*",
+    "@vueuse/core": "^14.4.0"
   }
 }
