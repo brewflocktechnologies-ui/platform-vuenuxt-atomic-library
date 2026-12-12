@@ -1,0 +1,15 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Patterns/AI output/Guidance" />
+
+# Pattern: AI output
+
+Everything the AI writes is **labelled, sourced and overrulable**.
+
+- **Label:** the AI label on every AI message, draft and summary. The internal label is always "AI".
+- **Sources and confidence:** shown when known, in the label's tooltip and as text for screen readers.
+- **Streaming:** the draft grows word by word. It is not a live region while it streams; the finished draft is announced once.
+- **Decide in one action:** **Approve and send**, **Edit**, or **Discard**. Approve and Edit wait until the draft is complete; Discard never waits.
+- **Unavailable:** "AI is unavailable. You can write the reply yourself, or try again." with **Try again** and **Discard**.
+
+**Components:** `PAiLabel`, `PMessageBubble`, `PAiDraftPanel`.

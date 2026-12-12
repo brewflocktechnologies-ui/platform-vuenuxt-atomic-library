@@ -1,0 +1,17 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Patterns/Pane states/Guidance" />
+
+# Pattern: empty, loading and error states
+
+Every pane has all three. None is left blank.
+
+| Pane              | Loading                                      | Empty                   | Error                                     |
+| ----------------- | -------------------------------------------- | ----------------------- | ----------------------------------------- |
+| Conversation list | rows as skeletons, "Loading conversations"   | "No conversations yet"  | "Something went wrong" with **Try again** |
+| Thread            | message-shaped skeletons, "Loading messages" | "No messages yet"       | the same, with **Try again**              |
+| Contact panel     | avatar and lines, "Loading contact"          | "Select a conversation" | the same, with **Try again**              |
+
+A loading pane is `aria-busy` and has a status the screen reader can read. An error offers a way forward. Search with no results says so ("No results") and suggests clearing the filters.
+
+**Components:** `PEmptyState`, `PSkeleton`, `PSpinner`, and the `state` prop of `PConversationList`, `PChatThread` and `PContactPanel`.

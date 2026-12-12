@@ -1,0 +1,26 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Content/Microcopy" />
+
+# Microcopy
+
+Every text the kit shows by itself is in one list, `defaultMessages`, in English. An app translates by passing `messages` to the plugin, and anything it leaves out falls back to English.
+
+```ts
+app.use(PlatformUI, { locale: 'de-DE', messages: { 'owner.queue': 'Warteschlange' } })
+```
+
+A test (`messages.test.ts`) keeps the list honest: every message is sentence case, ends without an exclamation mark, and has no "please", "oops" or "sorry".
+
+## Patterns
+
+| Where       | Pattern                                | Example                                                                    |
+| ----------- | -------------------------------------- | -------------------------------------------------------------------------- |
+| Empty list  | what is missing, then what will happen | "No conversations yet. New conversations will appear here."                |
+| Error       | what failed, then the way out          | "Something went wrong. Try again. If it keeps happening, tell your admin." |
+| Loading     | what is loading                        | "Loading conversations"                                                    |
+| Status      | the state in words                     | "Reply due soon", "Back online"                                            |
+| Counts      | the number and the thing               | "3 unread", "2 filters active"                                             |
+| Destructive | the verb on the button                 | "Discard" (the AI draft), not "OK"                                         |
+
+Placeholders (`{name}`, `{count}`) are filled in by the kit. Keep them in translations.

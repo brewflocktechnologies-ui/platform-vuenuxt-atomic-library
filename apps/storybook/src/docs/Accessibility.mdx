@@ -1,0 +1,53 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Foundations/Accessibility" />
+
+# Accessibility guidelines
+
+The target is WCAG 2.2 AA, including focus not obscured (2.4.11) and a pointer target of at least 24 by 24 px (2.5.8).
+
+## Announcements
+
+Screen readers do not see a chat change by themselves. The app has two live regions, created by `PAppShell` before anything is announced. Components never add their own `aria-live`; they call `announce()`.
+
+| Kind                         | Politeness | Examples                                                        |
+| ---------------------------- | ---------- | --------------------------------------------------------------- |
+| New customer or AI message   | polite     | "Customer: Where is my order?"                                  |
+| SLA due soon                 | polite     | "Reply due soon"                                                |
+| AI draft ready               | polite     | "AI draft ready" (once, when it is complete, not for each word) |
+| Back online, filters changed | polite     | "Back online", "2 filters active"                               |
+| Handoff to you               | assertive  | "Conversation handed to you by AI: Refund request"              |
+| Offline, SLA overdue         | assertive  | "You are offline. Messages will not send…"                      |
+
+**At most one assertive announcement every 5 seconds, app-wide.** A second one that arrives sooner is held, and only the latest is read when the window ends. The thread (`role="log"`) is not a live region, so nothing is read twice.
+
+## Colour
+
+- Never the only signal. Owner, author, status and SLA each have text and an icon as well as colour.
+- Nuxt UI's defaults do not all reach AA (for example white on the solid green is 2.2:1 in light mode). The kit looks exactly like Nuxt UI, so these are **waived with a usage rule** instead of recoloured: see Foundations / Contrast. Tenant colours may not be worse than the default.
+
+## Motion
+
+Animation stops for users who prefer reduced motion (`motion-reduce:animate-none`). No information is carried by animation alone: the typing dots have text, the spinner has a label.
+
+## Keyboard
+
+Every component page lists its keyboard map and roles, inherited from Reka UI where possible. Pane shortcuts: `Alt+1`, `Alt+2`, `Alt+3`. Press `?` for the full list.
+
+## Forms
+
+Every field has a visible label (`PFormField`). Errors are text, linked to the field with `aria-describedby`, not only a red outline. `autocomplete` is set on sign-in fields.
+
+## Route changes
+
+A single-page app does not reload. Call `usePageAnnouncer().announcePage(title)` from the router's `afterEach`: it sets the title, announces the page and moves focus to the main area.
+
+## Testing
+
+| What                                                      | Where                                                                                     |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| axe, serious and critical, every story, both modes        | `tests/a11y.spec.ts`                                                                      |
+| Contrast of tokens and rendered components                | `pnpm --filter @brewflocktechnologies-ui/ui-tokens contrast`, `contrast-rendered.spec.ts` |
+| Target size                                               | `tests/target-size.spec.ts`                                                               |
+| Keyboard-only core tasks                                  | `tests/consumer-inbox.spec.ts`                                                            |
+| Screen readers, 200% zoom, forced colours, reduced motion | manual, each release: `docs/accessibility-release-checklist.md`                           |

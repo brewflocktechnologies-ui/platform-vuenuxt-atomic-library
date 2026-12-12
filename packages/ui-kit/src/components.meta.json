@@ -3,19 +3,19 @@
     "name": "PAgentStatusMenu",
     "layer": "organism",
     "lifecycle": "beta",
-    "description": "AgentStatusMenu."
+    "description": "A menu for the agent's own availability: online, busy, away or offline."
   },
   {
     "name": "PAiDraftPanel",
     "layer": "organism",
     "lifecycle": "beta",
-    "description": "AiDraftPanel."
+    "description": "A reply the AI drafted, labelled as AI, that the agent can approve, edit or discard."
   },
   {
     "name": "PAiLabel",
     "layer": "molecule",
     "lifecycle": "beta",
-    "description": "AiLabel."
+    "description": "The mark on everything the AI wrote, with its sources and confidence when it has them."
   },
   {
     "name": "PAlert",
@@ -28,13 +28,13 @@
     "name": "PAppShell",
     "layer": "template",
     "lifecycle": "beta",
-    "description": "AppShell."
+    "description": "The frame around every page: sidebar with the tenant brand and navigation, main area, connection banner and live regions."
   },
   {
     "name": "PAttachmentChip",
     "layer": "molecule",
     "lifecycle": "beta",
-    "description": "AttachmentChip."
+    "description": "A file in the composer or a message, with its name, type and size, upload and error states and a remove button."
   },
   {
     "name": "PAvatar",
@@ -61,13 +61,13 @@
     "name": "PCannedResponseItem",
     "layer": "molecule",
     "lifecycle": "beta",
-    "description": "CannedResponseItem."
+    "description": "One saved reply in the composer's slash menu, with its title, preview and shortcut keys."
   },
   {
     "name": "PChatThread",
     "layer": "organism",
     "lifecycle": "beta",
-    "description": "ChatThread."
+    "description": "The messages of one conversation with date lines, typing, scroll handling and loading, empty and error states."
   },
   {
     "name": "PCheckbox",
@@ -80,55 +80,55 @@
     "name": "PCommandPalette",
     "layer": "organism",
     "lifecycle": "beta",
-    "description": "CommandPalette."
+    "description": "Search and run conversations, actions and saved replies from the keyboard, opened with Ctrl or Cmd plus K."
   },
   {
     "name": "PComposer",
     "layer": "organism",
     "lifecycle": "beta",
-    "description": "Composer."
+    "description": "Where the agent writes a reply or a private note, with saved replies, attachments and states for each conversation owner."
   },
   {
     "name": "PConnectionBanner",
     "layer": "molecule",
     "lifecycle": "beta",
-    "description": "ConnectionBanner."
+    "description": "Tells the agent when the realtime connection is reconnecting or offline, and announces it."
   },
   {
     "name": "PContactPanel",
     "layer": "organism",
     "lifecycle": "beta",
-    "description": "ContactPanel."
+    "description": "Who the agent is talking to, with tabs for details, history and notes."
   },
   {
     "name": "PConversationList",
     "layer": "organism",
     "lifecycle": "beta",
-    "description": "ConversationList."
+    "description": "The list of conversations, virtualised for thousands of rows, with keyboard movement and loading, empty and error states."
   },
   {
     "name": "PConversationListItem",
     "layer": "molecule",
     "lifecycle": "beta",
-    "description": "ConversationListItem."
+    "description": "One row of the conversation list: contact, last message, time, owner, unread count and SLA."
   },
   {
     "name": "PEmptyState",
     "layer": "molecule",
     "lifecycle": "beta",
-    "description": "EmptyState."
+    "description": "What a pane shows when it has nothing to show: no conversations, no messages, no selection, no results or an error."
   },
   {
     "name": "PErrorPage",
     "layer": "template",
     "lifecycle": "beta",
-    "description": "ErrorPage."
+    "description": "The page for 404, 403 and 500 errors, with fixed plain wording and a way back."
   },
   {
     "name": "PFilterBar",
     "layer": "organism",
     "lifecycle": "beta",
-    "description": "FilterBar."
+    "description": "Tabs, search and removable filter chips for the conversation list."
   },
   {
     "name": "PFormField",
@@ -141,13 +141,13 @@
     "name": "PHandoffPacketCard",
     "layer": "organism",
     "lifecycle": "beta",
-    "description": "HandoffPacketCard."
+    "description": "What the AI hands to a person: the reason, what the customer wants, what was tried, and take over or hand back."
   },
   {
     "name": "PHandoffReasonTag",
     "layer": "molecule",
     "lifecycle": "beta",
-    "description": "HandoffReasonTag."
+    "description": "Why the AI handed a conversation to a person, in plain words with an icon."
   },
   {
     "name": "PIcon",
@@ -167,7 +167,7 @@
     "name": "PInboxLayout",
     "layer": "template",
     "lifecycle": "beta",
-    "description": "InboxLayout."
+    "description": "The three panes of the inbox: list, conversation and contact, adapting to the screen width."
   },
   {
     "name": "PInput",
@@ -194,25 +194,25 @@
     "name": "PMessageBubble",
     "layer": "molecule",
     "lifecycle": "beta",
-    "description": "MessageBubble."
+    "description": "One message in a conversation, in five author looks: customer, AI, agent, system and private note."
   },
   {
     "name": "POwnerBadge",
     "layer": "molecule",
     "lifecycle": "beta",
-    "description": "OwnerBadge."
+    "description": "Shows who has a conversation (AI, queue, you or a teammate) with a fixed colour, icon and label."
   },
   {
     "name": "PPresenceIndicator",
     "layer": "molecule",
     "lifecycle": "beta",
-    "description": "PresenceIndicator."
+    "description": "An agent's availability (online, busy, away, offline) as a dot, optionally with its label."
   },
   {
     "name": "PSearchField",
     "layer": "molecule",
     "lifecycle": "beta",
-    "description": "SearchField."
+    "description": "A search box with a clear button, a keyboard hint and a debounced search event."
   },
   {
     "name": "PSelect",
@@ -225,19 +225,19 @@
     "name": "PSettingsLayout",
     "layer": "template",
     "lifecycle": "beta",
-    "description": "SettingsLayout."
+    "description": "A settings page: a side navigation and a titled section for forms."
   },
   {
     "name": "PShortcutSheet",
     "layer": "organism",
     "lifecycle": "beta",
-    "description": "ShortcutSheet."
+    "description": "Every keyboard shortcut in the app, grouped and searchable, read from the shortcut registry."
   },
   {
     "name": "PSignInLayout",
     "layer": "template",
     "lifecycle": "beta",
-    "description": "SignInLayout."
+    "description": "The sign-in page: the tenant brand, optional email and password form and single sign-on buttons. It never handles credentials."
   },
   {
     "name": "PSkeleton",
@@ -250,7 +250,7 @@
     "name": "PSlaTimer",
     "layer": "molecule",
     "lifecycle": "beta",
-    "description": "SlaTimer."
+    "description": "A countdown to the reply deadline, and a count-up once it is overdue, with its state in words."
   },
   {
     "name": "PSpinner",
@@ -298,6 +298,6 @@
     "name": "PTypingIndicator",
     "layer": "molecule",
     "lifecycle": "beta",
-    "description": "TypingIndicator."
+    "description": "Shows that someone is typing, as animated dots and as text for screen readers."
   }
 ]

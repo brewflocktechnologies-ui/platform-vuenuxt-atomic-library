@@ -1,0 +1,16 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Patterns/Handoff/Guidance" />
+
+# Pattern: handoff
+
+When the AI cannot finish, a person takes the conversation. The steps:
+
+1. **Escalation alert.** A `PAlert` (warning) says a conversation needs the agent. The new handoff is announced once, assertively.
+2. **The packet.** `PHandoffPacketCard` says why, what the customer wants, what the AI already tried and a suggested next step, in plain words: "Customer asked for a refund over $200".
+3. **Take over.** One action. The conversation becomes yours, and a system line records it.
+4. **Hand back.** The agent writes an instruction ("ask for the order number first") and confirms. There is a Cancel, so a stray press does not return the conversation.
+
+**Do not** show internal reasons ("ESCALATION_REFUND"); **do not** hide the deadline: the SLA timer sits in the card header.
+
+**Components:** `PAlert`, `PHandoffPacketCard`, `PComposer`, `PHandoffReasonTag`, `PSlaTimer`.

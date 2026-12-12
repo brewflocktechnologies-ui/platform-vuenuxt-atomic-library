@@ -38,6 +38,8 @@ for (const layer of ['atoms', 'molecules', 'organisms', 'templates']) {
       problems.push(`${where}: P${name} is not in components.meta.json`)
       continue
     }
+    if (!entry.description || entry.description.length < 25 || entry.description === `${name}.`)
+      problems.push(`${where}: components.meta.json needs a real description`)
     if (!LIFECYCLE.includes(entry.lifecycle))
       problems.push(`${where}: lifecycle must be one of ${LIFECYCLE.join(', ')}`)
     if (entry.lifecycle === 'deprecated' && !entry.replacedBy)
@@ -54,6 +56,16 @@ for (const layer of ['atoms', 'molecules', 'organisms', 'templates']) {
         if (!mdx.includes(heading))
           problems.push(`${where}: the usage page needs a "${heading.slice(3)}" section`)
       }
+      if (!mdx.includes(`tags={['lifecycle:${entry.lifecycle}']}`))
+        problems.push(
+          `${where}: the usage page <Meta> needs tags={['lifecycle:${entry.lifecycle}']} (the sidebar shows it)`,
+        )
+      if (!mdx.includes(`**Lifecycle:** ${entry.lifecycle}`))
+        problems.push(
+          `${where}: the usage page must say "Lifecycle: ${entry.lifecycle}", as components.meta.json does`,
+        )
+      if (!mdx.includes('**Related:**'))
+        problems.push(`${where}: the usage page needs a Related line`)
       if (!mdx.includes('**Do not use it when**'))
         problems.push(`${where}: the usage page needs "when not to use it"`)
     }
@@ -73,6 +85,26 @@ for (const m of meta) {
   }[m.layer]
   if (!existsSync(join(kit, layerDir, m.name.slice(1))))
     problems.push(`${m.name} is in components.meta.json but has no folder`)
+}
+
+// The documentation site has all its sections.
+const site = join(root, 'apps/storybook/src')
+for (const page of [
+  'Introduction.mdx',
+  'docs/Principles.mdx',
+  'docs/Accessibility.mdx',
+  'docs/VoiceAndTone.mdx',
+  'docs/Microcopy.mdx',
+  ...['Ownership', 'Handoff', 'AiOutput', 'NotesVsReplies', 'RealtimeStates', 'PaneStates'].flatMap(
+    (p) => [`patterns/${p}.mdx`, `patterns/${p}.stories.ts`],
+  ),
+  'foundations/Colors.stories.ts',
+  'foundations/Contrast.stories.ts',
+  'foundations/Typography.stories.ts',
+  'foundations/Layout.stories.ts',
+  'foundations/Themes.stories.ts',
+]) {
+  if (!existsSync(join(site, page))) problems.push(`documentation site: missing ${page}`)
 }
 
 if (problems.length) {

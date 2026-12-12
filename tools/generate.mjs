@@ -168,7 +168,7 @@ function mdx({ layer, name, uname, usage = {} }) {
   const list = (items) => (items ?? []).map((i) => `- ${i}`).join('\n') || '- (to be written)'
   return `import { Meta } from '@storybook/addon-docs/blocks'
 
-<Meta title="Components/${TITLE[layer]}/${name}/Usage" />
+<Meta title="Components/${TITLE[layer]}/${name}/Usage" tags={['lifecycle:beta']} />
 
 # P${name}
 

@@ -1,0 +1,47 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Introduction/Principles" />
+
+# Design principles
+
+Six principles decide close calls. Each has a test a reviewer can apply to a component or a screen. Where a browser can run the test, it does.
+
+## 1. Ownership is always visible
+
+Who owns a conversation (the AI, the queue, you, a teammate) is shown by **colour, label and icon together**, never by colour alone.
+
+**Review test:** take a grayscale screenshot. Can you still tell the owner?
+**Automated:** `design-principles.spec.ts` renders the owners in grayscale and checks each has its own text and an icon.
+
+## 2. Calm by default, loud when it matters
+
+Neutral surfaces for an eight-hour shift. Colour and motion are kept for changes that need action: a handoff, an SLA breach, a lost connection.
+
+**Review test:** no more than one accent-coloured element per pane at rest.
+
+## 3. Dense but scannable
+
+Compact rows and type for agents who handle several chats at once, with a comfortable option for others.
+
+**Review test:** the list shows at least 12 conversations at 1080p in compact density.
+**Automated:** the same spec measures 12 compact rows (48 px each) on a 1080p screen.
+
+## 4. AI is labelled and overrulable
+
+Every AI message, draft or summary is marked as AI, shows its source when it has one, and can be edited or discarded in one action.
+
+**Review test:** every AI surface has a visible AI label and an undo or discard path.
+
+## 5. Keyboard first
+
+Every core action has a shortcut and a visible focus state. The mouse is optional.
+
+**Review test:** complete the five core tasks without a pointer.
+**Automated:** `consumer-inbox.spec.ts` does it from the packed packages: open a conversation, take over, reply, add a private note, hand back. Every Tab stop must show focus and no pointer event may occur.
+
+## 6. Accessible is the baseline, not a feature
+
+WCAG 2.2 AA is a release gate, including tenant themes.
+
+**Review test:** an automated axe pass plus a contrast check of every theme.
+**Automated:** axe on every story in both modes, the contrast gate on the base theme and ten tenant themes, the 24 px target-size rule. Nuxt UI's own colours fail AA in places, so those are recorded as waivers with usage rules: see **Foundations / Contrast** and `docs/contrast-audit.md`.

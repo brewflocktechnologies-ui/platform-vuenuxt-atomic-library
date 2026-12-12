@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "components.schema.json",
+  "title": "Platform UI components",
+  "description": "Every kit component with its props, events, tokens and usage notes, for docs and AI coding agents.",
+  "type": "object",
+  "required": ["version", "components"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "string" },
+    "components": { "type": "array", "items": { "$ref": "#/$defs/component" } }
+  },
+  "$defs": {
+    "component": {
+      "type": "object",
+      "required": [
+        "name",
+        "layer",
+        "lifecycle",
+        "description",
+        "props",
+        "events",
+        "slots",
+        "tokensUsed",
+        "usage",
+        "accessibility",
+        "keyboard",
+        "docs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "pattern": "^P[A-Z][A-Za-z]+$" },
+        "layer": { "enum": ["atom", "molecule", "organism", "template"] },
+        "lifecycle": { "enum": ["proposed", "alpha", "beta", "stable", "deprecated"] },
+        "description": { "type": "string", "minLength": 10 },
+        "wraps": { "type": "string", "pattern": "^U[A-Z]" },
+        "builtFrom": { "type": "array", "items": { "type": "string" } },
+        "replacedBy": { "type": "string" },
+        "props": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "type", "required"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "type": { "type": "string" },
+              "required": { "type": "boolean" },
+              "default": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "type"],
+            "properties": { "name": { "type": "string" }, "type": { "type": "string" } }
+          }
+        },
+        "slots": { "type": "array", "items": { "type": "string" } },
+        "tokensUsed": { "type": "array", "items": { "type": "string", "pattern": "^--p-" } },
+        "usage": {
+          "type": "object",
+          "required": ["when", "whenNot", "related"],
+          "additionalProperties": false,
+          "properties": {
+            "when": { "type": "array", "items": { "type": "string" } },
+            "whenNot": { "type": "array", "items": { "type": "string" } },
+            "related": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "accessibility": { "type": "array", "items": { "type": "string" } },
+        "keyboard": { "type": "array", "items": { "type": "string" } },
+        "docs": { "type": "string" }
+      }
+    }
+  }
+}

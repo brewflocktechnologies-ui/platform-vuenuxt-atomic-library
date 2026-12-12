@@ -1,11 +1,4 @@
-import {
-  copyFileSync,
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  readdirSync,
-  writeFileSync,
-} from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
@@ -36,15 +29,6 @@ function kitCss(): Plugin {
       const dist = join(root, 'dist')
       mkdirSync(dist, { recursive: true })
       copyFileSync(src('style.css'), join(dist, 'style.css'))
-      // Machine-readable component list for docs and AI agents. Step 11 adds props, tokens and usage notes.
-      const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
-        version: string
-      }
-      const components = JSON.parse(readFileSync(src('components.meta.json'), 'utf8')) as unknown[]
-      writeFileSync(
-        join(dist, 'components.json'),
-        `${JSON.stringify({ version: pkg.version, components }, null, 2)}\n`,
-      )
       writeFileSync(
         join(dist, 'tokens.css'),
         "@import '@brewflocktechnologies-ui/ui-tokens/tokens.css';\n",

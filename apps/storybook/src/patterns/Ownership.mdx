@@ -1,0 +1,19 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Patterns/Conversation ownership/Guidance" />
+
+# Pattern: conversation ownership
+
+Four owners: **AI**, **queue**, **you**, **a teammate**. The owner is shown in three places, always by label and icon together with colour: the badge in the list row, the thread header, and the composer.
+
+| Owner    | Colour token               | Composer shows                                             |
+| -------- | -------------------------- | ---------------------------------------------------------- |
+| AI       | `owner.ai` (info)          | "AI is handling this conversation." and **Take over**      |
+| Queue    | `owner.queue` (warning)    | "This conversation is waiting for an agent." and **Claim** |
+| You      | `owner.me` (success)       | The text box                                               |
+| Teammate | `owner.teammate` (neutral) | "{name} is handling this conversation." and **Take over**  |
+
+Owner colours never change with the tenant. `owner.me` is success, not the brand colour, so a tenant cannot make "me" look like another owner.
+
+**Components:** `POwnerBadge`, `PConversationListItem`, `PChatThread`, `PComposer`.
+**Test:** the grayscale test in `design-principles.spec.ts`.

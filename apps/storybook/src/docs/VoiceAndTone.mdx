@@ -1,0 +1,27 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Content/Voice and tone" />
+
+# Voice and tone
+
+Plain, calm and specific. An agent works an eight-hour shift: the words should not add to the noise.
+
+| Instead of                                       | Write                                                      |
+| ------------------------------------------------ | ---------------------------------------------------------- |
+| Escalation event received                        | Handed to you by AI: customer asked for a refund over $200 |
+| ERR_NO_CONV                                      | We could not load this conversation. Try again.            |
+| Success! Your changes have been saved!           | Changes saved                                              |
+| Oops, something went wrong                       | Something went wrong. Try again in a moment.               |
+| Please be advised that the SLA has been breached | Reply is overdue                                           |
+| Click here to continue                           | Continue                                                   |
+
+## Rules
+
+- **Sentence case** everywhere: "Take over", not "Take Over".
+- **No exclamation marks** in system text.
+- **Say what happened, then what to do.** "You are offline. Messages will not send until you reconnect."
+- **No internal jargon** (event names, error codes, "payload") in anything an agent reads, and none in anything a customer reads.
+- **AI is named as AI.** The internal label is always "AI". The wording customers see ("our virtual assistant") is a tenant setting with a platform default.
+- **Dates and times** use the agent's locale and time zone.
+- **System messages to customers** are written once per tenant locale and reviewed before they are used.
+- Buttons are verbs: "Send", "Take over", "Hand back to AI". Link text says where it goes.

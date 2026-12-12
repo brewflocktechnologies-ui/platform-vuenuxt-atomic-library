@@ -4,25 +4,55 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # Platform UI
 
-Design tokens and Vue components that wrap [Nuxt UI](https://ui.nuxt.com) v4. Every component looks exactly like its Nuxt UI counterpart, in light and dark mode.
+Design tokens and Vue components that wrap [Nuxt UI](https://ui.nuxt.com) v4. **Every component looks exactly like its Nuxt UI counterpart, in light and dark mode.** A test compares them pixel by pixel on every pull request.
 
-## Principles
+The kit adds three things Nuxt UI does not have: the chat and handoff components of the agent inbox, design tokens for who owns a conversation and who wrote a message, and guidelines for AI-assisted support.
 
-| Principle                             | Review test                                                          |
-| ------------------------------------- | -------------------------------------------------------------------- |
-| Ownership is always visible           | Grayscale screenshot: can you still tell the owner?                  |
-| Calm by default, loud when it matters | No more than one accent-coloured element per pane at rest            |
-| Dense but scannable                   | The list shows at least 12 conversations at 1080p in compact density |
-| AI is labelled and overrulable        | Every AI surface has a visible AI label and an undo or discard path  |
-| Keyboard first                        | Complete the five core tasks without a pointer                       |
-| Accessible is the baseline            | Automated axe pass plus a contrast check of every theme              |
+## Who reads what
+
+| You are            | Start here                                                                                                               |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| A designer         | **Foundations** for colours, type and spacing, then **Patterns** for how components combine, and **Content** for wording |
+| A developer        | **Components** for props, usage and keyboard notes, then **Install** below                                               |
+| An AI coding agent | `components.json` (props, tokens, usage for every component) and the rules in `AGENTS.md`                                |
+
+## Install
+
+```sh
+pnpm add @brewflocktechnologies-ui/ui-kit
+pnpm add @nuxt/ui tailwindcss vue-router @iconify-json/lucide
+```
+
+Set-up for Vite, Tailwind and the Vue plugin is in the repository: `docs/consuming.md`.
+
+## The rules that keep the look identical
+
+| Allowed                                                                    | Not allowed                                                        |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Nuxt UI's own props (`color`, `variant`, `size`) and slots                 | The `ui` prop, component overrides in app config                   |
+| Nuxt UI semantic utilities (`bg-elevated`, `text-muted`, `border-default`) | Raw palette classes (`bg-red-500`), custom shadows, radii or fonts |
+| Design tokens (`var(--p-color-text-muted)`)                                | Hard-coded colours                                                 |
+| Kit components in the app                                                  | Hand-built HTML styled to imitate a component that exists          |
+
+The lint plugin `@brewflocktechnologies-ui/eslint-plugin-ds` enforces these. A one-off exception needs `// ds-exception: #<issue> <reason>` and the design system owner's approval.
 
 ## Sections
 
-- **Foundations**: tokens rendered from the build output (colour, type, spacing, motion, themes, density).
-- **Components**: one page per component, with the lifecycle badge.
-- **Patterns**: inbox recipes that combine components.
-- **Content**: voice, tone and microcopy.
-- **Parity**: the same component rendered next to raw Nuxt UI. A test requires identical pixels.
+- **Foundations**: tokens rendered from the build output (colour, type, spacing, motion, themes, density) and the contrast audit
+- **Components**: atoms, molecules, organisms and templates, one usage page each, with a lifecycle (alpha, beta, stable, deprecated)
+- **Patterns**: inbox recipes that combine components
+- **Content**: voice, tone and microcopy
+- **Parity**: the same component next to raw Nuxt UI. A test requires identical pixels
 
 Use the toolbar to switch mode, density, text direction and tenant colour for any story.
+
+## Contributing
+
+1. Open a **component proposal** issue: the problem, the screens that need it, what exists already, a rough API.
+2. Explore the design with the synced tokens and existing components.
+3. Review against the principles below; the decision goes on the issue.
+4. Build it in the kit, stories first (`pnpm generate <layer> <Name>`). The Storybook preview replaces a spec.
+5. The design lead approves the visual baselines in the pull request.
+6. Release with a changeset (`pnpm changeset`).
+
+See `CONTRIBUTING.md` and `docs/component-checklist.md`.

@@ -184,6 +184,31 @@ jobs:
             apps/storybook/playwright-report
             apps/storybook/test-results
 
+  browser-checks:
+    needs: storybook-build
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: storybook-static
+          path: apps/storybook/storybook-static
+      - run: pnpm --filter storybook exec playwright test tests/target-size.spec.ts tests/design-principles.spec.ts tests/performance.spec.ts tests/docs-pages.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-checks-report
+          path: |
+            apps/storybook/playwright-report
+            apps/storybook/test-results
+
   contrast:
     runs-on: ubuntu-latest
     steps:

@@ -1,0 +1,20 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Patterns/Notes versus replies/Guidance" />
+
+# Pattern: private notes versus replies
+
+Sending a private note to a customer by mistake is the worst mix-up in the product, so the two never look alike.
+
+|                        | Reply                      | Private note                                                |
+| ---------------------- | -------------------------- | ----------------------------------------------------------- |
+| Button that is pressed | Reply                      | Private note                                                |
+| Line under the buttons | none                       | "Only your team can see this note." with a lock             |
+| Surface                | normal                     | the `author.note` colours                                   |
+| Text box name          | "Reply to the customer"    | "Private note"                                              |
+| Send button            | **Send** (primary)         | **Add note** (warning)                                      |
+| In the thread          | right-aligned solid bubble | right-aligned bubble with a "Private note" label and a lock |
+
+Saved replies (`/`) are available in replies only.
+
+**Components:** `PComposer`, `PMessageBubble`.

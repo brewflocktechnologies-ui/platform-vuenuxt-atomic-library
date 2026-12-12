@@ -1,0 +1,19 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Patterns/Realtime states/Guidance" />
+
+# Pattern: realtime states
+
+| State                                  | How it shows                                                         | Announced                       |
+| -------------------------------------- | -------------------------------------------------------------------- | ------------------------------- |
+| Typing                                 | three dots and "Ada is typing" at the end of the thread              | once, politely, when it appears |
+| Sending, sent, delivered, read, failed | an icon and a word under the agent's message                         | no                              |
+| New message                            | appears; if the agent scrolled up, a "New messages (n)" button       | politely                        |
+| Reconnecting                           | a warning banner at the top                                          | politely                        |
+| Offline                                | an error banner: messages will not send                              | assertively                     |
+| Back online                            | "Back online" for a few seconds                                      | politely                        |
+| Stale data                             | show when it was last updated with `PTimestamp`; offer **Try again** | no                              |
+
+A failed message stays in the thread with "Not sent" and is never silently dropped.
+
+**Components:** `PTypingIndicator`, `PMessageBubble`, `PChatThread`, `PConnectionBanner`.
