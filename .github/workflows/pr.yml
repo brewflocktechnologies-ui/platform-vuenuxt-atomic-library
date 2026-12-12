@@ -336,6 +336,14 @@ jobs:
     runs-on: ubuntu-latest
     steps: [{ run: echo "Step 04" }]
   docs:
-    if: false
     runs-on: ubuntu-latest
-    steps: [{ run: echo "Step 11" }]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Every component has usage guidance, a lifecycle tag, stories, a test and (for wrappers) a parity story
+        run: pnpm docs:gate

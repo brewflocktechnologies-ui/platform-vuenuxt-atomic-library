@@ -1,6 +1,17 @@
-import { PButton } from './atoms/Button'
+import type { Component } from 'vue'
+import * as atoms from './atoms'
+import * as molecules from './molecules'
+import * as organisms from './organisms'
+import * as templates from './templates'
+import type { componentNames } from './resolver'
+
+/** The registered names, for example "PButton". The resolver list is kept in step by the generator and a test. */
+export type ComponentName = (typeof componentNames)[number]
 
 /** Every kit component by its registered name. The resolver and the global registration both read this. */
-export const components: { readonly PButton: typeof PButton } = { PButton }
-
-export type ComponentName = keyof typeof components
+export const components: Record<ComponentName, Component> = {
+  ...atoms,
+  ...molecules,
+  ...organisms,
+  ...templates,
+}

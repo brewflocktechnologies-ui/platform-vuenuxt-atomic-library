@@ -1,6 +1,12 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "types": ["vite/client", "node"], "allowImportingTsExtensions": false },
+  "compilerOptions": {
+    "types": ["vite/client", "node"],
+    "allowImportingTsExtensions": false,
+    "paths": {
+      "@brewflocktechnologies-ui/ui-kit": ["../../packages/ui-kit/src/index.ts"]
+    }
+  },
   "include": [
     "src/**/*.ts",
     "src/**/*.vue",
@@ -8,6 +14,7 @@
     "tests/**/*.ts",
     "playwright.config.ts",
     "components.d.ts",
-    "auto-imports.d.ts"
+    "auto-imports.d.ts",
+    "../../packages/ui-kit/src/**/*.stories.ts"
   ]
 }

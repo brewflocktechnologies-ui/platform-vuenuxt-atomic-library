@@ -30,7 +30,8 @@
     "api:check": "node scripts/api-report.mjs --check",
     "check:packages": "pnpm -r --if-present check:package",
     "size": "pnpm --filter @brewflocktechnologies-ui/ui-kit size",
-    "pack:consumer": "node scripts/pack-consumer.mjs"
+    "pack:consumer": "node scripts/pack-consumer.mjs",
+    "docs:gate": "node scripts/docs-gate.mjs"
   },
   "lint-staged": {
     "*.{ts,vue,js,mjs}": [

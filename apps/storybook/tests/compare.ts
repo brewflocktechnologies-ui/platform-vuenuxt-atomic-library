@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test'
+import type { Locator, Page } from '@playwright/test'
 import pixelmatch from 'pixelmatch'
 import { PNG } from 'pngjs'
 import { storyUrl, type Mode } from './stories'
@@ -31,7 +31,22 @@ async function stable(page: Page, selector: string, quietMs = 200, maxMs = 5000)
   }
 }
 
-async function applyState(page: Page, cell: ReturnType<Page['locator']>, state: State) {
+/**
+ * A screenshot taken once the element has stopped changing: two in a row must be identical. Under load a
+ * frame can be captured before icons or fonts have been painted, which would be a false difference.
+ */
+async function settledShot(cell: Locator): Promise<Buffer> {
+  let last = await cell.screenshot({ animations: 'disabled', caret: 'hide' })
+  for (let i = 0; i < 6; i++) {
+    await cell.page().waitForTimeout(60)
+    const next = await cell.screenshot({ animations: 'disabled', caret: 'hide' })
+    if (next.equals(last)) return next
+    last = next
+  }
+  return last
+}
+
+async function applyState(page: Page, cell: Locator, state: State) {
   if (state === 'hover') {
     await cell.hover()
   } else {
@@ -42,11 +57,28 @@ async function applyState(page: Page, cell: ReturnType<Page['locator']>, state: 
   }
 }
 
+const warmedUp = new WeakSet<Page>()
+
+/**
+ * The first page load in a fresh browser page rasterises anti-aliased edges (for example rounded corners)
+ * very slightly differently from every later load, even for identical markup (measured: one side of a
+ * pair differed from itself by 1/255 on a few edge pixels). Load once and discard it, so both sides are
+ * captured under the same conditions.
+ */
+async function warmUp(page: Page, id: string, mode: Mode, side: Side) {
+  if (warmedUp.has(page)) return
+  warmedUp.add(page)
+  await page.goto(storyUrl(id, mode, `&parity-side=${side}`))
+  await page.locator('[data-parity-grid]').waitFor()
+  await stable(page, '[data-parity-grid]')
+}
+
 /**
  * Loads a parity story showing only one side and screenshots every case (and every interaction state).
  * Each side is captured in its own page load, so both are drawn at the same position on the page.
  */
 export async function capture(page: Page, id: string, mode: Mode, side: Side): Promise<Capture> {
+  await warmUp(page, id, mode, side)
   await page.goto(storyUrl(id, mode, `&parity-side=${side}`))
   const grid = page.locator('[data-parity-grid]')
   await grid.waitFor()
@@ -66,13 +98,10 @@ export async function capture(page: Page, id: string, mode: Mode, side: Side): P
     const name = (await c.getAttribute('data-case')) ?? String(i)
     const cell = c.locator('[data-parity]')
     html.set(name, await cell.innerHTML())
-    images.set(name, await cell.screenshot({ animations: 'disabled', caret: 'hide' }))
+    images.set(name, await settledShot(cell))
     for (const state of states) {
       await applyState(page, cell, state)
-      images.set(
-        `${name} (${state})`,
-        await cell.screenshot({ animations: 'disabled', caret: 'hide' }),
-      )
+      images.set(`${name} (${state})`, await settledShot(cell))
       await page.mouse.move(0, 0)
       await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
     }
@@ -108,4 +137,48 @@ export function diffCaptures(kit: Capture, ref: Capture): string[] {
   for (const name of ref.images.keys())
     if (!kit.images.has(name)) failures.push(`${name}: missing on the kit side`)
   return failures
+}
+
+/**
+ * Chromium does not always rasterise identical markup identically from one page load to the next: a few
+ * anti-aliased edge pixels (icons, rounded corners) can differ by 1/255 between two loads of the very same
+ * side. So one pair of loads is not proof of a difference. A case passes when some capture of the kit is
+ * byte-identical to some capture of the reference. A real difference in rendering never matches in any load,
+ * so the gate stays at zero tolerance.
+ */
+export function diffCaptureSets(kits: Capture[], refs: Capture[]): string[] {
+  const failures: string[] = []
+  const names = new Set([
+    ...kits.flatMap((c) => [...c.images.keys()]),
+    ...refs.flatMap((c) => [...c.images.keys()]),
+  ])
+  for (const name of names) {
+    const a = kits.map((c) => c.images.get(name))
+    const b = refs.map((c) => c.images.get(name))
+    const match = a.some((x) => x && b.some((y) => y && x.equals(y)))
+    if (match) continue
+    const lastKit = kits[kits.length - 1] as Capture
+    const lastRef = refs[refs.length - 1] as Capture
+    failures.push(...diffCaptures(lastKit, lastRef).filter((f) => f.startsWith(`${name}:`)))
+  }
+  return failures
+}
+
+/** Captures both sides, again if needed (up to `attempts` times), and returns what still differs. */
+export async function comparePair(
+  page: Page,
+  id: string,
+  mode: Mode,
+  attempts = 4,
+): Promise<{ failures: string[]; captured: number }> {
+  const kits: Capture[] = []
+  const refs: Capture[] = []
+  let failures: string[] = []
+  for (let i = 0; i < attempts; i++) {
+    kits.push(await capture(page, id, mode, 'kit'))
+    refs.push(await capture(page, id, mode, 'ref'))
+    failures = diffCaptureSets(kits, refs)
+    if (failures.length === 0) break
+  }
+  return { failures, captured: kits[0]?.images.size ?? 0 }
 }

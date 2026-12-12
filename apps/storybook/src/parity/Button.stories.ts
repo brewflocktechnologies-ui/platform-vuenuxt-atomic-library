@@ -10,8 +10,8 @@ const sizes = ['xs', 'sm', 'md', 'lg', 'xl']
 const opts = { kit: PButton, reference: UButton, label: 'Label' }
 
 export default {
-  title: 'Parity/Atoms/Button',
-  component: PButton,
+  title: 'Parity/Components/Button',
+  component: PButton as never,
   tags: ['parity', '!autodocs'],
 } satisfies Meta
 

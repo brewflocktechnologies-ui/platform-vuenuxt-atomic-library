@@ -5,7 +5,24 @@ export interface ResolvedComponent {
 }
 
 // Keep in sync with src/components.ts. A test checks that they match.
-export const componentNames = ['PButton'] as const
+export const componentNames = [
+  'PAvatar',
+  'PBadge',
+  'PButton',
+  'PCheckbox',
+  'PIcon',
+  'PIconButton',
+  'PInput',
+  'PKbd',
+  'PLink',
+  'PSelect',
+  'PSpinner',
+  'PStatusDot',
+  'PSwitch',
+  'PTextarea',
+  'PTimestamp',
+  'PTooltip',
+] as const
 
 export function PlatformUIResolver() {
   return {

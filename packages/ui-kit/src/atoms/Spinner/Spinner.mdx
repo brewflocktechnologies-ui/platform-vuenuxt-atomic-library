@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Atoms/Spinner/Usage" />
+
+# PSpinner
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UIcon` (the loading icon Nuxt UI uses in a loading button)
+
+An indeterminate loading indicator.
+
+## Usage
+
+**Use it when**
+
+- Something is loading and the wait is short or unknown
+
+**Do not use it when**
+
+- The shape of the content is known: use a skeleton instead
+- A button is loading: use the button's own `loading` prop
+
+**Related:** `PButton`
+
+## Accessibility
+
+- Role `status` with a visually hidden label ("Loading"). Pass a more specific `label`, for example "Loading conversations".
+- It does not spin for users who prefer reduced motion, and the label still says what is happening.
+
+## Keyboard
+
+- Not interactive

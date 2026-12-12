@@ -1,0 +1,525 @@
+[
+  {
+    "layer": "atoms",
+    "name": "Button",
+    "wraps": "Button",
+    "existing": true,
+    "slot": "Label",
+    "description": "A button. Same props, slots and events as Nuxt UI's UButton.",
+    "storyArgs": [
+      { "name": "Default", "args": { "color": "primary" } },
+      { "name": "Outline", "args": { "variant": "outline", "color": "neutral" } },
+      { "name": "Loading", "args": { "loading": true } },
+      { "name": "WithIcon", "args": { "icon": "i-lucide-send" } }
+    ],
+    "testCases": [
+      { "color": "primary", "variant": "solid" },
+      { "color": "error", "variant": "soft", "loading": true },
+      { "disabled": true },
+      { "icon": "i-lucide-send", "size": "xs" }
+    ],
+    "usage": {
+      "summary": "The control for an action. One primary button per pane at rest.",
+      "when": ["Starting an action: send, save, take over, hand back"],
+      "whenNot": [
+        "Navigating to another page: use `PLink`",
+        "An action that only shows an icon: use `PIconButton`, which adds the label and tooltip"
+      ],
+      "related": ["PIconButton", "PLink"],
+      "accessibility": [
+        "Native `<button>`. A loading button is also disabled.",
+        "The accessible name is the visible label."
+      ],
+      "keyboard": ["Enter or Space activates"]
+    }
+  },
+  {
+    "layer": "atoms",
+    "name": "Link",
+    "wraps": "Link",
+    "slot": "Docs",
+    "description": "A link. Same props, slots and events as Nuxt UI's ULink.",
+    "parityGroups": [
+      {
+        "name": "Variants",
+        "cases": [
+          { "href": "/docs" },
+          { "to": "/" },
+          { "href": "https://example.com", "target": "_blank" },
+          { "href": "/x", "active": true },
+          { "href": "/x", "disabled": true },
+          { "href": "/x", "raw": true }
+        ],
+        "states": ["hover", "focus"]
+      }
+    ],
+    "testCases": [
+      { "href": "/docs" },
+      { "to": "/" },
+      { "href": "https://example.com", "target": "_blank" },
+      { "href": "/x", "active": true },
+      { "href": "/x", "disabled": true }
+    ],
+    "storyArgs": [
+      { "name": "Default", "args": { "href": "/docs" } },
+      { "name": "External", "args": { "href": "https://example.com", "target": "_blank" } }
+    ],
+    "usage": {
+      "summary": "Navigation. Works with vue-router (`to`) and plain URLs (`href`).",
+      "when": ["Moving to another page or an external site"],
+      "whenNot": ["Starting an action: use `PButton`"],
+      "related": ["PButton"],
+      "accessibility": [
+        "Native `<a>`. External links open with `rel=\"noopener noreferrer\"` from Nuxt UI.",
+        "A disabled link is removed from the tab order."
+      ],
+      "keyboard": ["Enter follows the link"]
+    }
+  },
+  {
+    "layer": "atoms",
+    "name": "Input",
+    "wraps": "Input",
+    "description": "A text input. Same props, slots and events as Nuxt UI's UInput.",
+    "parityGroups": [
+      {
+        "name": "ColorsAndVariants",
+        "base": { "placeholder": "Search" },
+        "matrix": {
+          "color": ["primary", "neutral", "error"],
+          "variant": ["outline", "soft", "subtle", "ghost", "none"]
+        },
+        "states": ["hover", "focus"]
+      },
+      {
+        "name": "SizesAndStates",
+        "base": { "placeholder": "Search" },
+        "cases": [
+          { "size": "xs" },
+          { "size": "sm" },
+          { "size": "md" },
+          { "size": "lg" },
+          { "size": "xl" },
+          { "icon": "i-lucide-search" },
+          { "loading": true },
+          { "disabled": true },
+          { "modelValue": "Hello" },
+          { "highlight": true }
+        ]
+      }
+    ],
+    "testCases": [
+      { "placeholder": "Search" },
+      { "icon": "i-lucide-search", "size": "lg" },
+      { "loading": true },
+      { "disabled": true },
+      { "modelValue": "Hello", "color": "error", "variant": "soft" }
+    ],
+    "storyArgs": [
+      { "name": "Default", "args": { "placeholder": "Search" } },
+      { "name": "WithIcon", "args": { "placeholder": "Search", "icon": "i-lucide-search" } },
+      { "name": "Disabled", "args": { "placeholder": "Search", "disabled": true } }
+    ],
+    "usage": {
+      "summary": "Single-line text entry.",
+      "when": ["Short text: names, search, a reference number"],
+      "whenNot": ["Several lines of text: use `PTextarea`", "Choosing from a list: use `PSelect`"],
+      "related": ["PTextarea", "PSelect"],
+      "accessibility": [
+        "Always give the input a label (a `label` element, `aria-label`, or a form field around it). A placeholder is not a label.",
+        "Set `aria-invalid` and a described error when the value is wrong."
+      ],
+      "keyboard": ["Typing edits the value; Tab moves on"]
+    }
+  },
+  {
+    "layer": "atoms",
+    "name": "Textarea",
+    "wraps": "Textarea",
+    "description": "A multi-line text input. Same props, slots and events as Nuxt UI's UTextarea.",
+    "parityGroups": [
+      {
+        "name": "Variants",
+        "base": { "placeholder": "Write a note" },
+        "matrix": { "variant": ["outline", "soft", "subtle", "ghost"] },
+        "states": ["focus"]
+      },
+      {
+        "name": "Sizes",
+        "base": { "placeholder": "Write a note" },
+        "cases": [
+          { "rows": 2 },
+          { "rows": 4 },
+          { "size": "xs" },
+          { "size": "xl" },
+          { "disabled": true },
+          { "modelValue": "Hello\nworld" }
+        ]
+      }
+    ],
+    "testCases": [
+      { "placeholder": "Write a note", "rows": 3 },
+      { "disabled": true },
+      { "modelValue": "Hello", "variant": "soft", "color": "error" },
+      { "autoresize": true }
+    ],
+    "storyArgs": [
+      { "name": "Default", "args": { "placeholder": "Write a note", "rows": 3 } },
+      { "name": "Autoresize", "args": { "autoresize": true, "modelValue": "Grows as you type" } }
+    ],
+    "usage": {
+      "summary": "Free text over several lines.",
+      "when": ["Messages, notes and descriptions"],
+      "whenNot": ["A single line: use `PInput`"],
+      "related": ["PInput"],
+      "accessibility": [
+        "Always give it a label. The composer uses it with a visible mode label (reply or private note)."
+      ],
+      "keyboard": [
+        "Enter inserts a new line unless the parent changes it (the composer sends on Enter)"
+      ]
+    }
+  },
+  {
+    "layer": "atoms",
+    "name": "Select",
+    "wraps": "SelectMenu",
+    "inApp": true,
+    "description": "A select with search. Same props, slots and events as Nuxt UI's USelectMenu.",
+    "parityGroups": [
+      {
+        "name": "States",
+        "base": { "items": ["Alpha", "Beta", "Gamma"], "placeholder": "Pick one" },
+        "cases": [
+          {},
+          { "modelValue": "Beta" },
+          { "disabled": true },
+          { "size": "xs" },
+          { "size": "xl" },
+          { "variant": "soft" },
+          { "color": "error" }
+        ],
+        "states": ["hover", "focus"]
+      }
+    ],
+    "testCases": [
+      { "items": ["Alpha", "Beta"], "placeholder": "Pick one" },
+      { "items": ["Alpha", "Beta"], "modelValue": "Beta" },
+      { "items": ["Alpha"], "disabled": true }
+    ],
+    "storyArgs": [
+      {
+        "name": "Default",
+        "args": { "items": ["Alpha", "Beta", "Gamma"], "placeholder": "Pick one" }
+      },
+      { "name": "Selected", "args": { "items": ["Alpha", "Beta", "Gamma"], "modelValue": "Beta" } }
+    ],
+    "usage": {
+      "summary": "Choose one or several items from a list, with type-to-search.",
+      "when": ["More than about five options, or when searching helps"],
+      "whenNot": [
+        "Two or three options that fit on screen: use radio buttons or tabs",
+        "A yes or no choice: use `PCheckbox` or `PSwitch`"
+      ],
+      "related": ["PInput", "PCheckbox"],
+      "accessibility": [
+        "Reka UI provides the combobox role and keyboard support.",
+        "Give it a label."
+      ],
+      "keyboard": [
+        "Enter or Space opens",
+        "Arrow keys move",
+        "Type to search",
+        "Enter selects",
+        "Escape closes"
+      ]
+    }
+  },
+  {
+    "layer": "atoms",
+    "name": "Checkbox",
+    "wraps": "Checkbox",
+    "description": "A checkbox. Same props, slots and events as Nuxt UI's UCheckbox.",
+    "parityGroups": [
+      {
+        "name": "States",
+        "cases": [
+          { "label": "Accept" },
+          { "label": "Accept", "modelValue": true },
+          { "label": "Some", "modelValue": "indeterminate" },
+          { "label": "Off", "disabled": true },
+          { "label": "Terms", "description": "You agree to the terms" },
+          { "label": "Large", "size": "xl" },
+          { "label": "Error", "color": "error", "modelValue": true }
+        ],
+        "states": ["hover", "focus"]
+      }
+    ],
+    "testCases": [
+      { "label": "Accept" },
+      { "label": "Accept", "modelValue": true },
+      { "label": "Some", "modelValue": "indeterminate" },
+      { "label": "Off", "disabled": true },
+      { "label": "Terms", "description": "Details" }
+    ],
+    "storyArgs": [
+      { "name": "Default", "args": { "label": "Accept" } },
+      { "name": "Checked", "args": { "label": "Accept", "modelValue": true } },
+      {
+        "name": "Indeterminate",
+        "args": { "label": "Some selected", "modelValue": "indeterminate" }
+      }
+    ],
+    "usage": {
+      "summary": "A choice that is on or off, or one of several independent choices.",
+      "when": ["Selecting several items", "Agreeing to something"],
+      "whenNot": ["A setting that applies immediately: use `PSwitch`"],
+      "related": ["PSwitch"],
+      "accessibility": ["Has a visible label. An indeterminate state is announced as mixed."],
+      "keyboard": ["Space toggles"]
+    }
+  },
+  {
+    "layer": "atoms",
+    "name": "Switch",
+    "wraps": "Switch",
+    "description": "A switch. Same props, slots and events as Nuxt UI's USwitch.",
+    "parityGroups": [
+      {
+        "name": "States",
+        "cases": [
+          { "label": "Notifications" },
+          { "label": "Notifications", "modelValue": true },
+          { "label": "Off", "disabled": true },
+          { "label": "Loading", "loading": true },
+          { "label": "Large", "size": "xl", "modelValue": true },
+          { "label": "Error", "color": "error", "modelValue": true }
+        ],
+        "states": ["hover", "focus"]
+      }
+    ],
+    "testCases": [
+      { "label": "Notifications" },
+      { "label": "Notifications", "modelValue": true },
+      { "label": "Off", "disabled": true },
+      { "label": "Loading", "loading": true }
+    ],
+    "storyArgs": [
+      { "name": "Default", "args": { "label": "Notifications" } },
+      { "name": "On", "args": { "label": "Notifications", "modelValue": true } }
+    ],
+    "usage": {
+      "summary": "A setting that takes effect immediately.",
+      "when": ["Turning a setting on or off: sound, availability"],
+      "whenNot": ["A choice that needs a Save button: use `PCheckbox`"],
+      "related": ["PCheckbox"],
+      "accessibility": ["Role `switch`. The label says what the switch controls, not its state."],
+      "keyboard": ["Space toggles"]
+    }
+  },
+  {
+    "layer": "atoms",
+    "name": "Avatar",
+    "wraps": "Avatar",
+    "description": "An avatar. Same props, slots and events as Nuxt UI's UAvatar.",
+    "parityGroups": [
+      {
+        "name": "Fallbacks",
+        "cases": [
+          { "alt": "Ada Lovelace" },
+          { "alt": "Grace Hopper", "size": "xs" },
+          { "alt": "Alan Turing", "size": "xl" },
+          { "icon": "i-lucide-user" },
+          { "text": "+3" },
+          { "alt": "Katherine Johnson", "size": "3xl" }
+        ]
+      }
+    ],
+    "testCases": [
+      { "alt": "Ada Lovelace" },
+      { "icon": "i-lucide-user", "size": "lg" },
+      { "text": "+3" }
+    ],
+    "storyArgs": [
+      { "name": "Initials", "args": { "alt": "Ada Lovelace" } },
+      { "name": "Icon", "args": { "icon": "i-lucide-user" } },
+      { "name": "Large", "args": { "alt": "Grace Hopper", "size": "xl" } }
+    ],
+    "usage": {
+      "summary": "A person or a bot. Falls back to initials, an icon or text when there is no image.",
+      "when": ["Showing who a conversation or message belongs to"],
+      "whenNot": ["Showing who owns a conversation by colour alone: use `POwnerBadge`"],
+      "related": ["POwnerBadge"],
+      "accessibility": [
+        "Give an `alt` with the person's name, or mark it decorative when the name is next to it."
+      ],
+      "keyboard": ["Not interactive"]
+    }
+  },
+  {
+    "layer": "atoms",
+    "name": "Badge",
+    "wraps": "Badge",
+    "slot": "Badge",
+    "description": "A badge. Same props, slots and events as Nuxt UI's UBadge.",
+    "parityGroups": [
+      {
+        "name": "ColorsAndVariants",
+        "matrix": {
+          "color": ["primary", "secondary", "success", "info", "warning", "error", "neutral"],
+          "variant": ["solid", "outline", "soft", "subtle"]
+        }
+      },
+      {
+        "name": "Sizes",
+        "cases": [
+          { "size": "xs" },
+          { "size": "sm" },
+          { "size": "md" },
+          { "size": "lg" },
+          { "size": "xl" },
+          { "icon": "i-lucide-bot", "variant": "subtle", "color": "info" }
+        ]
+      }
+    ],
+    "testCases": [
+      { "color": "primary", "variant": "solid" },
+      { "color": "info", "variant": "subtle", "icon": "i-lucide-bot" },
+      { "color": "neutral", "variant": "outline", "size": "lg" }
+    ],
+    "storyArgs": [
+      { "name": "Default", "args": {} },
+      { "name": "Subtle", "args": { "color": "info", "variant": "subtle" } },
+      {
+        "name": "WithIcon",
+        "args": { "color": "info", "variant": "subtle", "icon": "i-lucide-bot" }
+      }
+    ],
+    "usage": {
+      "summary": "A short label that classifies something: a status, an owner, a reason.",
+      "when": ["Short, non-interactive labels"],
+      "whenNot": [
+        "Anything the agent can click: use `PButton`",
+        "A count that needs to be announced: put it in the accessible name of its parent"
+      ],
+      "related": ["POwnerBadge", "PAiLabel", "PHandoffReasonTag"],
+      "accessibility": ["Never use colour as the only signal. Pair it with text or an icon."],
+      "keyboard": ["Not interactive"]
+    }
+  },
+  {
+    "layer": "atoms",
+    "name": "Kbd",
+    "wraps": "Kbd",
+    "description": "A keyboard key. Same props, slots and events as Nuxt UI's UKbd.",
+    "parityGroups": [
+      {
+        "name": "Variants",
+        "matrix": { "variant": ["solid", "outline", "subtle"], "size": ["sm", "md", "lg"] },
+        "base": { "value": "K" }
+      },
+      {
+        "name": "Keys",
+        "cases": [
+          { "value": "meta" },
+          { "value": "ctrl" },
+          { "value": "shift" },
+          { "value": "enter" },
+          { "value": "esc" }
+        ]
+      }
+    ],
+    "testCases": [
+      { "value": "K" },
+      { "value": "meta", "variant": "outline" },
+      { "value": "enter", "size": "lg" }
+    ],
+    "storyArgs": [
+      { "name": "Default", "args": { "value": "K" } },
+      { "name": "Modifier", "args": { "value": "meta" } }
+    ],
+    "usage": {
+      "summary": "Shows a key or shortcut next to the action it triggers.",
+      "when": ["Shortcut hints in menus, tooltips and the shortcut sheet"],
+      "whenNot": ["As a button"],
+      "related": ["PTooltip"],
+      "accessibility": [
+        "Rendered as `<kbd>`. Do not rely on it alone to tell users a shortcut exists."
+      ],
+      "keyboard": ["Not interactive"]
+    }
+  },
+  {
+    "layer": "atoms",
+    "name": "Tooltip",
+    "wraps": "Tooltip",
+    "inApp": true,
+    "slot": "Hover me",
+    "slotTag": "button",
+    "description": "A tooltip. Same props, slots and events as Nuxt UI's UTooltip.",
+    "parityGroups": [
+      {
+        "name": "Trigger",
+        "cases": [
+          { "text": "Help" },
+          { "text": "Help", "delayDuration": 0 },
+          { "text": "Send", "kbds": ["meta", "enter"] },
+          { "text": "Help", "disableClosingTrigger": true }
+        ],
+        "states": ["focus"]
+      }
+    ],
+    "testCases": [{ "text": "Help" }, { "text": "Send", "kbds": ["meta", "enter"] }],
+    "storyArgs": [
+      { "name": "Default", "args": { "text": "Help" } },
+      { "name": "WithShortcut", "args": { "text": "Send", "kbds": ["meta", "enter"] } }
+    ],
+    "usage": {
+      "summary": "A short description that appears on hover and focus.",
+      "when": ["Naming an icon-only control", "Showing a shortcut"],
+      "whenNot": [
+        "Information people need to complete a task: put it on the page",
+        "Anything with a link or a button inside"
+      ],
+      "related": ["PIconButton", "PKbd"],
+      "accessibility": [
+        "Shows on focus as well as hover. It is not the only carrier of the name: icon buttons also get `aria-label`."
+      ],
+      "keyboard": ["Focus the trigger to show it", "Escape hides it"]
+    }
+  },
+  {
+    "layer": "atoms",
+    "name": "Icon",
+    "wraps": "Icon",
+    "description": "An icon. Same props, slots and events as Nuxt UI's UIcon.",
+    "parityGroups": [
+      {
+        "name": "Icons",
+        "cases": [
+          { "name": "i-lucide-send" },
+          { "name": "i-lucide-bot" },
+          { "name": "i-lucide-user" },
+          { "name": "i-lucide-x", "class": "size-8" },
+          { "name": "i-lucide-loader-circle", "class": "size-6" },
+          { "name": "i-lucide-inbox", "class": "size-10 text-muted" }
+        ]
+      }
+    ],
+    "testCases": [{ "name": "i-lucide-send" }, { "name": "i-lucide-x", "class": "size-8" }],
+    "storyArgs": [
+      { "name": "Default", "args": { "name": "i-lucide-send" } },
+      { "name": "Large", "args": { "name": "i-lucide-inbox", "class": "size-10" } }
+    ],
+    "usage": {
+      "summary": "A Lucide icon from the collection bundled with the app (no network request).",
+      "when": ["Decorating a label or standing in for one inside a labelled control"],
+      "whenNot": ["As the only content of a clickable control: use `PIconButton`"],
+      "related": ["PIconButton"],
+      "accessibility": [
+        "Decorative by default (`aria-hidden`). If it carries meaning, give the parent an accessible name."
+      ],
+      "keyboard": ["Not interactive"]
+    }
+  }
+]

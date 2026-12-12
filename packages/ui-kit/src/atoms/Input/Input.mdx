@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Atoms/Input/Usage" />
+
+# PInput
+
+**Lifecycle:** beta · **Wraps:** Nuxt UI `UInput`
+
+Single-line text entry.
+
+## Usage
+
+**Use it when**
+
+- Short text: names, search, a reference number
+
+**Do not use it when**
+
+- Several lines of text: use `PTextarea`
+- Choosing from a list: use `PSelect`
+
+**Related:** `PTextarea`, `PSelect`
+
+## Accessibility
+
+- Always give the input a label (a `label` element, `aria-label`, or a form field around it). A placeholder is not a label.
+- Set `aria-invalid` and a described error when the value is wrong.
+
+## Keyboard
+
+- Typing edits the value; Tab moves on

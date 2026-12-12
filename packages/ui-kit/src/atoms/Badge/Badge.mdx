@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Atoms/Badge/Usage" />
+
+# PBadge
+
+**Lifecycle:** beta · **Wraps:** Nuxt UI `UBadge`
+
+A short label that classifies something: a status, an owner, a reason.
+
+## Usage
+
+**Use it when**
+
+- Short, non-interactive labels
+
+**Do not use it when**
+
+- Anything the agent can click: use `PButton`
+- A count that needs to be announced: put it in the accessible name of its parent
+
+**Related:** `POwnerBadge`, `PAiLabel`, `PHandoffReasonTag`
+
+## Accessibility
+
+- Never use colour as the only signal. Pair it with text or an icon.
+
+## Keyboard
+
+- Not interactive

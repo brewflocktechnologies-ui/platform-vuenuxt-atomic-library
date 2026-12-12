@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Atoms/Timestamp/Usage" />
+
+# PTimestamp
+
+**Lifecycle:** beta · **Built from:** a native `<time>` element and Nuxt UI `UTooltip`
+
+A date or time in the agent's own locale and time zone, as a relative phrase that stays current ("5 minutes ago") or as written.
+
+## Usage
+
+**Use it when**
+
+- Showing when a message arrived, a conversation was updated or an event happened
+
+**Do not use it when**
+
+- Counting down to or past a deadline: use `PSlaTimer`
+
+**Related:** `PSlaTimer`, `PTooltip`
+
+## Accessibility
+
+- A real `<time datetime>` element. Relative text is followed by the exact time for screen readers; sighted users get it in a tooltip.
+- Locale and time zone come from the `PlatformUI` plugin options (`locale`, `timeZone`), not from the server.
+- One shared clock updates every relative timestamp every 15 seconds, and it pauses when the tab is hidden.
+- A missing or invalid date shows a dash, never an error.
+
+## Keyboard
+
+- Not interactive

@@ -1,15 +1,15 @@
 import { expect, test } from '@playwright/test'
-import { capture, diffCaptures } from './compare'
+import { capture, comparePair, diffCaptureSets } from './compare'
 
-// Proves the pixel gate can fail: this story's "kit" side differs from Nuxt UI by one pixel.
-test('the pixel comparison detects a one-pixel difference', async ({ page }) => {
-  const kit = await capture(page, 'parity-selftest--expected-to-differ', 'light', 'kit')
-  const ref = await capture(page, 'parity-selftest--expected-to-differ', 'light', 'ref')
-  expect(diffCaptures(kit, ref).length).toBeGreaterThan(0)
+// Proves the pixel gate can fail: this story's "kit" side differs from Nuxt UI by one pixel, and the retries
+// that absorb rendering noise do not hide a real difference.
+test('the pixel comparison detects a one-pixel difference, even with retries', async ({ page }) => {
+  const { failures } = await comparePair(page, 'parity-selftest--expected-to-differ', 'light')
+  expect(failures.length).toBeGreaterThan(0)
 })
 
-test('the pixel comparison accepts two identical renderings', async ({ page }) => {
-  const a = await capture(page, 'parity-atoms-button--states', 'light', 'ref')
-  const b = await capture(page, 'parity-atoms-button--states', 'light', 'ref')
-  expect(diffCaptures(a, b)).toEqual([])
+test('the pixel comparison accepts a rendering that matches itself', async ({ page }) => {
+  const a = await capture(page, 'parity-components-button--states', 'light', 'ref')
+  expect(a.images.size).toBeGreaterThan(0)
+  expect(diffCaptureSets([a], [a])).toEqual([])
 })

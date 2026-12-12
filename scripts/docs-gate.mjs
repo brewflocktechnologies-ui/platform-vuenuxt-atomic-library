@@ -1,0 +1,84 @@
+#!/usr/bin/env node
+/**
+ * Docs gate: every kit component has what the definition of done asks for.
+ * Fails (exit 1) and lists each missing piece. Step 11 adds checks for props tables and keyboard maps.
+ */
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const kit = join(root, 'packages/ui-kit/src')
+const meta = JSON.parse(readFileSync(join(kit, 'components.meta.json'), 'utf8'))
+const LIFECYCLE = ['proposed', 'alpha', 'beta', 'stable', 'deprecated']
+const problems = []
+let count = 0
+
+for (const layer of ['atoms', 'molecules', 'organisms', 'templates']) {
+  const dir = join(kit, layer)
+  if (!existsSync(dir)) continue
+  for (const name of readdirSync(dir, { withFileTypes: true })
+    .filter((e) => e.isDirectory())
+    .map((e) => e.name)) {
+    count++
+    const where = `${layer}/${name}`
+    const file = (ext) => join(dir, name, `${name}${ext}`)
+    for (const [label, path] of [
+      ['component', file('.vue')],
+      ['index.ts', join(dir, name, 'index.ts')],
+      ['stories', file('.stories.ts')],
+      ['usage guidance (mdx)', file('.mdx')],
+      ['test', file('.test.ts')],
+    ]) {
+      if (!existsSync(path)) problems.push(`${where}: missing ${label}`)
+    }
+
+    const entry = meta.find((m) => m.name === `P${name}`)
+    if (!entry) {
+      problems.push(`${where}: P${name} is not in components.meta.json`)
+      continue
+    }
+    if (!LIFECYCLE.includes(entry.lifecycle))
+      problems.push(`${where}: lifecycle must be one of ${LIFECYCLE.join(', ')}`)
+    if (entry.lifecycle === 'deprecated' && !entry.replacedBy)
+      problems.push(`${where}: a deprecated component must name its replacement (replacedBy)`)
+
+    if (existsSync(file('.stories.ts'))) {
+      const stories = readFileSync(file('.stories.ts'), 'utf8')
+      if (!stories.includes(`lifecycle:${entry.lifecycle}`))
+        problems.push(`${where}: the stories need the tag 'lifecycle:${entry.lifecycle}'`)
+    }
+    if (existsSync(file('.mdx'))) {
+      const mdx = readFileSync(file('.mdx'), 'utf8')
+      for (const heading of ['## Usage', '## Accessibility', '## Keyboard']) {
+        if (!mdx.includes(heading))
+          problems.push(`${where}: the usage page needs a "${heading.slice(3)}" section`)
+      }
+      if (!mdx.includes('**Do not use it when**'))
+        problems.push(`${where}: the usage page needs "when not to use it"`)
+    }
+    if (entry.wraps && !existsSync(join(root, 'apps/storybook/src/parity', `${name}.stories.ts`))) {
+      problems.push(
+        `${where}: it wraps ${entry.wraps}, so it needs a parity story in apps/storybook/src/parity/${name}.stories.ts`,
+      )
+    }
+  }
+}
+for (const m of meta) {
+  const layerDir = {
+    atom: 'atoms',
+    molecule: 'molecules',
+    organism: 'organisms',
+    template: 'templates',
+  }[m.layer]
+  if (!existsSync(join(kit, layerDir, m.name.slice(1))))
+    problems.push(`${m.name} is in components.meta.json but has no folder`)
+}
+
+if (problems.length) {
+  console.error(
+    `Docs gate failed (${problems.length}):\n${problems.map((p) => `  ${p}`).join('\n')}`,
+  )
+  process.exit(1)
+}
+console.log(`Docs gate passed for ${count} components.`)

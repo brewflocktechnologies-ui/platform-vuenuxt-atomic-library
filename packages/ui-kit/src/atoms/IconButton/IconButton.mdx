@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Atoms/IconButton/Usage" />
+
+# PIconButton
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UButton` (square, icon only) and `UTooltip`
+
+A button that shows only an icon. The `label` is required: it becomes the accessible name and the tooltip, so an icon button can never be shipped without a name.
+
+## Usage
+
+**Use it when**
+
+- An action is clear from its icon and space is tight: close, copy, attach, more
+
+**Do not use it when**
+
+- The icon is not universally understood: use `PButton` with text
+- The action is the main one in its pane: use `PButton`
+
+**Related:** `PButton`, `PTooltip`, `PIcon`
+
+## Accessibility
+
+- `aria-label` is the `label`. The tooltip repeats it for sighted users and appears on focus as well as hover.
+- The default size meets the 24 x 24 px minimum target (WCAG 2.5.8).
+
+## Keyboard
+
+- Enter or Space activates; Tab moves focus; the tooltip shows on focus

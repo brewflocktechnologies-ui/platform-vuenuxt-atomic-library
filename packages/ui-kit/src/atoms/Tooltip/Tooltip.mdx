@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Atoms/Tooltip/Usage" />
+
+# PTooltip
+
+**Lifecycle:** beta · **Wraps:** Nuxt UI `UTooltip`
+
+A short description that appears on hover and focus.
+
+## Usage
+
+**Use it when**
+
+- Naming an icon-only control
+- Showing a shortcut
+
+**Do not use it when**
+
+- Information people need to complete a task: put it on the page
+- Anything with a link or a button inside
+
+**Related:** `PIconButton`, `PKbd`
+
+## Accessibility
+
+- Shows on focus as well as hover. It is not the only carrier of the name: icon buttons also get `aria-label`.
+
+## Keyboard
+
+- Focus the trigger to show it
+- Escape hides it

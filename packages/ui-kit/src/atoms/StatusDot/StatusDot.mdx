@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Atoms/StatusDot/Usage" />
+
+# PStatusDot
+
+**Lifecycle:** beta · **Built from:** a plain element painted with a design token (no Nuxt UI component exists for a dot)
+
+A small coloured dot for a status.
+
+## Usage
+
+**Use it when**
+
+- Next to a text label that already says the status (presence, connection)
+
+**Do not use it when**
+
+- The dot would be the only thing that says the status: add text or an icon
+- You need a count: use `PBadge`
+
+**Related:** `PPresenceIndicator`, `PBadge`
+
+## Accessibility
+
+- `label` is required. It is the accessible name (role `img`) and the hover title.
+- The colours come from the semantic tokens, so they follow light and dark mode and never change with the tenant (except `primary`).
+
+## Keyboard
+
+- Not interactive

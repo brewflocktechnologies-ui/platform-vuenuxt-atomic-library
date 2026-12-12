@@ -57,3 +57,13 @@ Latest versions found on the npm registry on 2026-12-12. "Chosen" is what the re
 - **Nuxt UI generates `--ui-color-*` in JavaScript** inside `@layer theme`; the tenant colours are written as inline styles on `:root`, which win. Verified in a real browser: a solid `UButton` paints with the tenant colour, with no rebuild.
 - **Colour mode:** Nuxt UI's Vue plugin uses VueUse `useDark` with storage key `vueuse-color-scheme`. The kit's `useThemeMode` uses the same key and values (`dark`, `light`, `auto`), so they cannot disagree.
 - **Only literal OKLCH** is written for tenant colours, because Tailwind only emits palette variables that a stylesheet uses.
+
+## Step 07 findings (atoms)
+
+- **16 atoms**: 12 pass-through wrappers (Button, Link, Input, Textarea, Select, Checkbox, Switch, Avatar, Badge, Kbd, Tooltip, Icon) and 4 composites (IconButton, Spinner, StatusDot, Timestamp). Select wraps `USelectMenu`.
+- **The pixel gate holds for every wrapper**, light and dark, with zero tolerance: 19 parity stories cover colour x variant, size, state, hover and focus for every one.
+- **Chromium does not render identical markup identically on every page load.** A few anti-aliased edge pixels (icon strokes, rounded corners) can differ by 1/255 between two loads, and the first load in a fresh page differs from later ones. The gate therefore (a) loads the story once and discards it, (b) takes screenshots until two in a row match, and (c) passes a case when some kit capture is byte-identical to some reference capture (up to 4 loads each). A real difference never matches, and the self-test (a component one pixel off) must keep failing.
+- **Ids:** Vue and Reka UI number ids per instance (`v-0-1`, `reka-...`), so the jsdom HTML comparison numbers them by first appearance.
+- **Target size (WCAG 2.5.8):** Nuxt UI draws a 16 px checkbox and a 20 px switch. They pass through the "spacing" exception, and inline links through the "inline" exception. The test applies both exceptions, so it fails when a small control is crowded by another one.
+- **Generic components:** Nuxt UI's inputs are generic, which Storybook's strict `Meta` typing cannot express, so stories for wrappers are typed loosely (`component: PX as never`).
+- **A string alias for declaration emit:** `components.ts` types the registry as `Record<ComponentName, Component>`; inferring it exposed a pnpm-internal path (TS2742).

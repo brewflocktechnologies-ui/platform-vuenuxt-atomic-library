@@ -233,6 +233,12 @@ importers:
       '@nuxt/ui':
         specifier: ^4.13.2
         version: 4.13.2(083b9046258baeb961f7fa70e4ece027)
+      '@storybook/addon-docs':
+        specifier: ^10.6.10
+        version: 10.6.10(@types/react@19.3.3)(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
+      '@storybook/vue3-vite':
+        specifier: ^10.6.10
+        version: 10.6.10(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(typescript@5.9.3)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))
       '@vitejs/plugin-vue':
         specifier: ^6.1.1
         version: 6.1.1(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))
@@ -242,6 +248,9 @@ importers:
       jsdom:
         specifier: ^31.2.0
         version: 31.2.0
+      storybook:
+        specifier: ^10.6.10
+        version: 10.6.10(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5

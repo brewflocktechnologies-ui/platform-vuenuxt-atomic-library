@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Atoms/Button/Usage" />
+
+# PButton
+
+**Lifecycle:** beta · **Wraps:** Nuxt UI `UButton`
+
+The control for an action. One primary button per pane at rest.
+
+## Usage
+
+**Use it when**
+
+- Starting an action: send, save, take over, hand back
+
+**Do not use it when**
+
+- Navigating to another page: use `PLink`
+- An action that only shows an icon: use `PIconButton`, which adds the label and tooltip
+
+**Related:** `PIconButton`, `PLink`
+
+## Accessibility
+
+- Native `<button>`. A loading button is also disabled.
+- The accessible name is the visible label.
+
+## Keyboard
+
+- Enter or Space activates

@@ -9,7 +9,7 @@ export interface ParityOptions {
   /** The raw Nuxt UI component it wraps. */
   reference: Component
   /** Default slot text for both components. */
-  label?: string
+  label?: string | { tag: string; text: string }
 }
 
 export interface ParityGroup {
@@ -69,7 +69,10 @@ export function parityStory(opts: ParityOptions, group: ParityGroup): StoryObj {
         },
         sets.map((props) => {
           const name = caseName(props)
-          const slot = opts.label ? { default: () => opts.label } : undefined
+          const label = opts.label
+          const slot = label
+            ? { default: () => (typeof label === 'string' ? label : h(label.tag, label.text)) }
+            : undefined
           return h('div', { 'data-case': name, key: name, class: 'flex flex-col gap-1' }, [
             h('div', { class: 'text-xs text-muted' }, name),
             h(

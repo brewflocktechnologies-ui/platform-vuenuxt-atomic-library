@@ -1,9 +1,114 @@
 [
   {
+    "name": "PAvatar",
+    "layer": "atom",
+    "lifecycle": "beta",
+    "wraps": "UAvatar",
+    "description": "An avatar. Same props, slots and events as Nuxt UI's UAvatar."
+  },
+  {
+    "name": "PBadge",
+    "layer": "atom",
+    "lifecycle": "beta",
+    "wraps": "UBadge",
+    "description": "A badge. Same props, slots and events as Nuxt UI's UBadge."
+  },
+  {
     "name": "PButton",
     "layer": "atom",
     "lifecycle": "beta",
     "wraps": "UButton",
     "description": "A button. Same props, slots and events as Nuxt UI's UButton."
+  },
+  {
+    "name": "PCheckbox",
+    "layer": "atom",
+    "lifecycle": "beta",
+    "wraps": "UCheckbox",
+    "description": "A checkbox. Same props, slots and events as Nuxt UI's UCheckbox."
+  },
+  {
+    "name": "PIcon",
+    "layer": "atom",
+    "lifecycle": "beta",
+    "wraps": "UIcon",
+    "description": "An icon. Same props, slots and events as Nuxt UI's UIcon."
+  },
+  {
+    "name": "PIconButton",
+    "layer": "atom",
+    "lifecycle": "beta",
+    "description": "An icon-only button with a required accessible name and a tooltip. Built from UButton and UTooltip.",
+    "builtFrom": ["UButton", "UTooltip"]
+  },
+  {
+    "name": "PInput",
+    "layer": "atom",
+    "lifecycle": "beta",
+    "wraps": "UInput",
+    "description": "A text input. Same props, slots and events as Nuxt UI's UInput."
+  },
+  {
+    "name": "PKbd",
+    "layer": "atom",
+    "lifecycle": "beta",
+    "wraps": "UKbd",
+    "description": "A keyboard key. Same props, slots and events as Nuxt UI's UKbd."
+  },
+  {
+    "name": "PLink",
+    "layer": "atom",
+    "lifecycle": "beta",
+    "wraps": "ULink",
+    "description": "A link. Same props, slots and events as Nuxt UI's ULink."
+  },
+  {
+    "name": "PSelect",
+    "layer": "atom",
+    "lifecycle": "beta",
+    "wraps": "USelectMenu",
+    "description": "A select with search. Same props, slots and events as Nuxt UI's USelectMenu."
+  },
+  {
+    "name": "PSpinner",
+    "layer": "atom",
+    "lifecycle": "beta",
+    "description": "An indeterminate loading indicator, announced to screen readers and still when motion is reduced.",
+    "builtFrom": ["UIcon"]
+  },
+  {
+    "name": "PStatusDot",
+    "layer": "atom",
+    "lifecycle": "beta",
+    "description": "A small coloured dot for a status, with a required accessible name.",
+    "builtFrom": []
+  },
+  {
+    "name": "PSwitch",
+    "layer": "atom",
+    "lifecycle": "beta",
+    "wraps": "USwitch",
+    "description": "A switch. Same props, slots and events as Nuxt UI's USwitch."
+  },
+  {
+    "name": "PTextarea",
+    "layer": "atom",
+    "lifecycle": "beta",
+    "wraps": "UTextarea",
+    "description": "A multi-line text input. Same props, slots and events as Nuxt UI's UTextarea."
+  },
+  {
+    "name": "PTimestamp",
+    "layer": "atom",
+    "lifecycle": "beta",
+    "description": "A date or time in the agent's locale and time zone, relative or absolute, in a <time> element.",
+    "builtFrom": ["UTooltip"]
+  },
+  {
+    "name": "PTooltip",
+    "layer": "atom",
+    "lifecycle": "beta",
+    "wraps": "UTooltip",
+    "description": "A tooltip. Same props, slots and events as Nuxt UI's UTooltip."
   }
 ]
