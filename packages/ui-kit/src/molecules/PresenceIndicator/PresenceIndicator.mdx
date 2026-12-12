@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Molecules/PresenceIndicator/Usage" />
+
+# PPresenceIndicator
+
+**Lifecycle:** beta · **Built from:** `PStatusDot` and a text label
+
+An agent's availability: online, busy, away or offline.
+
+## Usage
+
+**Use it when**
+
+- Showing whether a teammate or yourself can take conversations
+
+**Do not use it when**
+
+- Showing who owns a conversation: use `POwnerBadge`
+- Showing the connection to the server: use `PConnectionBanner`
+
+**Related:** `PStatusDot`, `POwnerBadge`, `PConnectionBanner`
+
+## Accessibility
+
+- The dot has an accessible name, or a visible label sits next to it (then the dot is hidden from screen readers so the status is read once).
+- Colour follows the presence tokens: online success, busy error, away warning, offline neutral.
+
+## Keyboard
+
+- Not interactive

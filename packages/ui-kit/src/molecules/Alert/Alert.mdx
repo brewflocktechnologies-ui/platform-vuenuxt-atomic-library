@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Molecules/Alert/Usage" />
+
+# PAlert
+
+**Lifecycle:** beta · **Wraps:** Nuxt UI `UAlert`
+
+A message about something that matters now, placed where it applies.
+
+## Usage
+
+**Use it when**
+
+- A handoff escalation, a failed send, an AI service problem
+
+**Do not use it when**
+
+- A short confirmation that disappears: use a toast
+- Connection status: use `PConnectionBanner`
+
+**Related:** `PConnectionBanner`
+
+## Accessibility
+
+- Role `alert` is not added automatically. Announce important ones through `useAnnouncer`.
+- Colour is never the only signal: keep the icon and the title.
+
+## Keyboard
+
+- A close button, if any, is a normal button

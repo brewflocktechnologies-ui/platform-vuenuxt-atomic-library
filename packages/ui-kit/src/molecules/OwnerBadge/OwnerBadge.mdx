@@ -1,0 +1,38 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Molecules/OwnerBadge/Usage" />
+
+# POwnerBadge
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UBadge` (subtle) with a fixed colour, icon and label per owner
+
+Shows who has a conversation: the AI, the queue, you, or a teammate.
+
+| Owner      | Colour  | Icon  | Label                           |
+| ---------- | ------- | ----- | ------------------------------- |
+| `ai`       | info    | bot   | AI                              |
+| `queue`    | warning | inbox | Queue                           |
+| `me`       | success | user  | You                             |
+| `teammate` | neutral | users | Teammate (or the person's name) |
+
+## Usage
+
+**Use it when**
+
+- A list row, thread header or composer needs to say who owns the conversation
+
+**Do not use it when**
+
+- You need a status that is not an owner: use `PBadge`
+- You want to recolour it for a tenant. Owner colours never change with the brand.
+
+**Related:** `PBadge`, `PAiLabel`, `PPresenceIndicator`
+
+## Accessibility
+
+- Ownership is shown by label, icon and colour together. Remove the colour (see the Grayscale story) and the owner is still clear.
+- The labels come from the app's messages (`owner.ai`, `owner.queue`, `owner.me`, `owner.teammate`).
+
+## Keyboard
+
+- Not interactive

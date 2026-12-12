@@ -1,0 +1,157 @@
+[
+  {
+    "layer": "atoms",
+    "name": "Skeleton",
+    "wraps": "Skeleton",
+    "description": "A loading placeholder. Same props, slots and events as Nuxt UI's USkeleton.",
+    "parityGroups": [
+      {
+        "name": "Shapes",
+        "cases": [
+          { "class": "h-4 w-32" },
+          { "class": "h-4 w-48" },
+          { "class": "size-10 rounded-full" },
+          { "class": "h-20 w-full" }
+        ]
+      }
+    ],
+    "testCases": [{ "class": "h-4 w-32" }, { "class": "size-10 rounded-full" }],
+    "storyArgs": [
+      { "name": "Line", "args": { "class": "h-4 w-48" } },
+      { "name": "Circle", "args": { "class": "size-10 rounded-full" } }
+    ],
+    "usage": {
+      "summary": "A grey shape that stands in for content while it loads. Use it when you know what the content will look like.",
+      "when": ["The shape of the content is known: a list row, a card, a message"],
+      "whenNot": ["The wait is short or the shape is unknown: use `PSpinner`"],
+      "related": ["PSpinner"],
+      "accessibility": [
+        "Decorative. Put `aria-busy=\"true\"` on the region that is loading, and announce when it is ready."
+      ],
+      "keyboard": ["Not interactive"]
+    }
+  },
+  {
+    "layer": "molecules",
+    "name": "FormField",
+    "wraps": "FormField",
+    "slot": "Control",
+    "description": "A label, hint and error around a control. Same props, slots and events as Nuxt UI's UFormField.",
+    "parityGroups": [
+      {
+        "name": "States",
+        "cases": [
+          { "label": "Email" },
+          { "label": "Email", "description": "We reply to this address", "required": true },
+          { "label": "Name", "hint": "Optional" },
+          { "label": "Name", "error": "Name is required" },
+          { "label": "Name", "help": "As on your ID" },
+          { "label": "Small", "size": "xs" },
+          { "label": "Large", "size": "xl" }
+        ]
+      }
+    ],
+    "testCases": [
+      { "label": "Email" },
+      { "label": "Name", "error": "Name is required" },
+      { "label": "Email", "description": "We reply here", "required": true }
+    ],
+    "storyArgs": [
+      { "name": "Default", "args": { "label": "Email" } },
+      { "name": "WithError", "args": { "label": "Name", "error": "Name is required" } },
+      {
+        "name": "WithHelp",
+        "args": { "label": "Email", "description": "We reply to this address", "required": true }
+      }
+    ],
+    "usage": {
+      "summary": "Gives a control a visible label, help text and an error, and connects them for screen readers.",
+      "when": ["Every form control in settings and dialogs"],
+      "whenNot": ["The composer and search, which have their own labels"],
+      "related": ["PInput", "PTextarea", "PSelect"],
+      "accessibility": [
+        "Links the label, description and error to the control (`for`, `aria-describedby`, `aria-invalid`). Errors are text, not just a red outline."
+      ],
+      "keyboard": ["Not interactive itself"]
+    }
+  },
+  {
+    "layer": "molecules",
+    "name": "Alert",
+    "wraps": "Alert",
+    "description": "An alert. Same props, slots and events as Nuxt UI's UAlert.",
+    "parityGroups": [
+      {
+        "name": "ColorsAndVariants",
+        "base": { "title": "Heads up", "description": "Something needs attention." },
+        "matrix": {
+          "color": ["primary", "info", "success", "warning", "error", "neutral"],
+          "variant": ["solid", "outline", "soft", "subtle"]
+        }
+      },
+      {
+        "name": "Options",
+        "base": { "title": "Heads up", "description": "Something needs attention." },
+        "cases": [
+          { "icon": "i-lucide-info" },
+          { "title": "Only a title" },
+          { "description": "Only a description" },
+          { "orientation": "horizontal", "actions": [{ "label": "Retry" }] }
+        ]
+      }
+    ],
+    "testCases": [
+      {
+        "title": "Heads up",
+        "description": "Something needs attention.",
+        "color": "warning",
+        "variant": "subtle",
+        "icon": "i-lucide-triangle-alert"
+      },
+      { "title": "Only a title" }
+    ],
+    "storyArgs": [
+      {
+        "name": "Default",
+        "args": {
+          "title": "Heads up",
+          "description": "Something needs attention.",
+          "icon": "i-lucide-info"
+        }
+      },
+      {
+        "name": "Warning",
+        "args": {
+          "title": "Reply due soon",
+          "color": "warning",
+          "variant": "subtle",
+          "icon": "i-lucide-clock"
+        }
+      },
+      {
+        "name": "Error",
+        "args": {
+          "title": "Message not sent",
+          "description": "Check your connection and try again.",
+          "color": "error",
+          "variant": "subtle",
+          "icon": "i-lucide-circle-alert"
+        }
+      }
+    ],
+    "usage": {
+      "summary": "A message about something that matters now, placed where it applies.",
+      "when": ["A handoff escalation, a failed send, an AI service problem"],
+      "whenNot": [
+        "A short confirmation that disappears: use a toast",
+        "Connection status: use `PConnectionBanner`"
+      ],
+      "related": ["PConnectionBanner"],
+      "accessibility": [
+        "Role `alert` is not added automatically. Announce important ones through `useAnnouncer`.",
+        "Colour is never the only signal: keep the icon and the title."
+      ],
+      "keyboard": ["A close button, if any, is a normal button"]
+    }
+  }
+]

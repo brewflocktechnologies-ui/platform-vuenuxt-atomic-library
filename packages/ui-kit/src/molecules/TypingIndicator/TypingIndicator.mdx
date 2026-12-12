@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Molecules/TypingIndicator/Usage" />
+
+# PTypingIndicator
+
+**Lifecycle:** beta · **Built from:** Nuxt UI semantic utilities (three bouncing dots) and text
+
+Shows that the customer, the AI or a teammate is typing.
+
+## Usage
+
+**Use it when**
+
+- Realtime typing events arrive for the open conversation
+
+**Do not use it when**
+
+- Something is loading: use `PSpinner`
+
+**Related:** `PChatThread`, `PSpinner`
+
+## Accessibility
+
+- A status region, read once when it appears. Show it only while someone is typing, so it is not announced over and over.
+- The dots are hidden from screen readers; the text ("Ada is typing") carries the meaning.
+- The dots stand still for users who prefer reduced motion.
+
+## Keyboard
+
+- Not interactive

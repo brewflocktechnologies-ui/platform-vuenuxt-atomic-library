@@ -1,0 +1,39 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Molecules/MessageBubble/Usage" />
+
+# PMessageBubble
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UChatMessage`, `PAiLabel`, `PTimestamp`
+
+One message in a conversation. Five authors, each picking between options Nuxt UI already has:
+
+| Author     | Side   | Variant | Colour  | Extra                            |
+| ---------- | ------ | ------- | ------- | -------------------------------- |
+| `customer` | left   | soft    | neutral |                                  |
+| `ai`       | left   | subtle  | info    | AI label, sources and confidence |
+| `agent`    | right  | solid   | primary | time and delivery status         |
+| `system`   | centre | naked   | neutral | quiet text                       |
+| `note`     | right  | subtle  | warning | "Private note" label and a lock  |
+
+## Usage
+
+**Use it when**
+
+- Rendering messages in the thread (`PChatThread` does it for you)
+
+**Do not use it when**
+
+- Showing a draft the agent has not sent yet: use `PAiDraftPanel`
+
+**Related:** `PChatThread`, `PAiLabel`, `PTimestamp`, `PComposer`
+
+## Accessibility
+
+- Screen readers hear who wrote it before the text. Every AI message carries the AI label, and a private note carries a label and an icon: authorship is never shown by colour alone.
+- The text is plain: line breaks are kept and markup is shown as text, not interpreted.
+- The author colours are the author design tokens and never change with the tenant.
+
+## Keyboard
+
+- Not interactive

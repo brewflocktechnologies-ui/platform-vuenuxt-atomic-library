@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Molecules/HandoffReasonTag/Usage" />
+
+# PHandoffReasonTag
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UBadge` (neutral, outline)
+
+Why the AI handed a conversation to a person: a refund request, a complaint, a request for a human, low confidence, a policy decision, or something else.
+
+## Usage
+
+**Use it when**
+
+- A handoff packet, a list row or a thread header needs to show the reason in a few words
+
+**Do not use it when**
+
+- Showing who has the conversation: use `POwnerBadge`
+
+**Related:** `PHandoffPacketCard`, `POwnerBadge`
+
+## Accessibility
+
+- Plain-language text and an icon. The wording follows the content rules: "Refund request", not "ESCALATION_REFUND".
+- Neutral on purpose: the reason is information, not an alert.
+
+## Keyboard
+
+- Not interactive

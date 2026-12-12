@@ -1,0 +1,35 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Molecules/ConversationListItem/Usage" />
+
+# PConversationListItem
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UButton` (ghost or soft, block) with `PAvatar`, `POwnerBadge`, `PTimestamp`, `PBadge`, `PSlaTimer`
+
+One row in the conversation list: who, the last message, when, who owns it, how many are unread and when a reply is due.
+
+## Usage
+
+**Use it when**
+
+- Listing conversations (`PConversationList` does it for you)
+
+**Do not use it when**
+
+- Showing a person in a contact panel: use `PAvatar` and text
+
+**Related:** `PConversationList`, `POwnerBadge`, `PSlaTimer`
+
+## Density
+
+The row height is the design token `--p-conversation-row-height`: 4rem comfortable, 3rem compact (the inbox default). At 1080p the compact list shows at least 12 rows.
+
+## Accessibility
+
+- The whole row is one real button. The selected row has `aria-current="true"`. The list that holds rows sets listbox roles if it needs them.
+- The unread count has a text equivalent ("3 unread"), and the owner is shown by label and icon as well as colour.
+- Long names and previews truncate; the row never grows.
+
+## Keyboard
+
+- Enter or Space opens the conversation; arrow-key movement between rows is provided by `PConversationList`

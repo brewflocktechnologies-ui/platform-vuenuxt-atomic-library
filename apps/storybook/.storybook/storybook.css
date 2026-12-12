@@ -2,3 +2,5 @@
 @import '@nuxt/ui';
 @import '@brewflocktechnologies-ui/ui-tokens/tailwind.css';
 @import '@brewflocktechnologies-ui/ui-tokens/tokens.css';
+/* The kit's own classes (such as h-(--p-conversation-row-height)) live in the kit source, not in this app. */
+@source '../../../packages/ui-kit/src';

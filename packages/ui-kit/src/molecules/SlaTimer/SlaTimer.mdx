@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Molecules/SlaTimer/Usage" />
+
+# PSlaTimer
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UBadge` (subtle) and a shared one-second clock
+
+A countdown to the time a reply is due, and a count-up once it is overdue.
+
+| State    | When                          | Colour  | Icon             |
+| -------- | ----------------------------- | ------- | ---------------- |
+| On track | more than `warnBeforeMs` left | success | clock            |
+| Due soon | `warnBeforeMs` or less left   | warning | clock alert      |
+| Overdue  | past the deadline             | error   | warning triangle |
+
+## Usage
+
+**Use it when**
+
+- A conversation has a response deadline an agent must watch
+
+**Do not use it when**
+
+- Showing when something happened: use `PTimestamp`
+
+**Related:** `PTimestamp`, `POwnerBadge`
+
+## Accessibility
+
+- `role="timer"` with `aria-live="off"`: the ticking text is not read out every second.
+- A change of state is announced once: "Reply due soon" politely, "Reply is overdue" assertively (at most one assertive message every 5 seconds, app-wide).
+- The state is also in text for screen readers, never colour alone.
+
+## Keyboard
+
+- Not interactive

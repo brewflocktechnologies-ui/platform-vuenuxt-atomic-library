@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Atoms/Skeleton/Usage" />
+
+# PSkeleton
+
+**Lifecycle:** beta · **Wraps:** Nuxt UI `USkeleton`
+
+A grey shape that stands in for content while it loads. Use it when you know what the content will look like.
+
+## Usage
+
+**Use it when**
+
+- The shape of the content is known: a list row, a card, a message
+
+**Do not use it when**
+
+- The wait is short or the shape is unknown: use `PSpinner`
+
+**Related:** `PSpinner`
+
+## Accessibility
+
+- Decorative. Put `aria-busy="true"` on the region that is loading, and announce when it is ready.
+
+## Keyboard
+
+- Not interactive

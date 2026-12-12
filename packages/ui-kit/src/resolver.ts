@@ -6,22 +6,38 @@ export interface ResolvedComponent {
 
 // Keep in sync with src/components.ts. A test checks that they match.
 export const componentNames = [
+  'PAiLabel',
+  'PAlert',
+  'PAttachmentChip',
   'PAvatar',
   'PBadge',
   'PButton',
+  'PCannedResponseItem',
   'PCheckbox',
+  'PConnectionBanner',
+  'PConversationListItem',
+  'PEmptyState',
+  'PFormField',
+  'PHandoffReasonTag',
   'PIcon',
   'PIconButton',
   'PInput',
   'PKbd',
   'PLink',
+  'PMessageBubble',
+  'POwnerBadge',
+  'PPresenceIndicator',
+  'PSearchField',
   'PSelect',
+  'PSkeleton',
+  'PSlaTimer',
   'PSpinner',
   'PStatusDot',
   'PSwitch',
   'PTextarea',
   'PTimestamp',
   'PTooltip',
+  'PTypingIndicator',
 ] as const
 
 export function PlatformUIResolver() {

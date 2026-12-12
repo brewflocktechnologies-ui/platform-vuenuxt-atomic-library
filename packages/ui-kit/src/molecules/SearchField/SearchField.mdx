@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Molecules/SearchField/Usage" />
+
+# PSearchField
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UInput`, `PIconButton`, `PKbd`
+
+A search box with a search icon, a clear button and a keyboard hint. Use it with `v-model`; it also emits `search` after a short pause, so the app does not search on every keystroke.
+
+## Usage
+
+**Use it when**
+
+- Searching conversations, replies or contacts
+
+**Do not use it when**
+
+- Entering other text: use `PInput`
+- Searching across everything with commands: use the command palette
+
+**Related:** `PInput`, `PFilterBar`, `PCommandPalette`
+
+## Accessibility
+
+- Wrapped in `role="search"`. The input has an accessible name ("Search" by default; set `label` when there is more than one).
+- The clear button has a name ("Clear search") and is in the tab order. The hint key is decorative.
+- Press `/` anywhere (not while typing in another field) to focus it. Press Escape to clear.
+
+## Keyboard
+
+- `/` focuses the field, Escape clears it, Enter keeps the text, Tab moves to the clear button

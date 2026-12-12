@@ -67,3 +67,14 @@ Latest versions found on the npm registry on 2026-12-12. "Chosen" is what the re
 - **Target size (WCAG 2.5.8):** Nuxt UI draws a 16 px checkbox and a 20 px switch. They pass through the "spacing" exception, and inline links through the "inline" exception. The test applies both exceptions, so it fails when a small control is crowded by another one.
 - **Generic components:** Nuxt UI's inputs are generic, which Storybook's strict `Meta` typing cannot express, so stories for wrappers are typed loosely (`component: PX as never`).
 - **A string alias for declaration emit:** `components.ts` types the registry as `Record<ComponentName, Component>`; inferring it exposed a pnpm-internal path (TS2742).
+
+## Step 08 findings (molecules and shared services)
+
+- **13 molecules from the inventory plus the three approved additions** (`PFormField`, `PAlert`, and `PSkeleton` as an atom): 32 components in total across atoms and molecules.
+- **`PToast` is a composable, not a component.** A Reka UI toast needs the toaster that `<UApp>` provides, so a stand-alone wrapper cannot render in a story or a test. `usePlatformToast().notify()` adds toasts with safe defaults (an icon per colour, a close button, errors stay until closed). It does not announce a second time, because Nuxt UI's toasts already sit in a live region. This differs from the plan, which said toasts would route through `useAnnouncer`.
+- **`useAnnouncer`** creates two live regions in `<body>` on first use: polite (`role=status`) and assertive (`role=alert`). An assertive message that arrives within 5 seconds of the last is held and only the latest is read when the window ends (tested with fake timers).
+- **Messages:** `defaultMessages` holds every text the kit shows (English, sentence case, no exclamation marks). An app passes `messages` to `PlatformUI` to translate; missing keys fall back to English.
+- **A template that starts with an HTML comment is a fragment**, so a test's `wrapper.attributes()` reads the comment. Keep comments inside the root element or in the script.
+- **Tailwind only generates the classes it can see.** Storybook's CSS needs `@source` for the kit's own source (`h-(--p-conversation-row-height)`, `bg-(--p-color-feedback-success)`); apps get the same through `@source` on the kit's `dist`. Until that was added, the row height token had no effect in Storybook, which the density test caught.
+- **Composites built on Nuxt UI components** keep Nuxt UI's own props: `PConversationListItem` is a `UButton` (ghost, or soft when selected) with its own content; a hand-made button would trip `ds/no-imitation-html`.
+- **Kit JavaScript is 33 KB gzip** for 32 components, against a 60 KB budget for the whole of release 1.

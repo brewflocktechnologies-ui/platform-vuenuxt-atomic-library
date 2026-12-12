@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Molecules/AttachmentChip/Usage" />
+
+# PAttachmentChip
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UChatAttachment`
+
+A file in the composer or in a message: its name, type and size, with an optional remove button and upload and error states.
+
+## Usage
+
+**Use it when**
+
+- A file is attached to a reply, or shown in a message
+
+**Do not use it when**
+
+- Showing an inline image in a message: render it in the message itself
+
+**Related:** `PComposer`, `PMessageBubble`
+
+## Accessibility
+
+- The remove button is a real button in the tab order, with an accessible name from Nuxt UI.
+- Upload and error states are shown by icon and by `data-status`; announce a failed upload through `useAnnouncer`.
+- Long names truncate; the full name stays in the DOM.
+
+## Keyboard
+
+- Tab to the remove button; Enter or Space removes

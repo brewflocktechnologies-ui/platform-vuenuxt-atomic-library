@@ -1,5 +1,24 @@
 [
   {
+    "name": "PAiLabel",
+    "layer": "molecule",
+    "lifecycle": "beta",
+    "description": "AiLabel."
+  },
+  {
+    "name": "PAlert",
+    "layer": "molecule",
+    "lifecycle": "beta",
+    "wraps": "UAlert",
+    "description": "An alert. Same props, slots and events as Nuxt UI's UAlert."
+  },
+  {
+    "name": "PAttachmentChip",
+    "layer": "molecule",
+    "lifecycle": "beta",
+    "description": "AttachmentChip."
+  },
+  {
     "name": "PAvatar",
     "layer": "atom",
     "lifecycle": "beta",
@@ -21,11 +40,48 @@
     "description": "A button. Same props, slots and events as Nuxt UI's UButton."
   },
   {
+    "name": "PCannedResponseItem",
+    "layer": "molecule",
+    "lifecycle": "beta",
+    "description": "CannedResponseItem."
+  },
+  {
     "name": "PCheckbox",
     "layer": "atom",
     "lifecycle": "beta",
     "wraps": "UCheckbox",
     "description": "A checkbox. Same props, slots and events as Nuxt UI's UCheckbox."
+  },
+  {
+    "name": "PConnectionBanner",
+    "layer": "molecule",
+    "lifecycle": "beta",
+    "description": "ConnectionBanner."
+  },
+  {
+    "name": "PConversationListItem",
+    "layer": "molecule",
+    "lifecycle": "beta",
+    "description": "ConversationListItem."
+  },
+  {
+    "name": "PEmptyState",
+    "layer": "molecule",
+    "lifecycle": "beta",
+    "description": "EmptyState."
+  },
+  {
+    "name": "PFormField",
+    "layer": "molecule",
+    "lifecycle": "beta",
+    "wraps": "UFormField",
+    "description": "A label, hint and error around a control. Same props, slots and events as Nuxt UI's UFormField."
+  },
+  {
+    "name": "PHandoffReasonTag",
+    "layer": "molecule",
+    "lifecycle": "beta",
+    "description": "HandoffReasonTag."
   },
   {
     "name": "PIcon",
@@ -63,11 +119,48 @@
     "description": "A link. Same props, slots and events as Nuxt UI's ULink."
   },
   {
+    "name": "PMessageBubble",
+    "layer": "molecule",
+    "lifecycle": "beta",
+    "description": "MessageBubble."
+  },
+  {
+    "name": "POwnerBadge",
+    "layer": "molecule",
+    "lifecycle": "beta",
+    "description": "OwnerBadge."
+  },
+  {
+    "name": "PPresenceIndicator",
+    "layer": "molecule",
+    "lifecycle": "beta",
+    "description": "PresenceIndicator."
+  },
+  {
+    "name": "PSearchField",
+    "layer": "molecule",
+    "lifecycle": "beta",
+    "description": "SearchField."
+  },
+  {
     "name": "PSelect",
     "layer": "atom",
     "lifecycle": "beta",
     "wraps": "USelectMenu",
     "description": "A select with search. Same props, slots and events as Nuxt UI's USelectMenu."
+  },
+  {
+    "name": "PSkeleton",
+    "layer": "atom",
+    "lifecycle": "beta",
+    "wraps": "USkeleton",
+    "description": "A loading placeholder. Same props, slots and events as Nuxt UI's USkeleton."
+  },
+  {
+    "name": "PSlaTimer",
+    "layer": "molecule",
+    "lifecycle": "beta",
+    "description": "SlaTimer."
   },
   {
     "name": "PSpinner",
@@ -110,5 +203,11 @@
     "lifecycle": "beta",
     "wraps": "UTooltip",
     "description": "A tooltip. Same props, slots and events as Nuxt UI's UTooltip."
+  },
+  {
+    "name": "PTypingIndicator",
+    "layer": "molecule",
+    "lifecycle": "beta",
+    "description": "TypingIndicator."
   }
 ]

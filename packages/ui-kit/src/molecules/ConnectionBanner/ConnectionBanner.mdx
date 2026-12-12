@@ -1,0 +1,36 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Molecules/ConnectionBanner/Usage" />
+
+# PConnectionBanner
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UAlert` (subtle) and `useAnnouncer`
+
+Tells the agent when the realtime connection is not live.
+
+| State          | Look                                           | Announced                           |
+| -------------- | ---------------------------------------------- | ----------------------------------- |
+| `live`         | hidden (a short "Back online" after a problem) | politely                            |
+| `reconnecting` | warning                                        | politely                            |
+| `offline`      | error                                          | assertively: messages will not send |
+
+## Usage
+
+**Use it when**
+
+- At the top of the app shell, bound to the realtime connection state
+
+**Do not use it when**
+
+- Showing an error about one action: use `PAlert`
+
+**Related:** `PAlert`, `PPresenceIndicator`
+
+## Accessibility
+
+- It does not carry its own `aria-live`. It announces through `useAnnouncer`, so the app-wide limit of one assertive message every 5 seconds holds even when the connection flaps.
+- The state is in text and an icon, as well as colour.
+
+## Keyboard
+
+- Not interactive

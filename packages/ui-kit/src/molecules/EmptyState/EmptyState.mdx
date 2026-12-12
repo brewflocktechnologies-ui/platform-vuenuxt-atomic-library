@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Molecules/EmptyState/Usage" />
+
+# PEmptyState
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UEmpty`
+
+What a pane shows when it has nothing to show. Four kinds, each with its own icon and plain wording.
+
+| Kind               | Used when                                |
+| ------------------ | ---------------------------------------- |
+| `no-conversations` | The list is empty                        |
+| `no-selection`     | No conversation is open                  |
+| `no-results`       | A search or filter found nothing         |
+| `error`            | Loading failed. Add a "Try again" action |
+
+## Usage
+
+**Use it when**
+
+- Any list, thread or panel can be empty or fail to load
+
+**Do not use it when**
+
+- The content is loading: use `PSkeleton` or `PSpinner`
+
+**Related:** `PSkeleton`, `PSpinner`, `PAlert`
+
+## Accessibility
+
+- A real heading ("No results") with an icon. Wording is sentence case, calm, with no exclamation marks. Pass `title` and `description` to be more specific.
+- A failure should also be announced with `useAnnouncer`.
+
+## Keyboard
+
+- Not interactive; actions are normal buttons

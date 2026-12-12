@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Molecules/CannedResponseItem/Usage" />
+
+# PCannedResponseItem
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UButton` (ghost, block) and `PKbd`
+
+One saved reply in the composer's `/` menu: its title, the start of its text and the shortcut that inserts it.
+
+## Usage
+
+**Use it when**
+
+- Listing saved replies the agent can insert
+
+**Do not use it when**
+
+- Listing commands or navigation: use the command palette
+
+**Related:** `PComposer`, `PCommandPalette`, `PKbd`
+
+## Accessibility
+
+- One real button. The shortcut keys are decorative for screen readers.
+- Title and preview truncate; the full text is inserted on selection.
+
+## Keyboard
+
+- Enter or Space inserts the reply; the list around it provides arrow-key movement
