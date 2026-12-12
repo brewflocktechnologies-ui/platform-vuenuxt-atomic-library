@@ -4,7 +4,38 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "echo \"Storybook is set up in Step 04\"",
-    "test": "echo \"Storybook tests are set up in Step 04\""
+    "dev": "storybook dev -p 6006 --disable-telemetry",
+    "build": "storybook build -o storybook-static --quiet --disable-telemetry",
+    "serve:static": "http-server storybook-static -p 6007 -s -c-1",
+    "typecheck": "vue-tsc --noEmit",
+    "test:parity": "playwright test tests/parity.spec.ts",
+    "test:a11y": "playwright test tests/a11y.spec.ts",
+    "test:visual": "playwright test tests/visual.spec.ts",
+    "test:stories": "playwright test tests/stories-render.spec.ts tests/selftest.spec.ts",
+    "test:all": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@brewflocktechnologies-ui/ui-kit": "workspace:*",
+    "@brewflocktechnologies-ui/ui-tokens": "workspace:*",
+    "@iconify-json/lucide": "^1.2.165",
+    "@nuxt/ui": "^4.13.2",
+    "@playwright/test": "^1.66.0",
+    "@storybook/addon-a11y": "^10.6.10",
+    "@storybook/addon-docs": "^10.6.10",
+    "@storybook/vue3-vite": "^10.6.10",
+    "@types/node": "^26.6.12",
+    "@types/pngjs": "^6.0.5",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "http-server": "^14.1.1",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "storybook": "^10.6.10",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8",
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.1",
+    "vue-tsc": "^3.4.1"
   }
 }

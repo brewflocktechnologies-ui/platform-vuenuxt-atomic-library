@@ -35,3 +35,17 @@ Latest versions found on the npm registry on 2026-12-12. "Chosen" is what the re
 - **Wrapper pattern chosen:** typed pass-through (see `docs/wrapper-pattern.md`). The `defineProps<ButtonProps>()` variant compiled but changed boolean props, so it was rejected.
 - **Nuxt UI ships its own ESLint integration** (`@nuxt/ui/eslint`, built on `eslint-plugin-better-tailwindcss`). Not used here. Our rules enforce the kit's stricter policy (no palette shades at all).
 - **Not tested yet:** `UChat*`, `UScrollArea` virtualisation and `UDashboard*` in plain Vue (checked when each component is built).
+
+## Step 04 findings (Storybook and the pixel gate)
+
+- **Storybook 10.6.10** with `@storybook/vue3-vite` (the plan said 10; 11 is out). Vite 7 works. Telemetry is switched off with `--disable-telemetry`. `vue-docgen-api` is deprecated in v10 (Storybook warns); switching to the `vue-component-meta` docgen is part of Step 11.
+- **Vue plugin:** `viteFinal` adds `@vitejs/plugin-vue` explicitly. Without it, `.vue` files from Nuxt UI were not compiled.
+- **CSF:** `export default` must be an object literal (a call such as `parityMeta()` fails indexing). Stories can still be created by calls (`export const X = parityStory(...)`).
+- **Playwright 1.66** with Chromium. CI runs it in the `mcr.microsoft.com/playwright:v1.66.0-noble` container (check the tag exists when the workflow first runs).
+- **Pixel gate result:** `PButton` is pixel-identical to `UButton` in light and dark for 42 colour x variant pairs, 30 size x variant pairs, 7 state cases and hover and focus on 9 pairs.
+- **Two measurement problems found and fixed in the harness:**
+  - Rendering kit and reference side by side produced 2 to 30 pixel differences even though the DOM was identical (sub-pixel float rounding at different x positions). The test now loads each side in its own page load, so both are drawn at the same position.
+  - Animated spinners differ by timing, so the test freezes animations and transitions on both sides.
+- **Self-test:** a story whose "kit" side differs by one pixel must fail the comparison (`tests/selftest.spec.ts`).
+- **Icons** are inline SVG from the bundled `@iconify-json/lucide` collection. No network request is needed (decision C8 confirmed).
+- **Accessibility gate:** axe finds no serious or critical issues on any story except for `color-contrast`, which is switched off in `tests/a11y.spec.ts` until the Step 05 audit.

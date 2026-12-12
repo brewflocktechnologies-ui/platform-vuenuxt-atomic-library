@@ -16,3 +16,4 @@ playwright-report
 packages/tokens/src/generated
 packages/ui-kit/auto-imports.d.ts
 packages/ui-kit/components.d.ts
+apps/storybook/storybook-static

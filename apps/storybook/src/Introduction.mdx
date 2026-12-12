@@ -1,0 +1,28 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Introduction" />
+
+# Platform UI
+
+Design tokens and Vue components that wrap [Nuxt UI](https://ui.nuxt.com) v4. Every component looks exactly like its Nuxt UI counterpart, in light and dark mode.
+
+## Principles
+
+| Principle                             | Review test                                                          |
+| ------------------------------------- | -------------------------------------------------------------------- |
+| Ownership is always visible           | Grayscale screenshot: can you still tell the owner?                  |
+| Calm by default, loud when it matters | No more than one accent-coloured element per pane at rest            |
+| Dense but scannable                   | The list shows at least 12 conversations at 1080p in compact density |
+| AI is labelled and overrulable        | Every AI surface has a visible AI label and an undo or discard path  |
+| Keyboard first                        | Complete the five core tasks without a pointer                       |
+| Accessible is the baseline            | Automated axe pass plus a contrast check of every theme              |
+
+## Sections
+
+- **Foundations**: tokens rendered from the build output (colour, type, spacing, motion, themes, density).
+- **Components**: one page per component, with the lifecycle badge.
+- **Patterns**: inbox recipes that combine components.
+- **Content**: voice, tone and microcopy.
+- **Parity**: the same component rendered next to raw Nuxt UI. A test requires identical pixels.
+
+Use the toolbar to switch mode, density, text direction and tenant colour for any story.

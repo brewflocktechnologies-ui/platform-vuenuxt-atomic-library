@@ -16,14 +16,16 @@
     "typecheck": "pnpm -r --if-present typecheck",
     "test": "pnpm tokens:build && pnpm -r --if-present test",
     "tokens:build": "pnpm --filter @brewflocktechnologies-ui/ui-tokens build",
-    "storybook": "pnpm --filter storybook dev",
+    "storybook": "pnpm tokens:build && pnpm --filter storybook dev",
     "dev": "pnpm --filter playground dev",
     "generate": "node tools/generate.mjs",
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "pnpm build && changeset publish",
     "prepare": "lefthook install",
-    "ds:exceptions": "node scripts/ds-exceptions.mjs --max 10"
+    "ds:exceptions": "node scripts/ds-exceptions.mjs --max 10",
+    "storybook:build": "pnpm tokens:build && pnpm --filter storybook build",
+    "test:parity": "pnpm storybook:build && pnpm --filter storybook test:parity"
   },
   "lint-staged": {
     "*.{ts,vue,js,mjs}": [

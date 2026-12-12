@@ -11,3 +11,5 @@ packages/tokens/src/primitives/color.json
 packages/tokens/src/generated
 **/auto-imports.d.ts
 **/components.d.ts
+apps/storybook/storybook-static
+apps/storybook/tests/__screenshots__

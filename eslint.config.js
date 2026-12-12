@@ -47,8 +47,12 @@ export default tseslint.config(
     ],
     languageOptions: { globals: globals.node },
   },
-  // Guardrails: the kit may wrap Nuxt UI but never style around it; apps only use kit components.
-  ...scope(ds.configs.kit, ['packages/ui-kit/src/**/*.{vue,ts}']),
-  ...scope(ds.configs.app, ['apps/*/src/**/*.{vue,ts}']),
+  // Guardrails: the kit and Storybook (which renders raw Nuxt UI as the parity reference) may import Nuxt UI but
+  // never style around it; apps only use kit components.
+  ...scope(ds.configs.kit, [
+    'packages/ui-kit/src/**/*.{vue,ts}',
+    'apps/storybook/{src,.storybook}/**/*.{vue,ts}',
+  ]),
+  ...scope(ds.configs.app, ['apps/playground/src/**/*.{vue,ts}']),
   prettier,
 )

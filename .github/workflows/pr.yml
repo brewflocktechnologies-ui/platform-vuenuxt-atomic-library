@@ -67,6 +67,123 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
 
+  storybook-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm tokens:build
+      - run: pnpm --filter storybook build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: storybook-static
+          path: apps/storybook/storybook-static
+
+  stories:
+    needs: storybook-build
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: storybook-static
+          path: apps/storybook/storybook-static
+      - run: pnpm --filter storybook exec playwright test tests/stories-render.spec.ts tests/selftest.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: stories-report
+          path: |
+            apps/storybook/playwright-report
+            apps/storybook/test-results
+
+  a11y:
+    needs: storybook-build
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: storybook-static
+          path: apps/storybook/storybook-static
+      - run: pnpm --filter storybook exec playwright test tests/a11y.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: a11y-report
+          path: |
+            apps/storybook/playwright-report
+            apps/storybook/test-results
+
+  parity:
+    needs: storybook-build
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: storybook-static
+          path: apps/storybook/storybook-static
+      - run: pnpm --filter storybook exec playwright test tests/parity.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: parity-report
+          path: |
+            apps/storybook/playwright-report
+            apps/storybook/test-results
+
+  visual:
+    needs: storybook-build
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: storybook-static
+          path: apps/storybook/storybook-static
+      - run: pnpm --filter storybook exec playwright test tests/visual.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: visual-report
+          path: |
+            apps/storybook/playwright-report
+            apps/storybook/test-results
+
   # Reserved gate names (enabled in later steps so branch protection is set once):
   tokens:
     runs-on: ubuntu-latest
