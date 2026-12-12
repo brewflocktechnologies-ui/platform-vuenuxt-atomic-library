@@ -112,3 +112,14 @@ export interface CommandGroup {
   label: string
   items: CommandItem[]
 }
+
+export interface NavItem {
+  label: string
+  icon?: string
+  /** A route (`/settings`) or a URL. */
+  to?: string
+  /** A count, such as unread conversations. */
+  badge?: string | number
+  /** Marks the current page. */
+  active?: boolean
+}

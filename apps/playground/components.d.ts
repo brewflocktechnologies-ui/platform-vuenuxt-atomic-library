@@ -13,8 +13,5 @@ declare module 'vue' {
   export interface GlobalComponents {
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
-    UApp: typeof import('./../../node_modules/.pnpm/@nuxt+ui@4.13.2_2f80cd571bed9a5e3b5c61cc5c4fad11/node_modules/@nuxt/ui/dist/runtime/components/App.vue')['default']
-    UButton: typeof import('./../../node_modules/.pnpm/@nuxt+ui@4.13.2_2f80cd571bed9a5e3b5c61cc5c4fad11/node_modules/@nuxt/ui/dist/runtime/components/Button.vue')['default']
-    UInput: typeof import('./../../node_modules/.pnpm/@nuxt+ui@4.13.2_2f80cd571bed9a5e3b5c61cc5c4fad11/node_modules/@nuxt/ui/dist/runtime/components/Input.vue')['default']
   }
 }

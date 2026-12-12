@@ -1,0 +1,44 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Templates/AppShell/Usage" />
+
+# PAppShell
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UApp`, `UDashboardGroup`, `UDashboardSidebar`, `UNavigationMenu`, `PAgentStatusMenu`, `PConnectionBanner`
+
+The frame around every page: a sidebar with the tenant's name or logo, the navigation and the agent's status; a main area; and the connection banner. It also provides Nuxt UI's context (toasts, tooltips, overlays) and creates the screen reader live regions.
+
+```vue
+<PAppShell
+  :brand="tenant.brand"
+  :navigation="nav"
+  :connection="connection"
+  v-model:agent-status="status"
+>
+  <RouterView />
+</PAppShell>
+```
+
+## Usage
+
+**Use it when**
+
+- Once, around the router view, in the signed-in part of the app
+
+**Do not use it when**
+
+- The sign-in page: use `PSignInLayout`
+
+**Related:** `PInboxLayout`, `PSettingsLayout`, `PErrorPage`, `usePageAnnouncer`
+
+## Accessibility
+
+- **Skip link** first in the tab order ("Skip to main content"), then the sidebar, then `<main id="main-content">`.
+- **Landmarks:** a named navigation, one main area.
+- **Route changes:** a single-page app does not reload, so call `usePageAnnouncer().announcePage('Settings')` from the router's `afterEach`. It sets the title, tells screen readers and moves focus to the main area.
+- **Live regions:** the polite and assertive regions are created when the shell mounts, so the first announcement is not lost.
+- On narrow screens the sidebar becomes a drawer with a toggle button.
+
+## Keyboard
+
+- Tab: skip link, sidebar, status menu, then the page; Enter on the skip link jumps to the main area

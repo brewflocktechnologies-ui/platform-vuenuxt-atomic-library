@@ -1,0 +1,38 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Templates/ErrorPage/Usage" />
+
+# PErrorPage
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UError` and `PButton`
+
+The page for 404, 403 and 500 errors, with a way back.
+
+```vue
+<PErrorPage :status="404" to="/inbox" />
+```
+
+## Usage
+
+**Use it when**
+
+- A route is not found, forbidden, or the app failed
+
+**Do not use it when**
+
+- One pane failed to load: use `PEmptyState kind="error"` with a retry
+
+**Related:** `PEmptyState`, `PAppShell`
+
+## Content
+
+Plain and calm: "Page not found. This page does not exist or has moved." No jargon, no exclamation marks.
+
+## Accessibility
+
+- The wording is fixed per status. The server's own error text is **never** shown, so internal detail cannot leak to the screen.
+- The back link is a real link. Use `usePageAnnouncer` so screen readers hear that the page changed.
+
+## Keyboard
+
+- Tab to "Back to the inbox"

@@ -6,8 +6,10 @@ export * from './templates'
 export { components, type ComponentName } from './components'
 export { PlatformUI, platformUiOptionsKey, type PlatformUIOptions } from './plugin'
 export { useNow } from './composables/useNow'
+export { usePageAnnouncer, type PageAnnouncerOptions } from './composables/usePageAnnouncer'
 export {
   announce,
+  mountAnnouncer,
   useAnnouncer,
   ASSERTIVE_INTERVAL_MS,
   type Politeness,

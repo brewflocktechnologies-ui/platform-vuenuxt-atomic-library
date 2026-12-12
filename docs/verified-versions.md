@@ -94,3 +94,14 @@ Latest versions found on the npm registry on 2026-12-12. "Chosen" is what the re
   - Nuxt UI's `UChatMessages` is not used for the thread: its message list expects the Vercel AI SDK message shape, and the kit needs its own five authors. `PMessageBubble` wraps `UChatMessage` instead.
 - **Size:** measured the way a bundler sees it (`@size-limit/esbuild`, with Vue, Nuxt UI, VueUse and the tokens excluded): the whole kit is 20.7 KB gzip against the 60 KB budget; `PButton` alone is 637 bytes. The earlier per-file sum overstated it.
 - **Performance tests** (Playwright): 1000 conversations render under 60 rows and open within 8 s; 500 messages open at the end within 10 s, with no long task over 3 s. The budgets are generous on purpose.
+
+## Step 10 findings (templates)
+
+- **5 templates** at `beta`: AppShell, InboxLayout, SettingsLayout, ErrorPage, SignInLayout. 47 components in the kit now (16 atoms, 16 molecules, 10 organisms, 5 templates).
+- **The Nuxt UI dashboard components work in plain Vue** (`UDashboardGroup`, `UDashboardSidebar`, `UDashboardPanel`, `USlideover`, `UError`, `UAuthForm`, `UNavigationMenu`) with the Vue plugin. Their `useNuxtApp` and `useRoute` imports are provided by it. `UDashboardSidebar` needs `vue-router`.
+- **Keyboard resizing of panes does not exist in Nuxt UI.** Its resize handle has `role="separator"` but no key handling, so `PInboxLayout` offers mouse resizing only (switch it off with `:resizable="false"`). The panes have fixed sensible widths, and `Alt+1`, `Alt+2`, `Alt+3` jump between them.
+- **The skip link is a plain `<a>`.** `PLink` (a router link) turned `#main-content` into a navigation to `/`.
+- **Template refs in `<script setup>` must be top-level variables** with the same name as the `ref` attribute; a property of an object does not bind.
+- **The inbox demo** (`apps/playground/src/InboxDemo.vue`) uses only kit components and passes the dashboard lint config with no violations. It is tested **from the packed tarballs, with the keyboard alone**: open a conversation, take over, reply, add a private note, hand back (5 tasks), plus the command palette, the shortcut sheet, the skip link and `j` and `k`. Every Tab stop must show a visible focus, no pointer event may happen, and axe finds no serious issue. It passes with Nuxt UI 4.13.0 and with the latest.
+- **Visual baselines for composites are not created locally.** They must be made on Linux in the pinned container (the `update-visual` workflow). Until then the template stories are not tagged `visual`; they are covered by the render, a11y and target-size tests.
+- **Release candidate:** `.changeset/release-1-candidate.md` makes the next "Version packages" pull request a minor release of both packages. Nothing has been published.

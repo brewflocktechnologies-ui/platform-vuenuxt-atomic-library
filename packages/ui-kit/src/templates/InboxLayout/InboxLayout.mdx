@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Templates/InboxLayout/Usage" />
+
+# PInboxLayout
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UDashboardPanel`, `USlideover`, `PIconButton`
+
+The three panes of the inbox: the conversation list, the conversation (header, thread, composer) and the contact. Fill each with a slot: `list-header`, `list`, `thread-header`, `thread`, `composer`, `contact`. Use it inside `PAppShell`.
+
+| Screen width   | Panes                                                                                             |
+| -------------- | ------------------------------------------------------------------------------------------------- |
+| 1280 px and up | list, conversation, contact                                                                       |
+| 768 to 1279 px | list and conversation. The contact opens as a slide-over from a button in the conversation header |
+| below 768 px   | one pane at a time: the list, then the conversation with a back button (`selected`, `@back`)      |
+
+## Usage
+
+**Use it when**
+
+- The inbox page
+
+**Do not use it when**
+
+- Any other two-column page: use `PSettingsLayout`
+
+**Related:** `PAppShell`, `PConversationList`, `PChatThread`, `PComposer`, `PContactPanel`
+
+## Accessibility
+
+- Each pane is a named section (`Conversation list`, `Conversation`, `Contact details`). `Alt+1`, `Alt+2` and `Alt+3` move focus to them.
+- The back button and the contact button have names. The slide-over is a dialog and returns focus when it closes.
+- **Resizing is by mouse only.** Nuxt UI's resize handle has no keyboard support. Pane widths are sensible by default, so a keyboard user does not need to resize; switch it off with `:resizable="false"`.
+
+## Keyboard
+
+- `Alt+1`, `Alt+2`, `Alt+3` move between panes; the arrow keys, `j` and `k` work inside the list

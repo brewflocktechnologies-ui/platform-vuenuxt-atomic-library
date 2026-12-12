@@ -99,6 +99,15 @@ export function resetAnnouncer(): void {
   delete regions.assertive
 }
 
+/**
+ * Creates both live regions now. Screen readers are most reliable when a live region is already in the page
+ * before its text changes, so the app shell calls this once at start-up.
+ */
+export function mountAnnouncer(): void {
+  region('polite')
+  region('assertive')
+}
+
 export function useAnnouncer() {
   return { announce }
 }

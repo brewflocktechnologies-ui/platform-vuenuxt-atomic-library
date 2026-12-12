@@ -9,10 +9,11 @@ import type { Page } from '@playwright/test'
 export async function runAxe(
   page: Page,
   configure: (builder: AxeBuilder) => AxeBuilder = (b) => b,
+  include = '#storybook-root',
 ): Promise<AxeResults> {
   for (let attempt = 0; ; attempt++) {
     try {
-      return await configure(new AxeBuilder({ page }).include('#storybook-root')).analyze()
+      return await configure(new AxeBuilder({ page }).include(include)).analyze()
     } catch (error) {
       if (attempt >= 5 || !String(error).includes('Axe is already running')) throw error
       await page.waitForTimeout(400)

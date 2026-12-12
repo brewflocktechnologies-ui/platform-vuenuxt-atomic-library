@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Templates/SignInLayout/Usage" />
+
+# PSignInLayout
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UAuthForm` and `UCard`, `PAlert`
+
+The sign-in page: the tenant's name or logo, an optional email and password form, and single sign-on buttons. **The kit never handles credentials.** It emits what was typed and the app signs the person in.
+
+```vue
+<PSignInLayout
+  :brand="brand"
+  :providers="providers"
+  :loading="busy"
+  :error="error"
+  @submit="signIn"
+/>
+```
+
+## Usage
+
+**Use it when**
+
+- The sign-in route, outside `PAppShell`
+
+**Do not use it when**
+
+- Asking for a password anywhere else
+
+**Related:** `PAppShell`, `PAlert`
+
+## Accessibility
+
+- Every field has a visible label. The email field has `autocomplete="username"` and the password `autocomplete="current-password"`, so password managers work.
+- A failed sign-in is shown as a message with an icon, not only as a red outline. Write it so it does not say which part was wrong.
+
+## Keyboard
+
+- Tab through the fields and buttons; Enter submits

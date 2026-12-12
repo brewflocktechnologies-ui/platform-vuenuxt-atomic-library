@@ -1,0 +1,36 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Templates/SettingsLayout/Usage" />
+
+# PSettingsLayout
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UDashboardPanel` and `UNavigationMenu`
+
+A settings page: a side navigation for the sections, and the section itself with its heading. Put forms in the default slot, using `PFormField` for each field.
+
+```vue
+<PSettingsLayout title="Profile" description="How you appear to customers" :navigation="sections">
+  <ProfileForm />
+</PSettingsLayout>
+```
+
+## Usage
+
+**Use it when**
+
+- Any settings or admin page
+
+**Do not use it when**
+
+- The inbox: use `PInboxLayout`
+
+**Related:** `PAppShell`, `PFormField`
+
+## Accessibility
+
+- The side navigation is a named landmark ("Settings"). The content is a section named by its `<h1>`.
+- On narrow screens the navigation moves above the content.
+
+## Keyboard
+
+- Normal tab order: navigation, then the form

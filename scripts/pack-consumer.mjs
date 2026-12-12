@@ -134,7 +134,15 @@ try {
   }
   run(
     'pnpm',
-    ['--filter', 'storybook', 'exec', 'playwright', 'test', 'tests/consumer-smoke.spec.ts'],
+    [
+      '--filter',
+      'storybook',
+      'exec',
+      'playwright',
+      'test',
+      'tests/consumer-smoke.spec.ts',
+      'tests/consumer-inbox.spec.ts',
+    ],
     {
       cwd: root,
       env: { ...process.env, CONSUMER_URL: url },

@@ -25,6 +25,12 @@
     "description": "An alert. Same props, slots and events as Nuxt UI's UAlert."
   },
   {
+    "name": "PAppShell",
+    "layer": "template",
+    "lifecycle": "beta",
+    "description": "AppShell."
+  },
+  {
     "name": "PAttachmentChip",
     "layer": "molecule",
     "lifecycle": "beta",
@@ -113,6 +119,12 @@
     "description": "EmptyState."
   },
   {
+    "name": "PErrorPage",
+    "layer": "template",
+    "lifecycle": "beta",
+    "description": "ErrorPage."
+  },
+  {
     "name": "PFilterBar",
     "layer": "organism",
     "lifecycle": "beta",
@@ -150,6 +162,12 @@
     "lifecycle": "beta",
     "description": "An icon-only button with a required accessible name and a tooltip. Built from UButton and UTooltip.",
     "builtFrom": ["UButton", "UTooltip"]
+  },
+  {
+    "name": "PInboxLayout",
+    "layer": "template",
+    "lifecycle": "beta",
+    "description": "InboxLayout."
   },
   {
     "name": "PInput",
@@ -204,10 +222,22 @@
     "description": "A select with search. Same props, slots and events as Nuxt UI's USelectMenu."
   },
   {
+    "name": "PSettingsLayout",
+    "layer": "template",
+    "lifecycle": "beta",
+    "description": "SettingsLayout."
+  },
+  {
     "name": "PShortcutSheet",
     "layer": "organism",
     "lifecycle": "beta",
     "description": "ShortcutSheet."
+  },
+  {
+    "name": "PSignInLayout",
+    "layer": "template",
+    "lifecycle": "beta",
+    "description": "SignInLayout."
   },
   {
     "name": "PSkeleton",
