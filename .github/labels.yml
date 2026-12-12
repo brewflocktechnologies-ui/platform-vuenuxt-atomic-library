@@ -1,0 +1,16 @@
+# Labels the governance process uses. Create them once (for example with `gh label create`), see docs/governance.md.
+- {
+    name: token-drift,
+    color: 'd93f0b',
+    description: 'The design tool and the repository tokens differ',
+  }
+- { name: a11y, color: '0e8a16', description: 'An accessibility problem in the kit' }
+- { name: tokens, color: '1d76db', description: 'Add, rename or change a design token' }
+- { name: component-proposal, color: '5319e7', description: 'A request for a new component' }
+- {
+    name: ds-exception,
+    color: 'fbca04',
+    description: 'A guardrail exception that needs the owner to approve',
+  }
+- { name: deprecation, color: 'b60205', description: 'A component or token is being removed' }
+- { name: governance, color: 'c5def5', description: 'Monthly review and metrics' }

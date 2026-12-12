@@ -1,0 +1,47 @@
+[
+  { "gate": "Lint, guardrail rules and exception budget", "job": "lint", "contains": "pnpm lint" },
+  { "gate": "Formatting", "job": "lint", "contains": "pnpm format:check" },
+  { "gate": "Exceptions stay under 10", "job": "lint", "contains": "pnpm ds:exceptions" },
+  { "gate": "Types", "job": "typecheck", "contains": "pnpm typecheck" },
+  { "gate": "Unit and component tests", "job": "test", "contains": "pnpm test" },
+  { "gate": "Build", "job": "build", "contains": "pnpm build" },
+  { "gate": "Tokens validate, build and match Tailwind", "job": "tokens", "contains": "validate" },
+  { "gate": "Every story renders", "job": "stories", "contains": "stories-render" },
+  { "gate": "Accessibility (axe) on every story", "job": "a11y", "contains": "a11y" },
+  { "gate": "Pixel parity with Nuxt UI", "job": "parity", "contains": "parity" },
+  { "gate": "Visual regression", "job": "visual", "contains": "visual" },
+  {
+    "gate": "Target size, principles, performance, theme, docs pages",
+    "job": "browser-checks",
+    "contains": "playwright"
+  },
+  { "gate": "Tenant palettes meet contrast", "job": "contrast", "contains": "contrast" },
+  {
+    "gate": "Contrast measured in the rendered page",
+    "job": "contrast-rendered",
+    "contains": "contrast"
+  },
+  {
+    "gate": "Package exports and types are correct",
+    "job": "package",
+    "contains": "check:packages"
+  },
+  { "gate": "Bundle size budget", "job": "bundle-size", "contains": "size" },
+  { "gate": "Public API changes are reviewed", "job": "api-report", "contains": "api:check" },
+  {
+    "gate": "Installs and runs in a clean app (Nuxt UI minimum and latest)",
+    "job": "pack-playground",
+    "contains": "pack-consumer"
+  },
+  {
+    "gate": "Documentation, lifecycle and parity story per component",
+    "job": "docs",
+    "contains": "docs:gate"
+  },
+  {
+    "gate": "Apps built only from the kit (adoption report)",
+    "job": "docs",
+    "contains": "ds:report"
+  },
+  { "gate": "Every gate above traces to a job", "job": "docs", "contains": "check:gates" }
+]

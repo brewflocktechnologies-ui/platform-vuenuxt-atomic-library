@@ -1,0 +1,48 @@
+name: Token drift check
+
+# The repository is the source of truth for tokens. Weekly, compare it with the design tool's last export.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  packages: read
+
+env:
+  GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm tokens:build
+      - name: Compare the repository with the design tool export
+        id: drift
+        continue-on-error: true
+        run: |
+          pnpm --filter @brewflocktechnologies-ui/ui-tokens drift --markdown > "$RUNNER_TEMP/drift.md"
+          cat "$RUNNER_TEMP/drift.md"
+      - name: Open or update the drift issue
+        if: steps.drift.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs')
+            const body = fs.readFileSync(`${process.env.RUNNER_TEMP}/drift.md`, 'utf8')
+            const title = 'Token drift between the repository and the design tool'
+            const open = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: 'token-drift' })
+            if (open.data.length) {
+              await github.rest.issues.update({ ...context.repo, issue_number: open.data[0].number, body })
+            } else {
+              await github.rest.issues.create({ ...context.repo, title, body, labels: ['token-drift', 'tokens'] })
+            }

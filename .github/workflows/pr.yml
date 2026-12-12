@@ -319,7 +319,7 @@ jobs:
       - name: Install the packed packages in a clean app, build it and run it in a browser
         run: node scripts/pack-consumer.mjs --nuxt-ui ${{ matrix.nuxt-ui }}
 
-  # Reserved gate names (enabled in later steps so branch protection is set once):
+  # Gate jobs added in later steps keep these names so branch protection is set once.
   tokens:
     runs-on: ubuntu-latest
     steps:
@@ -344,22 +344,6 @@ jobs:
           path: |
             packages/tokens/dist/*.css
             packages/tokens/dist/*.json
-  stories:
-    if: false
-    runs-on: ubuntu-latest
-    steps: [{ run: echo "Step 04" }]
-  a11y:
-    if: false
-    runs-on: ubuntu-latest
-    steps: [{ run: echo "Step 04" }]
-  parity:
-    if: false
-    runs-on: ubuntu-latest
-    steps: [{ run: echo "Step 04" }]
-  visual:
-    if: false
-    runs-on: ubuntu-latest
-    steps: [{ run: echo "Step 04" }]
   docs:
     runs-on: ubuntu-latest
     steps:
@@ -372,3 +356,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Every component has usage guidance, a lifecycle tag, stories, a test and (for wrappers) a parity story
         run: pnpm docs:gate
+      - name: The demo app is built only from the kit
+        run: pnpm tokens:build && pnpm ds:report
+      - name: Every quality gate traces to a job in this workflow
+        run: pnpm check:gates

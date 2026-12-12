@@ -31,7 +31,10 @@
     "check:packages": "pnpm -r --if-present check:package",
     "size": "pnpm --filter @brewflocktechnologies-ui/ui-kit size",
     "pack:consumer": "node scripts/pack-consumer.mjs",
-    "docs:gate": "node scripts/docs-gate.mjs"
+    "docs:gate": "node scripts/docs-gate.mjs",
+    "ds:report": "node packages/eslint-plugin/bin/ds-report.js apps/playground/src",
+    "check:gates": "node scripts/check-gates.mjs",
+    "tokens:drift": "pnpm --filter @brewflocktechnologies-ui/ui-tokens drift"
   },
   "lint-staged": {
     "*.{ts,vue,js,mjs}": [

@@ -15,4 +15,4 @@
 
 ### Quality gates (all required in CI)
 
-Token build · Contrast · Types and lint · Stories as tests · Accessibility · Visual regression · API report · Bundle (<60 KB gzip) · Docs
+Lint · Types · Tests · Build · Tokens · Stories · Accessibility · Parity · Visual · Browser checks · Contrast · Package · Bundle (<60 KB gzip) · API report · Pack and run · Docs. Details: `docs/quality-gates.md`.

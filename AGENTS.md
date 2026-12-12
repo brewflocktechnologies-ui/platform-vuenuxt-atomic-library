@@ -9,11 +9,11 @@ Guidance for AI coding agents and developers in this repository. The detailed pl
 - `packages/eslint-plugin`: `@brewflocktechnologies-ui/eslint-plugin-ds` (the guardrail rules)
 - `apps/storybook`: the docs site, parity stories and the browser tests
 - `apps/playground`: the inbox demo, built only from the kit
-- `docs/`: contributor docs. `api/`: the committed public API reports
+- `docs/`: contributor and governance docs (`governance.md`, `release-process.md`, `quality-gates.md`, `design-workflow.md`). `api/`: the committed public API reports
 
 ## Commands
 
-`pnpm install` · `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm build` · `pnpm storybook` · `pnpm generate <layer> <Name> [--wraps <NuxtUiFile>]` · `pnpm changeset` · `pnpm docs:gate` · `pnpm api:report` · `pnpm size` · `pnpm pack:consumer`
+`pnpm install` · `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm build` · `pnpm storybook` · `pnpm generate <layer> <Name> [--wraps <NuxtUiFile>]` · `pnpm changeset` · `pnpm docs:gate` · `pnpm api:report` · `pnpm size` · `pnpm pack:consumer` · `pnpm check:gates` · `pnpm ds:report` · `pnpm tokens:drift`
 
 ## Rules (the kit must look exactly like Nuxt UI)
 

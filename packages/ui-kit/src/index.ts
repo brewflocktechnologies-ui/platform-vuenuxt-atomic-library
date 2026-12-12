@@ -6,6 +6,7 @@ export * from './templates'
 export { components, type ComponentName } from './components'
 export { PlatformUI, platformUiOptionsKey, type PlatformUIOptions } from './plugin'
 export { useNow } from './composables/useNow'
+export { deprecate } from './deprecate'
 export { usePageAnnouncer, type PageAnnouncerOptions } from './composables/usePageAnnouncer'
 export {
   announce,

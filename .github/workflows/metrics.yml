@@ -1,0 +1,40 @@
+name: Monthly metrics
+
+# Writes the adoption and quality numbers for the monthly review into an issue (docs/metrics.md explains each one).
+on:
+  schedule:
+    - cron: '0 7 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  packages: read
+
+env:
+  GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm tokens:build
+      - name: Collect the numbers
+        run: node scripts/metrics.mjs --markdown > "$RUNNER_TEMP/metrics.md"
+      - name: Publish them as the review issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs')
+            let body = fs.readFileSync(`${process.env.RUNNER_TEMP}/metrics.md`, 'utf8')
+            const count = async (label) => (await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: label, per_page: 100 })).data.length
+            body += `\n## Open issues\n\n- a11y: ${await count('a11y')}\n- token-drift: ${await count('token-drift')}\n- component-proposal: ${await count('component-proposal')}\n- ds-exception: ${await count('ds-exception')}\n`
+            const month = new Date().toISOString().slice(0, 7)
+            await github.rest.issues.create({ ...context.repo, title: `Design system review ${month}`, body, labels: ['governance'] })

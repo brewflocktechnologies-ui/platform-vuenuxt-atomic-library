@@ -8,7 +8,8 @@
     ".": "./src/index.js"
   },
   "files": [
-    "src"
+    "src",
+    "bin"
   ],
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
@@ -32,5 +33,8 @@
   },
   "dependencies": {
     "@typescript-eslint/parser": "^8.75.0"
+  },
+  "bin": {
+    "ds-report": "./bin/ds-report.js"
   }
 }

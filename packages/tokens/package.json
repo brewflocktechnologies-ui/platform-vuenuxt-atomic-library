@@ -40,7 +40,8 @@
     "test": "vitest run && tsx scripts/contrast.ts",
     "contrast": "tsx scripts/contrast.ts",
     "contrast:write": "tsx scripts/contrast.ts --write",
-    "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints tokens.css tailwind.css nuxt-ui.css docs.json figma.tokens.json figma.tokens-studio.json allowed-primary-palettes.json"
+    "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints tokens.css tailwind.css nuxt-ui.css docs.json figma.tokens.json figma.tokens-studio.json allowed-primary-palettes.json",
+    "drift": "tsx scripts/drift.ts"
   },
   "devDependencies": {
     "@nuxt/ui": "^4.13.2",

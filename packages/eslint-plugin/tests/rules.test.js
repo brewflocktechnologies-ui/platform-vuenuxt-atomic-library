@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { deprecatedFrom } from '../src/rules/deprecated.js'
 import { ids, lint } from './lint.js'
 
 const vue = (template, script = '', style = '') =>
@@ -203,6 +204,31 @@ describe('ds/deprecated', () => {
     const r = on('deprecated', { components: { POldBadge: 'PBadge' } })
     expect(ids(lint(vue('<POldBadge />'), 'a.vue', r))).toEqual(['ds/deprecated'])
     expect(lint(vue('<PBadge />'), 'a.vue', r)).toEqual([])
+  })
+})
+
+describe('ds/deprecated from components.json', () => {
+  it('lists deprecated components with their replacement', () => {
+    const doc = {
+      components: [
+        { name: 'PBadge', lifecycle: 'stable' },
+        { name: 'POldBadge', lifecycle: 'deprecated', replacedBy: 'PBadge' },
+        { name: 'POldThing', lifecycle: 'deprecated' },
+      ],
+    }
+    expect(deprecatedFrom(doc)).toEqual({ POldBadge: 'PBadge', POldThing: 'its replacement' })
+    expect(deprecatedFrom({})).toEqual({})
+  })
+
+  it('flags a component the kit has deprecated', () => {
+    const r = on('deprecated', {
+      components: deprecatedFrom({
+        components: [{ name: 'POldBadge', lifecycle: 'deprecated', replacedBy: 'PBadge' }],
+      }),
+    })
+    expect(lint(vue('<POldBadge />'), 'a.vue', r)[0].message).toBe(
+      '<POldBadge> is deprecated. Use <PBadge> instead.',
+    )
   })
 })
 
