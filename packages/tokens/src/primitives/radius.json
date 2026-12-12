@@ -1,0 +1,17 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "$description": "Radius steps that match Nuxt UI's scale at --ui-radius: 0.25rem. Primitive.",
+    "base": {
+      "$value": { "value": 0.25, "unit": "rem" },
+      "$description": "Nuxt UI default --ui-radius."
+    },
+    "100": { "$value": { "value": 0.125, "unit": "rem" } },
+    "200": { "$value": { "value": 0.25, "unit": "rem" } },
+    "300": { "$value": { "value": 0.375, "unit": "rem" } },
+    "400": { "$value": { "value": 0.5, "unit": "rem" } },
+    "600": { "$value": { "value": 0.75, "unit": "rem" } },
+    "800": { "$value": { "value": 1, "unit": "rem" } },
+    "max": { "$value": { "value": 9999, "unit": "px" } }
+  }
+}

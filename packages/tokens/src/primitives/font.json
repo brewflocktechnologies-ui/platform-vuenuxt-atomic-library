@@ -1,0 +1,51 @@
+{
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": {
+        "$value": [
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif",
+          "Apple Color Emoji",
+          "Segoe UI Emoji",
+          "Segoe UI Symbol",
+          "Noto Color Emoji"
+        ],
+        "$description": "Tailwind default sans stack, which is Nuxt UI's default font."
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "100": { "$value": { "value": 0.75, "unit": "rem" } },
+      "200": { "$value": { "value": 0.875, "unit": "rem" } },
+      "300": { "$value": { "value": 1, "unit": "rem" } },
+      "400": { "$value": { "value": 1.125, "unit": "rem" } },
+      "500": { "$value": { "value": 1.25, "unit": "rem" } },
+      "600": { "$value": { "value": 1.5, "unit": "rem" } },
+      "700": { "$value": { "value": 1.875, "unit": "rem" } },
+      "800": { "$value": { "value": 2.25, "unit": "rem" } }
+    },
+    "line-height": {
+      "$type": "number",
+      "100": { "$value": 1.3333, "$description": "1rem on 0.75rem." },
+      "200": { "$value": 1.4286, "$description": "1.25rem on 0.875rem." },
+      "300": { "$value": 1.5, "$description": "1.5rem on 1rem." },
+      "400": { "$value": 1.5556, "$description": "1.75rem on 1.125rem." },
+      "500": { "$value": 1.4, "$description": "1.75rem on 1.25rem." },
+      "600": { "$value": 1.3333, "$description": "2rem on 1.5rem." },
+      "700": { "$value": 1.2, "$description": "2.25rem on 1.875rem." },
+      "800": { "$value": 1.1111, "$description": "2.5rem on 2.25rem." }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": { "$value": 400 },
+      "medium": { "$value": 500 },
+      "semibold": { "$value": 600 }
+    },
+    "letter-spacing": {
+      "$type": "dimension",
+      "normal": { "$value": { "value": 0, "unit": "rem" } }
+    }
+  }
+}

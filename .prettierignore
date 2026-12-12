@@ -7,3 +7,5 @@ pnpm-lock.yaml
 plan
 CHANGELOG.md
 **/__screenshots__
+packages/tokens/src/primitives/color.json
+packages/tokens/src/generated

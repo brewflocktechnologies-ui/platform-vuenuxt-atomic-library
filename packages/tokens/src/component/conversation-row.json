@@ -1,0 +1,9 @@
+{
+  "conversation-row": {
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.row.comfortable}",
+      "$description": "Height of a conversation list row. Comfortable density. Compact density overrides it."
+    }
+  }
+}

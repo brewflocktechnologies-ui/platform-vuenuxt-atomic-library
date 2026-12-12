@@ -1,0 +1,11 @@
+{
+  "sla": {
+    "$type": "color",
+    "ok": { "$value": "{color.feedback.success}", "$description": "Within the SLA target." },
+    "warning": {
+      "$value": "{color.feedback.warning}",
+      "$description": "SLA is close to breaching."
+    },
+    "breached": { "$value": "{color.feedback.error}", "$description": "SLA has been breached." }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "connection": {
+    "$type": "color",
+    "live": {
+      "$value": "{color.feedback.success}",
+      "$description": "Realtime connection is live."
+    },
+    "reconnecting": {
+      "$value": "{color.feedback.warning}",
+      "$description": "Connection lost and retrying."
+    },
+    "offline": { "$value": "{color.feedback.error}", "$description": "Connection is down." }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "size": {
+    "$type": "dimension",
+    "row": {
+      "compact": { "$value": "{space.12}", "$description": "List row height, compact density." },
+      "comfortable": {
+        "$value": "{space.16}",
+        "$description": "List row height, comfortable density."
+      }
+    },
+    "panel": {
+      "max-input": {
+        "$value": "{space.48}",
+        "$description": "Maximum height of a growing input before it scrolls."
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "composer": {
+    "max-height": {
+      "$type": "dimension",
+      "$value": "{size.panel.max-input}",
+      "$description": "Maximum height of the composer before it scrolls."
+    }
+  }
+}

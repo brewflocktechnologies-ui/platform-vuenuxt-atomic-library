@@ -1,0 +1,52 @@
+{
+  "author": {
+    "$type": "color",
+    "customer": {
+      "bg": { "$value": "{color.bg.elevated}", "$description": "Customer message background." },
+      "border": { "$value": "{color.border.default}", "$description": "Customer message border." },
+      "text": { "$value": "{color.text.default}", "$description": "Customer message text." }
+    },
+    "ai": {
+      "bg": {
+        "$value": "{color.feedback.info}",
+        "$description": "AI message background (info at 10%, like Nuxt UI's subtle variant).",
+        "$extensions": { "ds": { "alpha": 0.1 } }
+      },
+      "border": {
+        "$value": "{color.feedback.info}",
+        "$description": "AI message border (info at 25%).",
+        "$extensions": { "ds": { "alpha": 0.25 } }
+      },
+      "text": { "$value": "{color.feedback.info}", "$description": "AI message accent text." }
+    },
+    "agent": {
+      "bg": {
+        "$value": "{color.feedback.primary}",
+        "$description": "Agent reply background (solid primary)."
+      },
+      "border": { "$value": "{color.feedback.primary}", "$description": "Agent reply border." },
+      "text": {
+        "$value": "{color.text.inverted}",
+        "$description": "Agent reply text on the solid primary surface."
+      }
+    },
+    "system": {
+      "bg": { "$value": "{color.bg.default}", "$description": "System message background." },
+      "border": { "$value": "{color.border.muted}", "$description": "System message border." },
+      "text": { "$value": "{color.text.muted}", "$description": "System message text." }
+    },
+    "note": {
+      "bg": {
+        "$value": "{color.feedback.warning}",
+        "$description": "Private note background (warning at 10%, subtle variant).",
+        "$extensions": { "ds": { "alpha": 0.1 } }
+      },
+      "border": {
+        "$value": "{color.feedback.warning}",
+        "$description": "Private note border (warning at 25%).",
+        "$extensions": { "ds": { "alpha": 0.25 } }
+      },
+      "text": { "$value": "{color.feedback.warning}", "$description": "Private note accent text." }
+    }
+  }
+}

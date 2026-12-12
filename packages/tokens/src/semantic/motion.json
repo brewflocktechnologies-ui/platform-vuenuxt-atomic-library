@@ -1,0 +1,26 @@
+{
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "fast": {
+        "$value": "{duration.100}",
+        "$description": "Micro-interactions such as hover.",
+        "$extensions": { "ds": { "reducedMotion": "{duration.0}" } }
+      },
+      "base": {
+        "$value": "{duration.150}",
+        "$description": "Default transition, matching Tailwind and Nuxt UI.",
+        "$extensions": { "ds": { "reducedMotion": "{duration.0}" } }
+      },
+      "slow": {
+        "$value": "{duration.300}",
+        "$description": "Larger movements such as panels sliding in.",
+        "$extensions": { "ds": { "reducedMotion": "{duration.0}" } }
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": { "$value": "{easing.in-out}", "$description": "Default easing." }
+    }
+  }
+}

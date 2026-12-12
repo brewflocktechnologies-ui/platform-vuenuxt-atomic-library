@@ -1,0 +1,11 @@
+{
+  "message": {
+    "bubble": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.lg}",
+        "$description": "Corner radius of a chat message bubble."
+      }
+    }
+  }
+}

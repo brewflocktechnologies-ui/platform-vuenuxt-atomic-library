@@ -1,0 +1,34 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "xs": {
+      "$value": "{radius.100}",
+      "$description": "Smallest radius, for example badges.",
+      "$extensions": { "ds": { "css": "calc(var(--ui-radius) * 0.5)" } }
+    },
+    "sm": {
+      "$value": "{radius.200}",
+      "$description": "Small radius. Equals Nuxt UI's --ui-radius.",
+      "$extensions": { "ds": { "css": "var(--ui-radius)" } }
+    },
+    "md": {
+      "$value": "{radius.300}",
+      "$description": "Default control radius, for example buttons and inputs.",
+      "$extensions": { "ds": { "css": "calc(var(--ui-radius) * 1.5)" } }
+    },
+    "lg": {
+      "$value": "{radius.400}",
+      "$description": "Large radius, for example cards and chat bubbles.",
+      "$extensions": { "ds": { "css": "calc(var(--ui-radius) * 2)" } }
+    },
+    "xl": {
+      "$value": "{radius.600}",
+      "$description": "Extra large radius, for example modals.",
+      "$extensions": { "ds": { "css": "calc(var(--ui-radius) * 3)" } }
+    },
+    "full": {
+      "$value": "{radius.max}",
+      "$description": "Fully round, for example avatars and status dots."
+    }
+  }
+}

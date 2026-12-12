@@ -1,0 +1,27 @@
+{
+  "space": {
+    "$type": "dimension",
+    "inset": {
+      "sm": { "$value": "{space.2}", "$description": "Inner padding, small. Comfortable density." },
+      "md": {
+        "$value": "{space.3}",
+        "$description": "Inner padding, medium. Comfortable density."
+      },
+      "lg": { "$value": "{space.4}", "$description": "Inner padding, large. Comfortable density." }
+    },
+    "stack": {
+      "sm": {
+        "$value": "{space.2}",
+        "$description": "Vertical gap between related items. Comfortable density."
+      },
+      "md": {
+        "$value": "{space.4}",
+        "$description": "Vertical gap between groups. Comfortable density."
+      },
+      "lg": {
+        "$value": "{space.6}",
+        "$description": "Vertical gap between sections. Comfortable density."
+      }
+    }
+  }
+}

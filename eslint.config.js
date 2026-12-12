@@ -11,6 +11,7 @@ export default tseslint.config(
       '**/storybook-static/**',
       '**/.artifacts/**',
       '**/coverage/**',
+      'packages/tokens/src/generated/**',
       'plan/**',
       '.changeset/**',
     ],

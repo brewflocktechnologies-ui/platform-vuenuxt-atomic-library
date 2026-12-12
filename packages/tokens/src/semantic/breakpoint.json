@@ -1,0 +1,16 @@
+{
+  "screen": {
+    "$type": "dimension",
+    "sm": { "$value": "{breakpoint.sm}", "$description": "Small screens and up." },
+    "md": {
+      "$value": "{breakpoint.md}",
+      "$description": "Medium screens and up. Inbox switches to two panes below lg."
+    },
+    "lg": { "$value": "{breakpoint.lg}", "$description": "Large screens and up." },
+    "xl": {
+      "$value": "{breakpoint.xl}",
+      "$description": "Extra large screens and up. Inbox shows three panes."
+    },
+    "2xl": { "$value": "{breakpoint.2xl}", "$description": "Widest layout." }
+  }
+}

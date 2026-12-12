@@ -1,0 +1,11 @@
+{
+  "layer": {
+    "$type": "number",
+    "base": { "$value": "{z.0}", "$description": "Normal flow." },
+    "sticky": { "$value": "{z.10}", "$description": "Sticky headers and toolbars." },
+    "dropdown": { "$value": "{z.20}", "$description": "Dropdowns and popovers." },
+    "overlay": { "$value": "{z.30}", "$description": "Backdrops and slide-overs." },
+    "modal": { "$value": "{z.40}", "$description": "Modal dialogs." },
+    "toast": { "$value": "{z.50}", "$description": "Toasts and live notifications." }
+  }
+}

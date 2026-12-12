@@ -1,0 +1,21 @@
+{
+  "owner": {
+    "$type": "color",
+    "ai": {
+      "$value": "{color.feedback.info}",
+      "$description": "Conversation is handled by the AI agent. Always shown with the AI icon and label."
+    },
+    "queue": {
+      "$value": "{color.feedback.warning}",
+      "$description": "Conversation is waiting in the queue for a human."
+    },
+    "me": {
+      "$value": "{color.feedback.success}",
+      "$description": "Conversation is owned by the signed-in agent. Uses success so tenant brand colours cannot change owner meaning."
+    },
+    "teammate": {
+      "$value": "{color.feedback.neutral}",
+      "$description": "Conversation is owned by another human agent."
+    }
+  }
+}

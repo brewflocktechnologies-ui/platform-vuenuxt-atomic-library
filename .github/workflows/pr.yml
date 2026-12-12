@@ -68,9 +68,29 @@ jobs:
 
   # Reserved gate names (enabled in later steps so branch protection is set once):
   tokens:
-    if: false
     runs-on: ubuntu-latest
-    steps: [{ run: echo "Step 02" }]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Primitive palette is up to date with Tailwind
+        run: pnpm --filter @brewflocktechnologies-ui/ui-tokens tokens:import:check
+      - name: Validate tokens
+        run: pnpm --filter @brewflocktechnologies-ui/ui-tokens validate
+      - name: Build tokens and run token tests
+        run: |
+          pnpm --filter @brewflocktechnologies-ui/ui-tokens build:tokens
+          pnpm --filter @brewflocktechnologies-ui/ui-tokens test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: token-outputs
+          path: |
+            packages/tokens/dist/*.css
+            packages/tokens/dist/*.json
   stories:
     if: false
     runs-on: ubuntu-latest

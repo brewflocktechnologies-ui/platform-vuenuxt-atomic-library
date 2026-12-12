@@ -1,0 +1,14 @@
+{
+  "elevation": {
+    "$type": "shadow",
+    "raised": {
+      "$value": "{shadow.sm}",
+      "$description": "Slightly raised surface, for example cards."
+    },
+    "overlay": {
+      "$value": "{shadow.lg}",
+      "$description": "Floating surface, for example dropdowns and popovers."
+    },
+    "modal": { "$value": "{shadow.xl}", "$description": "Modal dialogs and slide-overs." }
+  }
+}

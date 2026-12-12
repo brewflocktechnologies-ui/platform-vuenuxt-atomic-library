@@ -1,0 +1,123 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "default": {
+        "$value": "{color.slate.900}",
+        "$description": "Page and default surface background.",
+        "$extensions": { "ds": { "nuxtUi": "--ui-bg" } }
+      },
+      "muted": {
+        "$value": "{color.slate.800}",
+        "$description": "Subtle surface, for example sidebars and table headers.",
+        "$extensions": { "ds": { "nuxtUi": "--ui-bg-muted" } }
+      },
+      "elevated": {
+        "$value": "{color.slate.800}",
+        "$description": "Raised surface, for example cards and inputs on a muted background.",
+        "$extensions": { "ds": { "nuxtUi": "--ui-bg-elevated" } }
+      },
+      "accented": {
+        "$value": "{color.slate.700}",
+        "$description": "Hover and selected surface.",
+        "$extensions": { "ds": { "nuxtUi": "--ui-bg-accented" } }
+      },
+      "inverted": {
+        "$value": "{color.white}",
+        "$description": "Inverted surface, for example solid neutral buttons and tooltips.",
+        "$extensions": { "ds": { "nuxtUi": "--ui-bg-inverted" } }
+      }
+    },
+    "text": {
+      "dimmed": {
+        "$value": "{color.slate.500}",
+        "$description": "Lowest-emphasis text. Placeholder and disabled only.",
+        "$extensions": { "ds": { "nuxtUi": "--ui-text-dimmed" } }
+      },
+      "muted": {
+        "$value": "{color.slate.400}",
+        "$description": "Secondary text such as descriptions and timestamps.",
+        "$extensions": { "ds": { "nuxtUi": "--ui-text-muted" } }
+      },
+      "toned": {
+        "$value": "{color.slate.300}",
+        "$description": "Text slightly softer than the default.",
+        "$extensions": { "ds": { "nuxtUi": "--ui-text-toned" } }
+      },
+      "default": {
+        "$value": "{color.slate.200}",
+        "$description": "Default body text.",
+        "$extensions": { "ds": { "nuxtUi": "--ui-text" } }
+      },
+      "highlighted": {
+        "$value": "{color.white}",
+        "$description": "Highest-emphasis text such as headings.",
+        "$extensions": { "ds": { "nuxtUi": "--ui-text-highlighted" } }
+      },
+      "inverted": {
+        "$value": "{color.slate.900}",
+        "$description": "Text on inverted and solid colour surfaces.",
+        "$extensions": { "ds": { "nuxtUi": "--ui-text-inverted" } }
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{color.slate.800}",
+        "$description": "Default border and divider.",
+        "$extensions": { "ds": { "nuxtUi": "--ui-border" } }
+      },
+      "muted": {
+        "$value": "{color.slate.700}",
+        "$description": "Quieter border.",
+        "$extensions": { "ds": { "nuxtUi": "--ui-border-muted" } }
+      },
+      "accented": {
+        "$value": "{color.slate.700}",
+        "$description": "Stronger border, for example hovered inputs.",
+        "$extensions": { "ds": { "nuxtUi": "--ui-border-accented" } }
+      },
+      "inverted": {
+        "$value": "{color.white}",
+        "$description": "Border on inverted surfaces.",
+        "$extensions": { "ds": { "nuxtUi": "--ui-border-inverted" } }
+      }
+    },
+    "feedback": {
+      "primary": {
+        "$value": "{color.green.400}",
+        "$description": "Brand colour. Tenants can change it.",
+        "$extensions": { "ds": { "nuxtUi": "--ui-primary" } }
+      },
+      "secondary": {
+        "$value": "{color.blue.400}",
+        "$description": "Secondary accent.",
+        "$extensions": { "ds": { "nuxtUi": "--ui-secondary" } }
+      },
+      "success": {
+        "$value": "{color.green.400}",
+        "$description": "Success and positive state.",
+        "$extensions": { "ds": { "nuxtUi": "--ui-success" } }
+      },
+      "info": {
+        "$value": "{color.blue.400}",
+        "$description": "Informational state.",
+        "$extensions": { "ds": { "nuxtUi": "--ui-info" } }
+      },
+      "warning": {
+        "$value": "{color.yellow.400}",
+        "$description": "Warning state that needs attention.",
+        "$extensions": { "ds": { "nuxtUi": "--ui-warning" } }
+      },
+      "error": {
+        "$value": "{color.red.400}",
+        "$description": "Error and destructive state.",
+        "$extensions": { "ds": { "nuxtUi": "--ui-error" } }
+      },
+      "neutral": {
+        "$value": "{color.slate.400}",
+        "$description": "Neutral accent.",
+        "$extensions": { "ds": { "css": "var(--ui-color-neutral-400)" } }
+      }
+    }
+  }
+}

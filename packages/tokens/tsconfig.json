@@ -1,4 +1,5 @@
 {
   "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "allowImportingTsExtensions": true, "types": ["node"] },
   "include": ["src/**/*.ts", "scripts/**/*.ts", "build/**/*.ts", "tests/**/*.ts"]
 }

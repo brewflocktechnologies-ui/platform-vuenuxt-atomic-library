@@ -1,0 +1,31 @@
+{
+  "space": {
+    "$type": "dimension",
+    "inset": {
+      "sm": { "$value": "{space.1}", "$description": "Inner padding, small. Compact density." },
+      "md": { "$value": "{space.2}", "$description": "Inner padding, medium. Compact density." },
+      "lg": { "$value": "{space.3}", "$description": "Inner padding, large. Compact density." }
+    },
+    "stack": {
+      "sm": {
+        "$value": "{space.1}",
+        "$description": "Vertical gap between related items. Compact density."
+      },
+      "md": {
+        "$value": "{space.2}",
+        "$description": "Vertical gap between groups. Compact density."
+      },
+      "lg": {
+        "$value": "{space.4}",
+        "$description": "Vertical gap between sections. Compact density."
+      }
+    }
+  },
+  "conversation-row": {
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.row.compact}",
+      "$description": "Height of a conversation list row. Compact density."
+    }
+  }
+}

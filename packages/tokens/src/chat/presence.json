@@ -1,0 +1,15 @@
+{
+  "presence": {
+    "$type": "color",
+    "online": {
+      "$value": "{color.feedback.success}",
+      "$description": "Agent is online and available."
+    },
+    "busy": {
+      "$value": "{color.feedback.error}",
+      "$description": "Agent is busy and should not be assigned."
+    },
+    "away": { "$value": "{color.feedback.warning}", "$description": "Agent is away." },
+    "offline": { "$value": "{color.feedback.neutral}", "$description": "Agent is offline." }
+  }
+}

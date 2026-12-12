@@ -1,0 +1,16 @@
+{
+  "duration": {
+    "$type": "duration",
+    "$description": "Tailwind default transition duration is 150ms. Primitive.",
+    "100": { "$value": { "value": 100, "unit": "ms" } },
+    "150": { "$value": { "value": 150, "unit": "ms" } },
+    "200": { "$value": { "value": 200, "unit": "ms" } },
+    "300": { "$value": { "value": 300, "unit": "ms" } },
+    "500": { "$value": { "value": 500, "unit": "ms" } },
+    "0": { "$value": { "value": 0, "unit": "ms" } }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "in-out": { "$value": [0.4, 0, 0.2, 1], "$description": "Tailwind ease-in-out." }
+  }
+}

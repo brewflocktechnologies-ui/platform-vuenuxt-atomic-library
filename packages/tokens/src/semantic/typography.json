@@ -1,0 +1,92 @@
+{
+  "font": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": "{font.family.sans}",
+      "$description": "Default font stack."
+    }
+  },
+  "text": {
+    "$type": "typography",
+    "caption": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.100}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.100}",
+        "letterSpacing": "{font.letter-spacing.normal}"
+      },
+      "$description": "Captions, timestamps and helper text."
+    },
+    "body-sm": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.200}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.200}",
+        "letterSpacing": "{font.letter-spacing.normal}"
+      },
+      "$description": "Dense body text. Default in the inbox."
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.300}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.300}",
+        "letterSpacing": "{font.letter-spacing.normal}"
+      },
+      "$description": "Default body text."
+    },
+    "body-lg": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.400}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.400}",
+        "letterSpacing": "{font.letter-spacing.normal}"
+      },
+      "$description": "Larger body text and lead paragraphs."
+    },
+    "heading-sm": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.500}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.line-height.500}",
+        "letterSpacing": "{font.letter-spacing.normal}"
+      },
+      "$description": "Small heading, for example card titles."
+    },
+    "heading-md": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.600}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.line-height.600}",
+        "letterSpacing": "{font.letter-spacing.normal}"
+      },
+      "$description": "Section heading."
+    },
+    "heading-lg": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.700}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.line-height.700}",
+        "letterSpacing": "{font.letter-spacing.normal}"
+      },
+      "$description": "Page heading."
+    },
+    "heading-xl": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.800}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.line-height.800}",
+        "letterSpacing": "{font.letter-spacing.normal}"
+      },
+      "$description": "Largest heading, for example sign-in and error pages."
+    }
+  }
+}

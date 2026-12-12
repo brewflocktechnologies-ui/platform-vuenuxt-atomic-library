@@ -1,0 +1,3802 @@
+{
+  "color": {
+    "$type": "color",
+    "$description": "Tailwind CSS v4 palette, imported by scripts/import-tailwind-palette.ts. Do not edit.",
+    "white": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1,
+          0,
+          0
+        ],
+        "alpha": 1,
+        "hex": "#ffffff"
+      },
+      "$description": "White."
+    },
+    "black": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 1,
+        "hex": "#000000"
+      },
+      "$description": "Black."
+    },
+    "red": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.971,
+            0.013,
+            17.38
+          ],
+          "alpha": 1,
+          "hex": "#fef2f2"
+        },
+        "$description": "Tailwind red 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.936,
+            0.032,
+            17.717
+          ],
+          "alpha": 1,
+          "hex": "#ffe2e2"
+        },
+        "$description": "Tailwind red 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.885,
+            0.062,
+            18.334
+          ],
+          "alpha": 1,
+          "hex": "#ffc9c9"
+        },
+        "$description": "Tailwind red 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.808,
+            0.114,
+            19.571
+          ],
+          "alpha": 1,
+          "hex": "#ffa2a2"
+        },
+        "$description": "Tailwind red 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.704,
+            0.191,
+            22.216
+          ],
+          "alpha": 1,
+          "hex": "#ff6467"
+        },
+        "$description": "Tailwind red 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.637,
+            0.237,
+            25.331
+          ],
+          "alpha": 1,
+          "hex": "#fb2c36"
+        },
+        "$description": "Tailwind red 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.577,
+            0.245,
+            27.325
+          ],
+          "alpha": 1,
+          "hex": "#e7000b"
+        },
+        "$description": "Tailwind red 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.505,
+            0.213,
+            27.518
+          ],
+          "alpha": 1,
+          "hex": "#c10007"
+        },
+        "$description": "Tailwind red 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.444,
+            0.177,
+            26.899
+          ],
+          "alpha": 1,
+          "hex": "#9f0712"
+        },
+        "$description": "Tailwind red 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.396,
+            0.141,
+            25.723
+          ],
+          "alpha": 1,
+          "hex": "#82181a"
+        },
+        "$description": "Tailwind red 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.258,
+            0.092,
+            26.042
+          ],
+          "alpha": 1,
+          "hex": "#460809"
+        },
+        "$description": "Tailwind red 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "orange": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.98,
+            0.016,
+            73.684
+          ],
+          "alpha": 1,
+          "hex": "#fff7ed"
+        },
+        "$description": "Tailwind orange 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.954,
+            0.038,
+            75.164
+          ],
+          "alpha": 1,
+          "hex": "#ffedd4"
+        },
+        "$description": "Tailwind orange 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.901,
+            0.076,
+            70.697
+          ],
+          "alpha": 1,
+          "hex": "#ffd6a7"
+        },
+        "$description": "Tailwind orange 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.837,
+            0.128,
+            66.29
+          ],
+          "alpha": 1,
+          "hex": "#ffb86a"
+        },
+        "$description": "Tailwind orange 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.75,
+            0.183,
+            55.934
+          ],
+          "alpha": 1,
+          "hex": "#ff8904"
+        },
+        "$description": "Tailwind orange 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.705,
+            0.213,
+            47.604
+          ],
+          "alpha": 1,
+          "hex": "#ff6900"
+        },
+        "$description": "Tailwind orange 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.646,
+            0.222,
+            41.116
+          ],
+          "alpha": 1,
+          "hex": "#f54900"
+        },
+        "$description": "Tailwind orange 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.553,
+            0.195,
+            38.402
+          ],
+          "alpha": 1,
+          "hex": "#ca3500"
+        },
+        "$description": "Tailwind orange 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.47,
+            0.157,
+            37.304
+          ],
+          "alpha": 1,
+          "hex": "#9f2d00"
+        },
+        "$description": "Tailwind orange 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.408,
+            0.123,
+            38.172
+          ],
+          "alpha": 1,
+          "hex": "#7e2a0c"
+        },
+        "$description": "Tailwind orange 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.266,
+            0.079,
+            36.259
+          ],
+          "alpha": 1,
+          "hex": "#441306"
+        },
+        "$description": "Tailwind orange 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "amber": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.987,
+            0.022,
+            95.277
+          ],
+          "alpha": 1,
+          "hex": "#fffbeb"
+        },
+        "$description": "Tailwind amber 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.962,
+            0.059,
+            95.617
+          ],
+          "alpha": 1,
+          "hex": "#fef3c6"
+        },
+        "$description": "Tailwind amber 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.924,
+            0.12,
+            95.746
+          ],
+          "alpha": 1,
+          "hex": "#fee685"
+        },
+        "$description": "Tailwind amber 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.879,
+            0.169,
+            91.605
+          ],
+          "alpha": 1,
+          "hex": "#ffd230"
+        },
+        "$description": "Tailwind amber 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.828,
+            0.189,
+            84.429
+          ],
+          "alpha": 1,
+          "hex": "#ffb900"
+        },
+        "$description": "Tailwind amber 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.769,
+            0.188,
+            70.08
+          ],
+          "alpha": 1,
+          "hex": "#fe9a00"
+        },
+        "$description": "Tailwind amber 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.666,
+            0.179,
+            58.318
+          ],
+          "alpha": 1,
+          "hex": "#e17100"
+        },
+        "$description": "Tailwind amber 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.555,
+            0.163,
+            48.998
+          ],
+          "alpha": 1,
+          "hex": "#bb4d00"
+        },
+        "$description": "Tailwind amber 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.473,
+            0.137,
+            46.201
+          ],
+          "alpha": 1,
+          "hex": "#973c00"
+        },
+        "$description": "Tailwind amber 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.414,
+            0.112,
+            45.904
+          ],
+          "alpha": 1,
+          "hex": "#7b3306"
+        },
+        "$description": "Tailwind amber 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.279,
+            0.077,
+            45.635
+          ],
+          "alpha": 1,
+          "hex": "#461901"
+        },
+        "$description": "Tailwind amber 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "yellow": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.987,
+            0.026,
+            102.212
+          ],
+          "alpha": 1,
+          "hex": "#fefce8"
+        },
+        "$description": "Tailwind yellow 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.973,
+            0.071,
+            103.193
+          ],
+          "alpha": 1,
+          "hex": "#fef9c2"
+        },
+        "$description": "Tailwind yellow 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.945,
+            0.129,
+            101.54
+          ],
+          "alpha": 1,
+          "hex": "#fff085"
+        },
+        "$description": "Tailwind yellow 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.905,
+            0.182,
+            98.111
+          ],
+          "alpha": 1,
+          "hex": "#ffdf20"
+        },
+        "$description": "Tailwind yellow 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.852,
+            0.199,
+            91.936
+          ],
+          "alpha": 1,
+          "hex": "#fdc700"
+        },
+        "$description": "Tailwind yellow 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.795,
+            0.184,
+            86.047
+          ],
+          "alpha": 1,
+          "hex": "#f0b100"
+        },
+        "$description": "Tailwind yellow 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.681,
+            0.162,
+            75.834
+          ],
+          "alpha": 1,
+          "hex": "#d08700"
+        },
+        "$description": "Tailwind yellow 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.554,
+            0.135,
+            66.442
+          ],
+          "alpha": 1,
+          "hex": "#a65f00"
+        },
+        "$description": "Tailwind yellow 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.476,
+            0.114,
+            61.907
+          ],
+          "alpha": 1,
+          "hex": "#894b00"
+        },
+        "$description": "Tailwind yellow 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.421,
+            0.095,
+            57.708
+          ],
+          "alpha": 1,
+          "hex": "#733e0a"
+        },
+        "$description": "Tailwind yellow 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.286,
+            0.066,
+            53.813
+          ],
+          "alpha": 1,
+          "hex": "#432004"
+        },
+        "$description": "Tailwind yellow 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "lime": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.986,
+            0.031,
+            120.757
+          ],
+          "alpha": 1,
+          "hex": "#f7fee7"
+        },
+        "$description": "Tailwind lime 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.967,
+            0.067,
+            122.328
+          ],
+          "alpha": 1,
+          "hex": "#ecfcca"
+        },
+        "$description": "Tailwind lime 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.938,
+            0.127,
+            124.321
+          ],
+          "alpha": 1,
+          "hex": "#d8f999"
+        },
+        "$description": "Tailwind lime 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.897,
+            0.196,
+            126.665
+          ],
+          "alpha": 1,
+          "hex": "#bbf451"
+        },
+        "$description": "Tailwind lime 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.841,
+            0.238,
+            128.85
+          ],
+          "alpha": 1,
+          "hex": "#9ae600"
+        },
+        "$description": "Tailwind lime 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.768,
+            0.233,
+            130.85
+          ],
+          "alpha": 1,
+          "hex": "#7ccf00"
+        },
+        "$description": "Tailwind lime 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.648,
+            0.2,
+            131.684
+          ],
+          "alpha": 1,
+          "hex": "#5ea500"
+        },
+        "$description": "Tailwind lime 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.532,
+            0.157,
+            131.589
+          ],
+          "alpha": 1,
+          "hex": "#497d00"
+        },
+        "$description": "Tailwind lime 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.453,
+            0.124,
+            130.933
+          ],
+          "alpha": 1,
+          "hex": "#3c6300"
+        },
+        "$description": "Tailwind lime 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.405,
+            0.101,
+            131.063
+          ],
+          "alpha": 1,
+          "hex": "#35530e"
+        },
+        "$description": "Tailwind lime 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.274,
+            0.072,
+            132.109
+          ],
+          "alpha": 1,
+          "hex": "#192e03"
+        },
+        "$description": "Tailwind lime 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "green": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.982,
+            0.018,
+            155.826
+          ],
+          "alpha": 1,
+          "hex": "#f0fdf4"
+        },
+        "$description": "Tailwind green 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.962,
+            0.044,
+            156.743
+          ],
+          "alpha": 1,
+          "hex": "#dcfce7"
+        },
+        "$description": "Tailwind green 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.925,
+            0.084,
+            155.995
+          ],
+          "alpha": 1,
+          "hex": "#b9f8cf"
+        },
+        "$description": "Tailwind green 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.871,
+            0.15,
+            154.449
+          ],
+          "alpha": 1,
+          "hex": "#7bf1a8"
+        },
+        "$description": "Tailwind green 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.792,
+            0.209,
+            151.711
+          ],
+          "alpha": 1,
+          "hex": "#05df72"
+        },
+        "$description": "Tailwind green 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.723,
+            0.219,
+            149.579
+          ],
+          "alpha": 1,
+          "hex": "#00c950"
+        },
+        "$description": "Tailwind green 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.627,
+            0.194,
+            149.214
+          ],
+          "alpha": 1,
+          "hex": "#00a63e"
+        },
+        "$description": "Tailwind green 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.527,
+            0.154,
+            150.069
+          ],
+          "alpha": 1,
+          "hex": "#008236"
+        },
+        "$description": "Tailwind green 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.448,
+            0.119,
+            151.328
+          ],
+          "alpha": 1,
+          "hex": "#016630"
+        },
+        "$description": "Tailwind green 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.393,
+            0.095,
+            152.535
+          ],
+          "alpha": 1,
+          "hex": "#0d542b"
+        },
+        "$description": "Tailwind green 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.266,
+            0.065,
+            152.934
+          ],
+          "alpha": 1,
+          "hex": "#032e15"
+        },
+        "$description": "Tailwind green 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "emerald": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.979,
+            0.021,
+            166.113
+          ],
+          "alpha": 1,
+          "hex": "#ecfdf5"
+        },
+        "$description": "Tailwind emerald 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.95,
+            0.052,
+            163.051
+          ],
+          "alpha": 1,
+          "hex": "#d0fae5"
+        },
+        "$description": "Tailwind emerald 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.905,
+            0.093,
+            164.15
+          ],
+          "alpha": 1,
+          "hex": "#a4f4cf"
+        },
+        "$description": "Tailwind emerald 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.845,
+            0.143,
+            164.978
+          ],
+          "alpha": 1,
+          "hex": "#5ee9b5"
+        },
+        "$description": "Tailwind emerald 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.765,
+            0.177,
+            163.223
+          ],
+          "alpha": 1,
+          "hex": "#00d492"
+        },
+        "$description": "Tailwind emerald 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.696,
+            0.17,
+            162.48
+          ],
+          "alpha": 1,
+          "hex": "#00bc7d"
+        },
+        "$description": "Tailwind emerald 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.596,
+            0.145,
+            163.225
+          ],
+          "alpha": 1,
+          "hex": "#009966"
+        },
+        "$description": "Tailwind emerald 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.508,
+            0.118,
+            165.612
+          ],
+          "alpha": 1,
+          "hex": "#007a55"
+        },
+        "$description": "Tailwind emerald 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.432,
+            0.095,
+            166.913
+          ],
+          "alpha": 1,
+          "hex": "#006045"
+        },
+        "$description": "Tailwind emerald 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.378,
+            0.077,
+            168.94
+          ],
+          "alpha": 1,
+          "hex": "#004f3b"
+        },
+        "$description": "Tailwind emerald 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.262,
+            0.051,
+            172.552
+          ],
+          "alpha": 1,
+          "hex": "#002c22"
+        },
+        "$description": "Tailwind emerald 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "teal": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.984,
+            0.014,
+            180.72
+          ],
+          "alpha": 1,
+          "hex": "#f0fdfa"
+        },
+        "$description": "Tailwind teal 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.953,
+            0.051,
+            180.801
+          ],
+          "alpha": 1,
+          "hex": "#cbfbf1"
+        },
+        "$description": "Tailwind teal 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.91,
+            0.096,
+            180.426
+          ],
+          "alpha": 1,
+          "hex": "#96f7e4"
+        },
+        "$description": "Tailwind teal 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.855,
+            0.138,
+            181.071
+          ],
+          "alpha": 1,
+          "hex": "#46ecd5"
+        },
+        "$description": "Tailwind teal 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.777,
+            0.152,
+            181.912
+          ],
+          "alpha": 1,
+          "hex": "#00d5be"
+        },
+        "$description": "Tailwind teal 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.704,
+            0.14,
+            182.503
+          ],
+          "alpha": 1,
+          "hex": "#00bba7"
+        },
+        "$description": "Tailwind teal 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.6,
+            0.118,
+            184.704
+          ],
+          "alpha": 1,
+          "hex": "#009689"
+        },
+        "$description": "Tailwind teal 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.511,
+            0.096,
+            186.391
+          ],
+          "alpha": 1,
+          "hex": "#00786f"
+        },
+        "$description": "Tailwind teal 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.437,
+            0.078,
+            188.216
+          ],
+          "alpha": 1,
+          "hex": "#005f5a"
+        },
+        "$description": "Tailwind teal 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.386,
+            0.063,
+            188.416
+          ],
+          "alpha": 1,
+          "hex": "#0b4f4a"
+        },
+        "$description": "Tailwind teal 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.277,
+            0.046,
+            192.524
+          ],
+          "alpha": 1,
+          "hex": "#022f2e"
+        },
+        "$description": "Tailwind teal 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "cyan": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.984,
+            0.019,
+            200.873
+          ],
+          "alpha": 1,
+          "hex": "#ecfeff"
+        },
+        "$description": "Tailwind cyan 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.956,
+            0.045,
+            203.388
+          ],
+          "alpha": 1,
+          "hex": "#cefafe"
+        },
+        "$description": "Tailwind cyan 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.917,
+            0.08,
+            205.041
+          ],
+          "alpha": 1,
+          "hex": "#a2f4fd"
+        },
+        "$description": "Tailwind cyan 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.865,
+            0.127,
+            207.078
+          ],
+          "alpha": 1,
+          "hex": "#53eafd"
+        },
+        "$description": "Tailwind cyan 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.789,
+            0.154,
+            211.53
+          ],
+          "alpha": 1,
+          "hex": "#00d3f2"
+        },
+        "$description": "Tailwind cyan 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.715,
+            0.143,
+            215.221
+          ],
+          "alpha": 1,
+          "hex": "#00b8db"
+        },
+        "$description": "Tailwind cyan 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.609,
+            0.126,
+            221.723
+          ],
+          "alpha": 1,
+          "hex": "#0092b8"
+        },
+        "$description": "Tailwind cyan 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.52,
+            0.105,
+            223.128
+          ],
+          "alpha": 1,
+          "hex": "#007595"
+        },
+        "$description": "Tailwind cyan 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.45,
+            0.085,
+            224.283
+          ],
+          "alpha": 1,
+          "hex": "#005f78"
+        },
+        "$description": "Tailwind cyan 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.398,
+            0.07,
+            227.392
+          ],
+          "alpha": 1,
+          "hex": "#104e64"
+        },
+        "$description": "Tailwind cyan 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.302,
+            0.056,
+            229.695
+          ],
+          "alpha": 1,
+          "hex": "#053345"
+        },
+        "$description": "Tailwind cyan 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "sky": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.977,
+            0.013,
+            236.62
+          ],
+          "alpha": 1,
+          "hex": "#f0f9ff"
+        },
+        "$description": "Tailwind sky 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.951,
+            0.026,
+            236.824
+          ],
+          "alpha": 1,
+          "hex": "#dff2fe"
+        },
+        "$description": "Tailwind sky 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.901,
+            0.058,
+            230.902
+          ],
+          "alpha": 1,
+          "hex": "#b8e6fe"
+        },
+        "$description": "Tailwind sky 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.828,
+            0.111,
+            230.318
+          ],
+          "alpha": 1,
+          "hex": "#74d4ff"
+        },
+        "$description": "Tailwind sky 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.746,
+            0.16,
+            232.661
+          ],
+          "alpha": 1,
+          "hex": "#00bcff"
+        },
+        "$description": "Tailwind sky 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.685,
+            0.169,
+            237.323
+          ],
+          "alpha": 1,
+          "hex": "#00a6f4"
+        },
+        "$description": "Tailwind sky 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.588,
+            0.158,
+            241.966
+          ],
+          "alpha": 1,
+          "hex": "#0084d1"
+        },
+        "$description": "Tailwind sky 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.5,
+            0.134,
+            242.749
+          ],
+          "alpha": 1,
+          "hex": "#0069a8"
+        },
+        "$description": "Tailwind sky 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.443,
+            0.11,
+            240.79
+          ],
+          "alpha": 1,
+          "hex": "#00598a"
+        },
+        "$description": "Tailwind sky 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.391,
+            0.09,
+            240.876
+          ],
+          "alpha": 1,
+          "hex": "#024a70"
+        },
+        "$description": "Tailwind sky 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.293,
+            0.066,
+            243.157
+          ],
+          "alpha": 1,
+          "hex": "#052f4a"
+        },
+        "$description": "Tailwind sky 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "blue": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.97,
+            0.014,
+            254.604
+          ],
+          "alpha": 1,
+          "hex": "#eff6ff"
+        },
+        "$description": "Tailwind blue 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.932,
+            0.032,
+            255.585
+          ],
+          "alpha": 1,
+          "hex": "#dbeafe"
+        },
+        "$description": "Tailwind blue 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.882,
+            0.059,
+            254.128
+          ],
+          "alpha": 1,
+          "hex": "#bedbff"
+        },
+        "$description": "Tailwind blue 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.809,
+            0.105,
+            251.813
+          ],
+          "alpha": 1,
+          "hex": "#8ec5ff"
+        },
+        "$description": "Tailwind blue 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.707,
+            0.165,
+            254.624
+          ],
+          "alpha": 1,
+          "hex": "#51a2ff"
+        },
+        "$description": "Tailwind blue 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.623,
+            0.214,
+            259.815
+          ],
+          "alpha": 1,
+          "hex": "#2b7fff"
+        },
+        "$description": "Tailwind blue 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.546,
+            0.245,
+            262.881
+          ],
+          "alpha": 1,
+          "hex": "#155dfc"
+        },
+        "$description": "Tailwind blue 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.488,
+            0.243,
+            264.376
+          ],
+          "alpha": 1,
+          "hex": "#1447e6"
+        },
+        "$description": "Tailwind blue 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.424,
+            0.199,
+            265.638
+          ],
+          "alpha": 1,
+          "hex": "#193cb8"
+        },
+        "$description": "Tailwind blue 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.379,
+            0.146,
+            265.522
+          ],
+          "alpha": 1,
+          "hex": "#1c398e"
+        },
+        "$description": "Tailwind blue 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.282,
+            0.091,
+            267.935
+          ],
+          "alpha": 1,
+          "hex": "#162456"
+        },
+        "$description": "Tailwind blue 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "indigo": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.962,
+            0.018,
+            272.314
+          ],
+          "alpha": 1,
+          "hex": "#eef2ff"
+        },
+        "$description": "Tailwind indigo 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.93,
+            0.034,
+            272.788
+          ],
+          "alpha": 1,
+          "hex": "#e0e7ff"
+        },
+        "$description": "Tailwind indigo 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.87,
+            0.065,
+            274.039
+          ],
+          "alpha": 1,
+          "hex": "#c6d2ff"
+        },
+        "$description": "Tailwind indigo 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.785,
+            0.115,
+            274.713
+          ],
+          "alpha": 1,
+          "hex": "#a3b3ff"
+        },
+        "$description": "Tailwind indigo 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.673,
+            0.182,
+            276.935
+          ],
+          "alpha": 1,
+          "hex": "#7c86ff"
+        },
+        "$description": "Tailwind indigo 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.585,
+            0.233,
+            277.117
+          ],
+          "alpha": 1,
+          "hex": "#615fff"
+        },
+        "$description": "Tailwind indigo 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.511,
+            0.262,
+            276.966
+          ],
+          "alpha": 1,
+          "hex": "#4f39f6"
+        },
+        "$description": "Tailwind indigo 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.457,
+            0.24,
+            277.023
+          ],
+          "alpha": 1,
+          "hex": "#432dd7"
+        },
+        "$description": "Tailwind indigo 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.398,
+            0.195,
+            277.366
+          ],
+          "alpha": 1,
+          "hex": "#372aac"
+        },
+        "$description": "Tailwind indigo 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.359,
+            0.144,
+            278.697
+          ],
+          "alpha": 1,
+          "hex": "#312c85"
+        },
+        "$description": "Tailwind indigo 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.257,
+            0.09,
+            281.288
+          ],
+          "alpha": 1,
+          "hex": "#1e1a4d"
+        },
+        "$description": "Tailwind indigo 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "violet": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.969,
+            0.016,
+            293.756
+          ],
+          "alpha": 1,
+          "hex": "#f5f3ff"
+        },
+        "$description": "Tailwind violet 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.943,
+            0.029,
+            294.588
+          ],
+          "alpha": 1,
+          "hex": "#ede9fe"
+        },
+        "$description": "Tailwind violet 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.894,
+            0.057,
+            293.283
+          ],
+          "alpha": 1,
+          "hex": "#ddd6ff"
+        },
+        "$description": "Tailwind violet 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.811,
+            0.111,
+            293.571
+          ],
+          "alpha": 1,
+          "hex": "#c4b4ff"
+        },
+        "$description": "Tailwind violet 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.702,
+            0.183,
+            293.541
+          ],
+          "alpha": 1,
+          "hex": "#a684ff"
+        },
+        "$description": "Tailwind violet 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.606,
+            0.25,
+            292.717
+          ],
+          "alpha": 1,
+          "hex": "#8e51ff"
+        },
+        "$description": "Tailwind violet 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.541,
+            0.281,
+            293.009
+          ],
+          "alpha": 1,
+          "hex": "#7f22fe"
+        },
+        "$description": "Tailwind violet 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.491,
+            0.27,
+            292.581
+          ],
+          "alpha": 1,
+          "hex": "#7008e7"
+        },
+        "$description": "Tailwind violet 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.432,
+            0.232,
+            292.759
+          ],
+          "alpha": 1,
+          "hex": "#5d0ec0"
+        },
+        "$description": "Tailwind violet 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.38,
+            0.189,
+            293.745
+          ],
+          "alpha": 1,
+          "hex": "#4d179a"
+        },
+        "$description": "Tailwind violet 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.283,
+            0.141,
+            291.089
+          ],
+          "alpha": 1,
+          "hex": "#2f0d68"
+        },
+        "$description": "Tailwind violet 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "purple": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.977,
+            0.014,
+            308.299
+          ],
+          "alpha": 1,
+          "hex": "#faf5ff"
+        },
+        "$description": "Tailwind purple 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.946,
+            0.033,
+            307.174
+          ],
+          "alpha": 1,
+          "hex": "#f3e8ff"
+        },
+        "$description": "Tailwind purple 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.902,
+            0.063,
+            306.703
+          ],
+          "alpha": 1,
+          "hex": "#e9d4ff"
+        },
+        "$description": "Tailwind purple 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.827,
+            0.119,
+            306.383
+          ],
+          "alpha": 1,
+          "hex": "#dab2ff"
+        },
+        "$description": "Tailwind purple 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.714,
+            0.203,
+            305.504
+          ],
+          "alpha": 1,
+          "hex": "#c27aff"
+        },
+        "$description": "Tailwind purple 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.627,
+            0.265,
+            303.9
+          ],
+          "alpha": 1,
+          "hex": "#ad46ff"
+        },
+        "$description": "Tailwind purple 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.558,
+            0.288,
+            302.321
+          ],
+          "alpha": 1,
+          "hex": "#9810fa"
+        },
+        "$description": "Tailwind purple 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.496,
+            0.265,
+            301.924
+          ],
+          "alpha": 1,
+          "hex": "#8200db"
+        },
+        "$description": "Tailwind purple 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.438,
+            0.218,
+            303.724
+          ],
+          "alpha": 1,
+          "hex": "#6e11b0"
+        },
+        "$description": "Tailwind purple 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.381,
+            0.176,
+            304.987
+          ],
+          "alpha": 1,
+          "hex": "#59168b"
+        },
+        "$description": "Tailwind purple 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.291,
+            0.149,
+            302.717
+          ],
+          "alpha": 1,
+          "hex": "#3c0366"
+        },
+        "$description": "Tailwind purple 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "fuchsia": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.977,
+            0.017,
+            320.058
+          ],
+          "alpha": 1,
+          "hex": "#fdf4ff"
+        },
+        "$description": "Tailwind fuchsia 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.952,
+            0.037,
+            318.852
+          ],
+          "alpha": 1,
+          "hex": "#fae8ff"
+        },
+        "$description": "Tailwind fuchsia 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.903,
+            0.076,
+            319.62
+          ],
+          "alpha": 1,
+          "hex": "#f6cfff"
+        },
+        "$description": "Tailwind fuchsia 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.833,
+            0.145,
+            321.434
+          ],
+          "alpha": 1,
+          "hex": "#f4a8ff"
+        },
+        "$description": "Tailwind fuchsia 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.74,
+            0.238,
+            322.16
+          ],
+          "alpha": 1,
+          "hex": "#ed6aff"
+        },
+        "$description": "Tailwind fuchsia 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.667,
+            0.295,
+            322.15
+          ],
+          "alpha": 1,
+          "hex": "#e12afb"
+        },
+        "$description": "Tailwind fuchsia 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.591,
+            0.293,
+            322.896
+          ],
+          "alpha": 1,
+          "hex": "#c800de"
+        },
+        "$description": "Tailwind fuchsia 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.518,
+            0.253,
+            323.949
+          ],
+          "alpha": 1,
+          "hex": "#a800b7"
+        },
+        "$description": "Tailwind fuchsia 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.452,
+            0.211,
+            324.591
+          ],
+          "alpha": 1,
+          "hex": "#8a0194"
+        },
+        "$description": "Tailwind fuchsia 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.401,
+            0.17,
+            325.612
+          ],
+          "alpha": 1,
+          "hex": "#721378"
+        },
+        "$description": "Tailwind fuchsia 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.293,
+            0.136,
+            325.661
+          ],
+          "alpha": 1,
+          "hex": "#4b004f"
+        },
+        "$description": "Tailwind fuchsia 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "pink": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.971,
+            0.014,
+            343.198
+          ],
+          "alpha": 1,
+          "hex": "#fdf2f8"
+        },
+        "$description": "Tailwind pink 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.948,
+            0.028,
+            342.258
+          ],
+          "alpha": 1,
+          "hex": "#fce7f3"
+        },
+        "$description": "Tailwind pink 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.899,
+            0.061,
+            343.231
+          ],
+          "alpha": 1,
+          "hex": "#fccee8"
+        },
+        "$description": "Tailwind pink 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.823,
+            0.12,
+            346.018
+          ],
+          "alpha": 1,
+          "hex": "#fda5d5"
+        },
+        "$description": "Tailwind pink 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.718,
+            0.202,
+            349.761
+          ],
+          "alpha": 1,
+          "hex": "#fb64b6"
+        },
+        "$description": "Tailwind pink 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.656,
+            0.241,
+            354.308
+          ],
+          "alpha": 1,
+          "hex": "#f6339a"
+        },
+        "$description": "Tailwind pink 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.592,
+            0.249,
+            0.584
+          ],
+          "alpha": 1,
+          "hex": "#e60076"
+        },
+        "$description": "Tailwind pink 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.525,
+            0.223,
+            3.958
+          ],
+          "alpha": 1,
+          "hex": "#c6005c"
+        },
+        "$description": "Tailwind pink 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.459,
+            0.187,
+            3.815
+          ],
+          "alpha": 1,
+          "hex": "#a3004c"
+        },
+        "$description": "Tailwind pink 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.408,
+            0.153,
+            2.432
+          ],
+          "alpha": 1,
+          "hex": "#861043"
+        },
+        "$description": "Tailwind pink 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.284,
+            0.109,
+            3.907
+          ],
+          "alpha": 1,
+          "hex": "#510424"
+        },
+        "$description": "Tailwind pink 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "rose": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.969,
+            0.015,
+            12.422
+          ],
+          "alpha": 1,
+          "hex": "#fff1f2"
+        },
+        "$description": "Tailwind rose 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.941,
+            0.03,
+            12.58
+          ],
+          "alpha": 1,
+          "hex": "#ffe4e6"
+        },
+        "$description": "Tailwind rose 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.892,
+            0.058,
+            10.001
+          ],
+          "alpha": 1,
+          "hex": "#ffccd3"
+        },
+        "$description": "Tailwind rose 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.81,
+            0.117,
+            11.638
+          ],
+          "alpha": 1,
+          "hex": "#ffa1ad"
+        },
+        "$description": "Tailwind rose 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.712,
+            0.194,
+            13.428
+          ],
+          "alpha": 1,
+          "hex": "#ff637e"
+        },
+        "$description": "Tailwind rose 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.645,
+            0.246,
+            16.439
+          ],
+          "alpha": 1,
+          "hex": "#ff2056"
+        },
+        "$description": "Tailwind rose 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.586,
+            0.253,
+            17.585
+          ],
+          "alpha": 1,
+          "hex": "#ec003f"
+        },
+        "$description": "Tailwind rose 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.514,
+            0.222,
+            16.935
+          ],
+          "alpha": 1,
+          "hex": "#c70036"
+        },
+        "$description": "Tailwind rose 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.455,
+            0.188,
+            13.697
+          ],
+          "alpha": 1,
+          "hex": "#a50036"
+        },
+        "$description": "Tailwind rose 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.41,
+            0.159,
+            10.272
+          ],
+          "alpha": 1,
+          "hex": "#8b0836"
+        },
+        "$description": "Tailwind rose 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.271,
+            0.105,
+            12.094
+          ],
+          "alpha": 1,
+          "hex": "#4d0218"
+        },
+        "$description": "Tailwind rose 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "slate": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.984,
+            0.003,
+            247.858
+          ],
+          "alpha": 1,
+          "hex": "#f8fafc"
+        },
+        "$description": "Tailwind slate 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.968,
+            0.007,
+            247.896
+          ],
+          "alpha": 1,
+          "hex": "#f1f5f9"
+        },
+        "$description": "Tailwind slate 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.929,
+            0.013,
+            255.508
+          ],
+          "alpha": 1,
+          "hex": "#e2e8f0"
+        },
+        "$description": "Tailwind slate 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.869,
+            0.022,
+            252.894
+          ],
+          "alpha": 1,
+          "hex": "#cad5e2"
+        },
+        "$description": "Tailwind slate 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.704,
+            0.04,
+            256.788
+          ],
+          "alpha": 1,
+          "hex": "#90a1b9"
+        },
+        "$description": "Tailwind slate 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.554,
+            0.046,
+            257.417
+          ],
+          "alpha": 1,
+          "hex": "#62748e"
+        },
+        "$description": "Tailwind slate 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.446,
+            0.043,
+            257.281
+          ],
+          "alpha": 1,
+          "hex": "#45556c"
+        },
+        "$description": "Tailwind slate 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.372,
+            0.044,
+            257.287
+          ],
+          "alpha": 1,
+          "hex": "#314158"
+        },
+        "$description": "Tailwind slate 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.279,
+            0.041,
+            260.031
+          ],
+          "alpha": 1,
+          "hex": "#1d293d"
+        },
+        "$description": "Tailwind slate 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.208,
+            0.042,
+            265.755
+          ],
+          "alpha": 1,
+          "hex": "#0f172b"
+        },
+        "$description": "Tailwind slate 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.129,
+            0.042,
+            264.695
+          ],
+          "alpha": 1,
+          "hex": "#020618"
+        },
+        "$description": "Tailwind slate 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "gray": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.985,
+            0.002,
+            247.839
+          ],
+          "alpha": 1,
+          "hex": "#f9fafb"
+        },
+        "$description": "Tailwind gray 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.967,
+            0.003,
+            264.542
+          ],
+          "alpha": 1,
+          "hex": "#f3f4f6"
+        },
+        "$description": "Tailwind gray 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.928,
+            0.006,
+            264.531
+          ],
+          "alpha": 1,
+          "hex": "#e5e7eb"
+        },
+        "$description": "Tailwind gray 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.872,
+            0.01,
+            258.338
+          ],
+          "alpha": 1,
+          "hex": "#d1d5dc"
+        },
+        "$description": "Tailwind gray 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.707,
+            0.022,
+            261.325
+          ],
+          "alpha": 1,
+          "hex": "#99a1af"
+        },
+        "$description": "Tailwind gray 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.551,
+            0.027,
+            264.364
+          ],
+          "alpha": 1,
+          "hex": "#6a7282"
+        },
+        "$description": "Tailwind gray 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.446,
+            0.03,
+            256.802
+          ],
+          "alpha": 1,
+          "hex": "#4a5565"
+        },
+        "$description": "Tailwind gray 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.373,
+            0.034,
+            259.733
+          ],
+          "alpha": 1,
+          "hex": "#364153"
+        },
+        "$description": "Tailwind gray 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.278,
+            0.033,
+            256.848
+          ],
+          "alpha": 1,
+          "hex": "#1e2939"
+        },
+        "$description": "Tailwind gray 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.21,
+            0.034,
+            264.665
+          ],
+          "alpha": 1,
+          "hex": "#101828"
+        },
+        "$description": "Tailwind gray 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.13,
+            0.028,
+            261.692
+          ],
+          "alpha": 1,
+          "hex": "#030712"
+        },
+        "$description": "Tailwind gray 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "zinc": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.985,
+            0,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#fafafa"
+        },
+        "$description": "Tailwind zinc 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.967,
+            0.001,
+            286.375
+          ],
+          "alpha": 1,
+          "hex": "#f4f4f5"
+        },
+        "$description": "Tailwind zinc 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.92,
+            0.004,
+            286.32
+          ],
+          "alpha": 1,
+          "hex": "#e4e4e7"
+        },
+        "$description": "Tailwind zinc 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.871,
+            0.006,
+            286.286
+          ],
+          "alpha": 1,
+          "hex": "#d4d4d8"
+        },
+        "$description": "Tailwind zinc 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.705,
+            0.015,
+            286.067
+          ],
+          "alpha": 1,
+          "hex": "#9f9fa9"
+        },
+        "$description": "Tailwind zinc 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.552,
+            0.016,
+            285.938
+          ],
+          "alpha": 1,
+          "hex": "#71717b"
+        },
+        "$description": "Tailwind zinc 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.442,
+            0.017,
+            285.786
+          ],
+          "alpha": 1,
+          "hex": "#52525c"
+        },
+        "$description": "Tailwind zinc 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.37,
+            0.013,
+            285.805
+          ],
+          "alpha": 1,
+          "hex": "#3f3f46"
+        },
+        "$description": "Tailwind zinc 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.274,
+            0.006,
+            286.033
+          ],
+          "alpha": 1,
+          "hex": "#27272a"
+        },
+        "$description": "Tailwind zinc 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.21,
+            0.006,
+            285.885
+          ],
+          "alpha": 1,
+          "hex": "#18181b"
+        },
+        "$description": "Tailwind zinc 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.141,
+            0.005,
+            285.823
+          ],
+          "alpha": 1,
+          "hex": "#09090b"
+        },
+        "$description": "Tailwind zinc 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "neutral": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.985,
+            0,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#fafafa"
+        },
+        "$description": "Tailwind neutral 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.97,
+            0,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#f5f5f5"
+        },
+        "$description": "Tailwind neutral 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.922,
+            0,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#e5e5e5"
+        },
+        "$description": "Tailwind neutral 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.87,
+            0,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#d4d4d4"
+        },
+        "$description": "Tailwind neutral 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.708,
+            0,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#a1a1a1"
+        },
+        "$description": "Tailwind neutral 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.556,
+            0,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#737373"
+        },
+        "$description": "Tailwind neutral 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.439,
+            0,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#525252"
+        },
+        "$description": "Tailwind neutral 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.371,
+            0,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#404040"
+        },
+        "$description": "Tailwind neutral 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.269,
+            0,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#262626"
+        },
+        "$description": "Tailwind neutral 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.205,
+            0,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#171717"
+        },
+        "$description": "Tailwind neutral 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.145,
+            0,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#0a0a0a"
+        },
+        "$description": "Tailwind neutral 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "stone": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.985,
+            0.001,
+            106.423
+          ],
+          "alpha": 1,
+          "hex": "#fafaf9"
+        },
+        "$description": "Tailwind stone 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.97,
+            0.001,
+            106.424
+          ],
+          "alpha": 1,
+          "hex": "#f5f5f4"
+        },
+        "$description": "Tailwind stone 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.923,
+            0.003,
+            48.717
+          ],
+          "alpha": 1,
+          "hex": "#e7e5e4"
+        },
+        "$description": "Tailwind stone 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.869,
+            0.005,
+            56.366
+          ],
+          "alpha": 1,
+          "hex": "#d6d3d1"
+        },
+        "$description": "Tailwind stone 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.709,
+            0.01,
+            56.259
+          ],
+          "alpha": 1,
+          "hex": "#a6a09b"
+        },
+        "$description": "Tailwind stone 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.553,
+            0.013,
+            58.071
+          ],
+          "alpha": 1,
+          "hex": "#79716b"
+        },
+        "$description": "Tailwind stone 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.444,
+            0.011,
+            73.639
+          ],
+          "alpha": 1,
+          "hex": "#57534d"
+        },
+        "$description": "Tailwind stone 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.374,
+            0.01,
+            67.558
+          ],
+          "alpha": 1,
+          "hex": "#44403b"
+        },
+        "$description": "Tailwind stone 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.268,
+            0.007,
+            34.298
+          ],
+          "alpha": 1,
+          "hex": "#292524"
+        },
+        "$description": "Tailwind stone 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.216,
+            0.006,
+            56.043
+          ],
+          "alpha": 1,
+          "hex": "#1c1917"
+        },
+        "$description": "Tailwind stone 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.147,
+            0.004,
+            49.25
+          ],
+          "alpha": 1,
+          "hex": "#0c0a09"
+        },
+        "$description": "Tailwind stone 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "mauve": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.985,
+            0,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#fafafa"
+        },
+        "$description": "Tailwind mauve 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.96,
+            0.003,
+            325.6
+          ],
+          "alpha": 1,
+          "hex": "#f3f1f3"
+        },
+        "$description": "Tailwind mauve 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.922,
+            0.005,
+            325.62
+          ],
+          "alpha": 1,
+          "hex": "#e7e4e7"
+        },
+        "$description": "Tailwind mauve 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.865,
+            0.012,
+            325.68
+          ],
+          "alpha": 1,
+          "hex": "#d7d0d7"
+        },
+        "$description": "Tailwind mauve 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.711,
+            0.019,
+            323.02
+          ],
+          "alpha": 1,
+          "hex": "#a89ea9"
+        },
+        "$description": "Tailwind mauve 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.542,
+            0.034,
+            322.5
+          ],
+          "alpha": 1,
+          "hex": "#79697b"
+        },
+        "$description": "Tailwind mauve 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.435,
+            0.029,
+            321.78
+          ],
+          "alpha": 1,
+          "hex": "#594c5b"
+        },
+        "$description": "Tailwind mauve 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.364,
+            0.029,
+            323.89
+          ],
+          "alpha": 1,
+          "hex": "#463947"
+        },
+        "$description": "Tailwind mauve 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.263,
+            0.024,
+            320.12
+          ],
+          "alpha": 1,
+          "hex": "#2a212c"
+        },
+        "$description": "Tailwind mauve 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.212,
+            0.019,
+            322.12
+          ],
+          "alpha": 1,
+          "hex": "#1d161e"
+        },
+        "$description": "Tailwind mauve 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.145,
+            0.008,
+            326
+          ],
+          "alpha": 1,
+          "hex": "#0c090c"
+        },
+        "$description": "Tailwind mauve 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "olive": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.988,
+            0.003,
+            106.5
+          ],
+          "alpha": 1,
+          "hex": "#fbfbf9"
+        },
+        "$description": "Tailwind olive 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.966,
+            0.005,
+            106.5
+          ],
+          "alpha": 1,
+          "hex": "#f4f4f0"
+        },
+        "$description": "Tailwind olive 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.93,
+            0.007,
+            106.5
+          ],
+          "alpha": 1,
+          "hex": "#e8e8e3"
+        },
+        "$description": "Tailwind olive 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.88,
+            0.011,
+            106.6
+          ],
+          "alpha": 1,
+          "hex": "#d8d8d0"
+        },
+        "$description": "Tailwind olive 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.737,
+            0.021,
+            106.9
+          ],
+          "alpha": 1,
+          "hex": "#abab9c"
+        },
+        "$description": "Tailwind olive 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.58,
+            0.031,
+            107.3
+          ],
+          "alpha": 1,
+          "hex": "#7c7c67"
+        },
+        "$description": "Tailwind olive 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.466,
+            0.025,
+            107.3
+          ],
+          "alpha": 1,
+          "hex": "#5b5b4b"
+        },
+        "$description": "Tailwind olive 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.394,
+            0.023,
+            107.4
+          ],
+          "alpha": 1,
+          "hex": "#474739"
+        },
+        "$description": "Tailwind olive 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.286,
+            0.016,
+            107.4
+          ],
+          "alpha": 1,
+          "hex": "#2b2b22"
+        },
+        "$description": "Tailwind olive 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.228,
+            0.013,
+            107.4
+          ],
+          "alpha": 1,
+          "hex": "#1d1d16"
+        },
+        "$description": "Tailwind olive 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.153,
+            0.006,
+            107.1
+          ],
+          "alpha": 1,
+          "hex": "#0c0c09"
+        },
+        "$description": "Tailwind olive 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "mist": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.987,
+            0.002,
+            197.1
+          ],
+          "alpha": 1,
+          "hex": "#f9fbfb"
+        },
+        "$description": "Tailwind mist 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.963,
+            0.002,
+            197.1
+          ],
+          "alpha": 1,
+          "hex": "#f1f3f3"
+        },
+        "$description": "Tailwind mist 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.925,
+            0.005,
+            214.3
+          ],
+          "alpha": 1,
+          "hex": "#e3e7e8"
+        },
+        "$description": "Tailwind mist 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.872,
+            0.007,
+            219.6
+          ],
+          "alpha": 1,
+          "hex": "#d0d6d8"
+        },
+        "$description": "Tailwind mist 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.723,
+            0.014,
+            214.4
+          ],
+          "alpha": 1,
+          "hex": "#9ca8ab"
+        },
+        "$description": "Tailwind mist 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.56,
+            0.021,
+            213.5
+          ],
+          "alpha": 1,
+          "hex": "#67787c"
+        },
+        "$description": "Tailwind mist 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.45,
+            0.017,
+            213.2
+          ],
+          "alpha": 1,
+          "hex": "#4b585b"
+        },
+        "$description": "Tailwind mist 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.378,
+            0.015,
+            216
+          ],
+          "alpha": 1,
+          "hex": "#394447"
+        },
+        "$description": "Tailwind mist 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.275,
+            0.011,
+            216.9
+          ],
+          "alpha": 1,
+          "hex": "#22292b"
+        },
+        "$description": "Tailwind mist 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.218,
+            0.008,
+            223.9
+          ],
+          "alpha": 1,
+          "hex": "#161b1d"
+        },
+        "$description": "Tailwind mist 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.148,
+            0.004,
+            228.8
+          ],
+          "alpha": 1,
+          "hex": "#090b0c"
+        },
+        "$description": "Tailwind mist 950. Primitive: reference from semantic tokens only."
+      }
+    },
+    "taupe": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.986,
+            0.002,
+            67.8
+          ],
+          "alpha": 1,
+          "hex": "#fbfaf9"
+        },
+        "$description": "Tailwind taupe 50. Primitive: reference from semantic tokens only."
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.96,
+            0.002,
+            17.2
+          ],
+          "alpha": 1,
+          "hex": "#f3f1f1"
+        },
+        "$description": "Tailwind taupe 100. Primitive: reference from semantic tokens only."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.922,
+            0.005,
+            34.3
+          ],
+          "alpha": 1,
+          "hex": "#e8e4e3"
+        },
+        "$description": "Tailwind taupe 200. Primitive: reference from semantic tokens only."
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.868,
+            0.007,
+            39.5
+          ],
+          "alpha": 1,
+          "hex": "#d8d2d0"
+        },
+        "$description": "Tailwind taupe 300. Primitive: reference from semantic tokens only."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.714,
+            0.014,
+            41.2
+          ],
+          "alpha": 1,
+          "hex": "#aba09c"
+        },
+        "$description": "Tailwind taupe 400. Primitive: reference from semantic tokens only."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.547,
+            0.021,
+            43.1
+          ],
+          "alpha": 1,
+          "hex": "#7c6d67"
+        },
+        "$description": "Tailwind taupe 500. Primitive: reference from semantic tokens only."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.438,
+            0.017,
+            39.3
+          ],
+          "alpha": 1,
+          "hex": "#5b4f4b"
+        },
+        "$description": "Tailwind taupe 600. Primitive: reference from semantic tokens only."
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.367,
+            0.016,
+            35.7
+          ],
+          "alpha": 1,
+          "hex": "#473c39"
+        },
+        "$description": "Tailwind taupe 700. Primitive: reference from semantic tokens only."
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.268,
+            0.011,
+            36.5
+          ],
+          "alpha": 1,
+          "hex": "#2b2422"
+        },
+        "$description": "Tailwind taupe 800. Primitive: reference from semantic tokens only."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.214,
+            0.009,
+            43.1
+          ],
+          "alpha": 1,
+          "hex": "#1d1816"
+        },
+        "$description": "Tailwind taupe 900. Primitive: reference from semantic tokens only."
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.147,
+            0.004,
+            49.3
+          ],
+          "alpha": 1,
+          "hex": "#0c0a09"
+        },
+        "$description": "Tailwind taupe 950. Primitive: reference from semantic tokens only."
+      }
+    }
+  }
+}
