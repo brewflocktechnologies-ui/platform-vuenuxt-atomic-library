@@ -1,0 +1,35 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Organisms/FilterBar/Usage" />
+
+# PFilterBar
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UTabs` and `UBadge`, `PSearchField`, `PIconButton`, `PButton`
+
+Filters for the conversation list: Mine, Queue, AI or All; a search; and removable filter chips. One model holds all of it.
+
+```vue
+<PFilterBar v-model="filters" />
+<!-- filters: { tab: 'mine' | 'queue' | 'ai' | 'all', search: string, chips: { id, label }[] } -->
+```
+
+## Usage
+
+**Use it when**
+
+- Above the conversation list
+
+**Do not use it when**
+
+- Filtering a table by column: that needs its own controls
+
+**Related:** `PConversationList`, `PSearchField`
+
+## Accessibility
+
+- A search landmark with a name. The tabs are real tabs. Each chip has a remove button with its own name ("Remove filter Unread"); "Clear all" keeps the tab.
+- A change in the number of active filters is announced politely ("2 filters active", "Filters cleared"). Changing the tab is not announced as a filter.
+
+## Keyboard
+
+- Arrow keys move between tabs; Tab reaches the search, the chip remove buttons and Clear all

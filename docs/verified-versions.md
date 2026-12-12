@@ -78,3 +78,19 @@ Latest versions found on the npm registry on 2026-12-12. "Chosen" is what the re
 - **Tailwind only generates the classes it can see.** Storybook's CSS needs `@source` for the kit's own source (`h-(--p-conversation-row-height)`, `bg-(--p-color-feedback-success)`); apps get the same through `@source` on the kit's `dist`. Until that was added, the row height token had no effect in Storybook, which the density test caught.
 - **Composites built on Nuxt UI components** keep Nuxt UI's own props: `PConversationListItem` is a `UButton` (ghost, or soft when selected) with its own content; a hand-made button would trip `ds/no-imitation-html`.
 - **Kit JavaScript is 33 KB gzip** for 32 components, against a 60 KB budget for the whole of release 1.
+
+## Step 09 findings (organisms)
+
+- **10 organisms** at `beta`: ConversationList, ChatThread, Composer, AiDraftPanel, HandoffPacketCard, ContactPanel, CommandPalette, AgentStatusMenu, ShortcutSheet, FilterBar. 42 components in the kit now.
+- **View-model types** live in the kit (`src/types.ts`, exported as types): `ConversationSummary`, `ChatMessage`, `HandoffPacket`, `AiDraft`, `FilterState`, `CommandGroup` and others. The dashboard maps its API data to them.
+- **Shortcuts:** `useShortcuts()` keeps one registry. `PShortcutSheet` reads it, so the sheet cannot drift from what works. Keys are matched exactly, symbols such as `?` ignore Shift, letters do not, and nothing fires while typing in a field unless a shortcut asks for it (`Mod+K` and `Mod+Enter` do).
+- **Virtual list:** `@tanstack/vue-virtual` (already a Nuxt UI dependency) renders only the rows in view: with 1000 conversations about 20 rows are in the page. jsdom has no layout, so the list takes a `viewportHeight` fallback.
+- **Thread behaviour:** the agent's own message always scrolls into view; a customer or AI message scrolls only when the agent is already at the end, otherwise a "New messages (n)" button appears. New inbound messages are announced politely through `useAnnouncer`; the thread itself is `role=log` with `aria-live=off`.
+- **Composer:** the `/` list is a combobox with `aria-activedescendant`; Enter sends and Shift+Enter makes a new line; it never sends while an input method is composing. The note mode changes the label, the lock, the surface (author.note tokens) and the button.
+- **Streaming:** the AI draft is not a live region while it streams (`aria-live=off`); it is announced once when complete.
+- **Not done, and why:**
+  - The command palette does not announce result counts: Nuxt UI's fuzzy search does not expose the count.
+  - `PAgentStatusMenu` shows presence only, not the connection (use `PConnectionBanner`).
+  - Nuxt UI's `UChatMessages` is not used for the thread: its message list expects the Vercel AI SDK message shape, and the kit needs its own five authors. `PMessageBubble` wraps `UChatMessage` instead.
+- **Size:** measured the way a bundler sees it (`@size-limit/esbuild`, with Vue, Nuxt UI, VueUse and the tokens excluded): the whole kit is 20.7 KB gzip against the 60 KB budget; `PButton` alone is 637 bytes. The earlier per-file sum overstated it.
+- **Performance tests** (Playwright): 1000 conversations render under 60 rows and open within 8 s; 500 messages open at the end within 10 s, with no long task over 3 s. The budgets are generous on purpose.

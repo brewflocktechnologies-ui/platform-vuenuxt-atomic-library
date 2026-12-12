@@ -1,5 +1,17 @@
 [
   {
+    "name": "PAgentStatusMenu",
+    "layer": "organism",
+    "lifecycle": "beta",
+    "description": "AgentStatusMenu."
+  },
+  {
+    "name": "PAiDraftPanel",
+    "layer": "organism",
+    "lifecycle": "beta",
+    "description": "AiDraftPanel."
+  },
+  {
     "name": "PAiLabel",
     "layer": "molecule",
     "lifecycle": "beta",
@@ -46,6 +58,12 @@
     "description": "CannedResponseItem."
   },
   {
+    "name": "PChatThread",
+    "layer": "organism",
+    "lifecycle": "beta",
+    "description": "ChatThread."
+  },
+  {
     "name": "PCheckbox",
     "layer": "atom",
     "lifecycle": "beta",
@@ -53,10 +71,34 @@
     "description": "A checkbox. Same props, slots and events as Nuxt UI's UCheckbox."
   },
   {
+    "name": "PCommandPalette",
+    "layer": "organism",
+    "lifecycle": "beta",
+    "description": "CommandPalette."
+  },
+  {
+    "name": "PComposer",
+    "layer": "organism",
+    "lifecycle": "beta",
+    "description": "Composer."
+  },
+  {
     "name": "PConnectionBanner",
     "layer": "molecule",
     "lifecycle": "beta",
     "description": "ConnectionBanner."
+  },
+  {
+    "name": "PContactPanel",
+    "layer": "organism",
+    "lifecycle": "beta",
+    "description": "ContactPanel."
+  },
+  {
+    "name": "PConversationList",
+    "layer": "organism",
+    "lifecycle": "beta",
+    "description": "ConversationList."
   },
   {
     "name": "PConversationListItem",
@@ -71,11 +113,23 @@
     "description": "EmptyState."
   },
   {
+    "name": "PFilterBar",
+    "layer": "organism",
+    "lifecycle": "beta",
+    "description": "FilterBar."
+  },
+  {
     "name": "PFormField",
     "layer": "molecule",
     "lifecycle": "beta",
     "wraps": "UFormField",
     "description": "A label, hint and error around a control. Same props, slots and events as Nuxt UI's UFormField."
+  },
+  {
+    "name": "PHandoffPacketCard",
+    "layer": "organism",
+    "lifecycle": "beta",
+    "description": "HandoffPacketCard."
   },
   {
     "name": "PHandoffReasonTag",
@@ -148,6 +202,12 @@
     "lifecycle": "beta",
     "wraps": "USelectMenu",
     "description": "A select with search. Same props, slots and events as Nuxt UI's USelectMenu."
+  },
+  {
+    "name": "PShortcutSheet",
+    "layer": "organism",
+    "lifecycle": "beta",
+    "description": "ShortcutSheet."
   },
   {
     "name": "PSkeleton",

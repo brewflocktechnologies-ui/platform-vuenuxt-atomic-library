@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Organisms/ShortcutSheet/Usage" />
+
+# PShortcutSheet
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UModal`, `PKbd`, `PSearchField` and the shortcut registry
+
+Every keyboard shortcut in the app, grouped by where it applies, searchable. Press `?` to open it.
+
+```vue
+<PShortcutSheet v-model:open="showShortcuts" />
+```
+
+The list is **not written by hand**. It reads the registry that `useShortcuts()` fills, so a shortcut that works is on the sheet, and a shortcut on the sheet works.
+
+```ts
+useShortcuts([
+  { keys: 'j', description: 'Next conversation', scope: 'Conversations', handler: next },
+])
+```
+
+## Usage
+
+**Use it when**
+
+- Once per app, next to the app shell
+
+**Do not use it when**
+
+- Searching conversations or running actions: use `PCommandPalette`
+
+**Related:** `PCommandPalette`, `PKbd`
+
+## Accessibility
+
+- A dialog with a title and description. The search box has a name; "No shortcuts match" is announced as a status.
+- Keys are shown as separate caps and are real `<kbd>` elements.
+
+## Keyboard
+
+- `?` opens it; Escape closes it; the search box is focused first

@@ -1,0 +1,61 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Organisms/Composer/Usage" />
+
+# PComposer
+
+**Lifecycle:** beta · **Built from:** `PTextarea`, `PButton`, `PIconButton`, `PAttachmentChip`, `PCannedResponseItem`, `POwnerBadge`
+
+Where the agent writes. A reply goes to the customer; a private note goes to the team only, and looks and reads differently so the two are never mixed up.
+
+```vue
+<PComposer
+  v-model="draft"
+  v-model:mode="mode"
+  :owner="owner"
+  :canned="canned"
+  :attachments="files"
+  @send="send"
+  @take-over="takeOver"
+  @claim="claim"
+  @attach="upload"
+  @remove-attachment="removeFile"
+/>
+```
+
+## States by owner
+
+| Owner      | What shows                                                  |
+| ---------- | ----------------------------------------------------------- |
+| `me`       | The text box                                                |
+| `ai`       | "AI is handling this conversation." and **Take over**       |
+| `queue`    | "This conversation is waiting for an agent." and **Claim**  |
+| `teammate` | "Grace H. is handling this conversation." and **Take over** |
+
+## Reply and private note
+
+A note has a "Private note" button that is pressed, the line "Only your team can see this note.", a lock, the note surface colour (`author.note` tokens), a different text-box name and a different button ("Add note", warning). Colour is never the only difference.
+
+## Usage
+
+**Use it when**
+
+- The bottom of the thread in the inbox
+
+**Do not use it when**
+
+- A form field: use `PTextarea` inside a `PFormField`
+
+**Related:** `PChatThread`, `PCannedResponseItem`, `PAttachmentChip`, `PAiDraftPanel`
+
+## Accessibility
+
+- The text box is a combobox when saved replies are available: `aria-expanded`, `aria-controls` and `aria-activedescendant` follow the open list.
+- Never sends while an input method is composing (Japanese, Chinese, Korean).
+- The reply and note buttons say which one is on (`aria-pressed`). The attach button, the remove buttons and the send button have names.
+- Not sending is explained: a disabled send button means the text is empty or a send is in progress.
+
+## Keyboard
+
+- Enter sends. Shift+Enter inserts a new line.
+- `/` at the start opens saved replies. Arrow Up and Down move, Enter or Tab inserts, Escape closes.

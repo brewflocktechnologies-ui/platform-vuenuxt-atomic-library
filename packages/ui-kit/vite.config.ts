@@ -74,6 +74,7 @@ export default defineConfig({
         /^@nuxt\/ui($|\/)/,
         /^tailwindcss($|\/)/,
         /^@vueuse\//,
+        /^@tanstack\//,
         /^@brewflocktechnologies-ui\//,
         /^vite$/,
       ],

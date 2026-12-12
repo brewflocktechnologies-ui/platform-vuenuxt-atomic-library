@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Organisms/ChatThread/Usage" />
+
+# PChatThread
+
+**Lifecycle:** beta · **Built from:** `PMessageBubble`, `PTypingIndicator`, `PEmptyState`, `PSkeleton`, `PTimestamp` and Nuxt UI `UButton`
+
+The messages of one conversation, oldest first, with a date line for each day, a typing indicator, and loading, empty and error states.
+
+```vue
+<PChatThread :messages="messages" :typing="customerTyping" :state="state" @retry="reload" />
+```
+
+## Usage
+
+**Use it when**
+
+- The middle pane of the inbox
+
+**Do not use it when**
+
+- Showing one message: use `PMessageBubble`
+
+**Related:** `PMessageBubble`, `PComposer`, `PInboxLayout`
+
+## Behaviour
+
+- The agent's own new message always scrolls into view. A new message from the customer or the AI scrolls only if the agent is already at the end. Otherwise the place is kept and a "New messages (n)" button appears.
+- Text is plain: line breaks are kept and markup is shown as text.
+
+## Accessibility
+
+- `role="log"` with a name and `aria-live="off"`. New messages from the customer or the AI are read out once, politely, through `useAnnouncer` ("Customer: Where is my order?"). Your own messages are not read back.
+- Loading is a status ("Loading messages") and the pane is `aria-busy`.
+- The thread is a tab stop, so keyboard users can scroll it with the arrow keys.
+
+## Keyboard
+
+- Tab to the thread; arrow keys, Page Up, Page Down, Home and End scroll; Tab again reaches the "New messages" button

@@ -1,0 +1,39 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Organisms/HandoffPacketCard/Usage" />
+
+# PHandoffPacketCard
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UCard`, `POwnerBadge`, `PHandoffReasonTag`, `PSlaTimer`, `PButton`, `PTextarea`
+
+What the AI hands to a person: why, what the customer wants, what the AI already tried, a suggested next step and the deadline. The agent takes over, or hands back to the AI with an instruction.
+
+```vue
+<PHandoffPacketCard :packet="packet" @take-over="takeOver" @hand-back="handBack" />
+```
+
+## Usage
+
+**Use it when**
+
+- A conversation has just been handed over, at the top of the thread
+
+**Do not use it when**
+
+- Showing a message in the thread: use `PMessageBubble` (the system line "Conversation handed to you by AI")
+
+**Related:** `PHandoffReasonTag`, `PAiDraftPanel`, `PComposer`
+
+## Content
+
+Write the summary like a colleague would: "Customer asked for a refund over $200", not "Escalation event received".
+
+## Accessibility
+
+- A named region. The reason is text and an icon; the deadline is a timer with its state in words.
+- When the card appears it interrupts once ("Conversation handed to you by AI: Refund request"), because the agent has to act. Set `announce-on-show` to false for a card that was already there. The app-wide limit of one assertive announcement every 5 seconds applies.
+- Handing back asks for an instruction in a labelled text box, with Cancel, so a stray click does not return the conversation to the AI.
+
+## Keyboard
+
+- Tab through Take over and Hand back; handing back moves the focus into the instruction box

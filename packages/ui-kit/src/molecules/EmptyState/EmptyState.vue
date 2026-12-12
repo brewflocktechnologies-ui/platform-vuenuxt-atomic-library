@@ -7,7 +7,7 @@ defineOptions({ name: 'PEmptyState' })
 
 const props = defineProps<{
   /** What kind of empty it is, so each pane says the right thing. */
-  kind: 'no-conversations' | 'no-selection' | 'no-results' | 'error'
+  kind: 'no-conversations' | 'no-messages' | 'no-selection' | 'no-results' | 'error'
   /** Overrides the text for the kind. */
   title?: string
   description?: string
@@ -15,6 +15,7 @@ const props = defineProps<{
 
 const ICONS = {
   'no-conversations': 'i-lucide-inbox',
+  'no-messages': 'i-lucide-message-circle',
   'no-selection': 'i-lucide-message-square',
   'no-results': 'i-lucide-search-x',
   error: 'i-lucide-circle-alert',

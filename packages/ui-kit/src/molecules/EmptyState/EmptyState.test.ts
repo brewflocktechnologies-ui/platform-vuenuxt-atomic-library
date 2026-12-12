@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { PEmptyState } from './index'
 
-const kinds = ['no-conversations', 'no-selection', 'no-results', 'error'] as const
+const kinds = ['no-conversations', 'no-messages', 'no-selection', 'no-results', 'error'] as const
 
 describe('PEmptyState', () => {
   it('says something different and plain for each kind, with an icon', () => {

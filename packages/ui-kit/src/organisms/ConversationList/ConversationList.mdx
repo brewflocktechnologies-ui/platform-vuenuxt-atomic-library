@@ -1,0 +1,36 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Organisms/ConversationList/Usage" />
+
+# PConversationList
+
+**Lifecycle:** beta · **Built from:** `PConversationListItem`, `PEmptyState`, `PSkeleton` and a virtual scroller
+
+The agent's list of conversations. It shows only the rows in view, so a thousand conversations are as fast as ten, and it has loading, empty and error states.
+
+```vue
+<PConversationList v-model="openId" :conversations="conversations" :state="state" @retry="reload" />
+```
+
+## Usage
+
+**Use it when**
+
+- The left pane of the inbox
+
+**Do not use it when**
+
+- A short list of choices: use `PSelect`
+
+**Related:** `PConversationListItem`, `PFilterBar`, `PInboxLayout`
+
+## Accessibility
+
+- A listbox with a name. One tab stop for the whole list; `aria-activedescendant` names the active row, so the focus never leaves the list while arrow keys move.
+- The open conversation has `aria-selected` and `aria-current`. The loading state is a status ("Loading conversations") and the list is `aria-busy`.
+- Row height follows the density token: 12 compact rows fit on a 1080p screen.
+
+## Keyboard
+
+- Arrow Up and Down move, Home and End jump, Page Up and Page Down move by ten, Enter or Space opens
+- `j` and `k` open the next and the previous conversation from anywhere (they do not fire while typing)

@@ -16,3 +16,10 @@ export { useMessages, format as formatMessage } from './composables/useMessages'
 export { usePlatformToast, type PlatformToast } from './composables/usePlatformToast'
 export { defaultMessages, type MessageKey } from './messages'
 export * from './theme'
+export {
+  useShortcuts,
+  listShortcuts,
+  displayKeys,
+  type ShortcutDefinition,
+} from './composables/useShortcuts'
+export type * from './types'

@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Organisms/CommandPalette/Usage" />
+
+# PCommandPalette
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UModal` and `UCommandPalette`
+
+Search and run anything from the keyboard: jump to a conversation, run an action, insert a saved reply. It opens with Ctrl+K (Cmd+K on a Mac) from anywhere.
+
+```vue
+<PCommandPalette v-model:open="open" :groups="groups" :recent="recent" />
+```
+
+Each group has an `id`, a `label` and `items` with a `label`, optional `suffix`, `icon`, `kbds` and an `onSelect`. Choosing an item runs it and closes the palette.
+
+## Usage
+
+**Use it when**
+
+- Once per app, next to the app shell
+
+**Do not use it when**
+
+- A search that belongs to one list: use `PSearchField`
+
+**Related:** `PShortcutSheet`, `PSearchField`, `PCannedResponseItem`
+
+## Accessibility
+
+- A dialog with a title and description, a search box and a list. Focus moves in when it opens and returns to where it was when it closes (Reka UI).
+- Escape closes it. The shortcut works even while typing in another field.
+- **Not done:** announcing the number of results. The palette's own fuzzy search does not expose the count, so this is left to a later release.
+
+## Keyboard
+
+- Ctrl+K or Cmd+K toggles; Arrow Up and Down move; Enter runs; Escape closes

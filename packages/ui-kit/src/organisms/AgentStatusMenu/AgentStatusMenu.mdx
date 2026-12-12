@@ -1,0 +1,35 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Organisms/AgentStatusMenu/Usage" />
+
+# PAgentStatusMenu
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UDropdownMenu`, `PButton`, `PPresenceIndicator`
+
+The agent's own availability: online, busy, away or offline, in a menu in the app header.
+
+```vue
+<PAgentStatusMenu v-model="status" />
+```
+
+## Usage
+
+**Use it when**
+
+- In the app shell, where the agent can always reach it
+
+**Do not use it when**
+
+- Showing a teammate's status: use `PPresenceIndicator`
+
+**Related:** `PPresenceIndicator`, `PAppShell`
+
+## Accessibility
+
+- The button says what it is for and its value ("Your status: Busy") and announces that it opens a menu. The current status is checked in the menu, which uses menu item roles.
+- Colour is never the only signal: each status has a name next to its dot.
+- **Not included:** the connection state. Show it separately with `PConnectionBanner`.
+
+## Keyboard
+
+- Enter, Space or Arrow Down opens; Arrow keys move; Enter chooses; Escape closes and returns focus to the button

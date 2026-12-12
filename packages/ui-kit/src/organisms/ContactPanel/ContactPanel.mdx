@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Organisms/ContactPanel/Usage" />
+
+# PContactPanel
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UCard` and `UTabs`, `PAvatar`, `PSkeleton`, `PEmptyState`
+
+Who the agent is talking to: name, email, phone and any other facts, with tabs for details, history and notes. It makes no assumption about your CRM: fill each tab through its slot.
+
+```vue
+<PContactPanel :contact="contact" :state="state">
+  <template #history><ContactHistory :id="contact.id" /></template>
+  <template #notes><ContactNotes :id="contact.id" /></template>
+</PContactPanel>
+```
+
+## Usage
+
+**Use it when**
+
+- The right pane of the inbox
+
+**Do not use it when**
+
+- Editing the contact: that is a form (`PFormField`)
+
+**Related:** `PAvatar`, `PEmptyState`, `PInboxLayout`
+
+## Accessibility
+
+- A named section. Tabs are real tabs (Reka UI), with arrow-key movement.
+- Loading is a status ("Loading contact") and the pane is `aria-busy`. Long values wrap instead of overflowing.
+
+## Keyboard
+
+- Tab to the tab list; Left and Right arrow move between tabs

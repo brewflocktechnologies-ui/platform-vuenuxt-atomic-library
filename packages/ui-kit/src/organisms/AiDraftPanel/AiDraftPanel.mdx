@@ -1,0 +1,49 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Organisms/AiDraftPanel/Usage" />
+
+# PAiDraftPanel
+
+**Lifecycle:** beta · **Built from:** Nuxt UI `UCard`, `PAiLabel`, `PButton`, `PTextarea`, `PAlert`, `PSpinner`
+
+A reply the AI has drafted for the agent. It is always marked as AI, shows its sources and confidence when it has them, and can be sent, edited or discarded in one action each.
+
+```vue
+<PAiDraftPanel
+  :draft="draft"
+  @approve="send"
+  @edit="saveEdit"
+  @discard="dropDraft"
+  @retry="askAgain"
+/>
+```
+
+## States
+
+| `draft.status` | What shows                                                                                        |
+| -------------- | ------------------------------------------------------------------------------------------------- |
+| `streaming`    | The text so far, "AI is writing". Approve and Edit are off; Discard works                         |
+| `ready`        | The text with **Approve and send**, **Edit**, **Discard**                                         |
+| `error`        | "AI is unavailable" with **Try again**, **Discard** and a hint that the agent can write the reply |
+
+## Usage
+
+**Use it when**
+
+- The AI proposes a reply and a person decides what happens to it
+
+**Do not use it when**
+
+- The AI already sent a message: it is a `PMessageBubble` with the AI label
+
+**Related:** `PAiLabel`, `PComposer`, `PHandoffPacketCard`
+
+## Accessibility
+
+- AI is labelled and overrulable: the AI label is always there, and the agent can discard the draft or change it before anything is sent.
+- The text is not a live region while it streams. The finished draft is announced once ("AI draft ready"), and a failure once ("AI draft is unavailable").
+- Wording is plain: "AI is unavailable. You can write the reply yourself, or try again."
+
+## Keyboard
+
+- Tab through Approve, Edit and Discard; editing moves the focus into the text box

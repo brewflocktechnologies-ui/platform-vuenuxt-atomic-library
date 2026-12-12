@@ -65,14 +65,33 @@
   },
   "dependencies": {
     "@brewflocktechnologies-ui/ui-tokens": "workspace:*",
+    "@tanstack/vue-virtual": "^3.13.60",
     "@vueuse/core": "^14.4.0"
   },
   "size-limit": [
     {
-      "name": "kit JavaScript, gzip (Vue, Nuxt UI and the tokens are not included)",
-      "path": "dist/**/*.js",
+      "name": "whole kit, bundled and gzipped (Vue, Nuxt UI, VueUse, the virtual list and the tokens are not counted)",
+      "path": "dist/index.js",
       "gzip": true,
-      "limit": "60 kB"
+      "limit": "60 kB",
+      "ignore": [
+        "vue",
+        "vue-router",
+        "@nuxt/ui",
+        "@vueuse/core",
+        "@tanstack/vue-virtual",
+        "@brewflocktechnologies-ui/ui-tokens"
+      ]
+    },
+    {
+      "name": "one component (PButton) when only that is imported",
+      "path": "dist/atoms/Button/index.js",
+      "gzip": true,
+      "limit": "2 kB",
+      "ignore": [
+        "vue",
+        "@nuxt/ui"
+      ]
     }
   ]
 }
