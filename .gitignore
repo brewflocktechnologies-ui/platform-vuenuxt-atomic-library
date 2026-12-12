@@ -14,3 +14,5 @@ playwright-report
 .claude/settings.local.json
 /plan/
 packages/tokens/src/generated
+packages/ui-kit/auto-imports.d.ts
+packages/ui-kit/components.d.ts

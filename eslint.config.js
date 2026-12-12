@@ -2,6 +2,11 @@ import js from '@eslint/js'
 import tseslint from 'typescript-eslint'
 import pluginVue from 'eslint-plugin-vue'
 import vueA11y from 'eslint-plugin-vuejs-accessibility'
+import prettier from 'eslint-config-prettier'
+import globals from 'globals'
+import ds from '@brewflocktechnologies-ui/eslint-plugin-ds'
+
+const scope = (configs, files) => configs.map((c) => ({ ...c, files }))
 
 export default tseslint.config(
   {
@@ -12,6 +17,9 @@ export default tseslint.config(
       '**/.artifacts/**',
       '**/coverage/**',
       'packages/tokens/src/generated/**',
+      '**/auto-imports.d.ts',
+      '**/components.d.ts',
+      'packages/eslint-plugin/tests/fixtures/**',
       'plan/**',
       '.changeset/**',
     ],
@@ -25,9 +33,22 @@ export default tseslint.config(
     languageOptions: { parserOptions: { parser: tseslint.parser } },
   },
   {
-    // Design-system guardrail rules (@brewflocktechnologies-ui/eslint-plugin-ds) are added in Step 03.
     rules: {
       'vue/multi-word-component-names': 'off',
     },
   },
+  {
+    files: [
+      'packages/eslint-plugin/**/*.js',
+      'packages/tokens/**/*.ts',
+      '**/*.config.{js,ts}',
+      'scripts/**',
+      'tools/**',
+    ],
+    languageOptions: { globals: globals.node },
+  },
+  // Guardrails: the kit may wrap Nuxt UI but never style around it; apps only use kit components.
+  ...scope(ds.configs.kit, ['packages/ui-kit/src/**/*.{vue,ts}']),
+  ...scope(ds.configs.app, ['apps/*/src/**/*.{vue,ts}']),
+  prettier,
 )

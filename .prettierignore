@@ -9,3 +9,5 @@ CHANGELOG.md
 **/__screenshots__
 packages/tokens/src/primitives/color.json
 packages/tokens/src/generated
+**/auto-imports.d.ts
+**/components.d.ts

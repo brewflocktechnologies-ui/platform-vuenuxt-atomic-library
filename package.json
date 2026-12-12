@@ -10,11 +10,11 @@
   },
   "scripts": {
     "build": "pnpm -r --if-present build",
-    "lint": "eslint .",
+    "lint": "pnpm tokens:build && eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "pnpm -r --if-present typecheck",
-    "test": "pnpm -r --if-present test",
+    "test": "pnpm tokens:build && pnpm -r --if-present test",
     "tokens:build": "pnpm --filter @brewflocktechnologies-ui/ui-tokens build",
     "storybook": "pnpm --filter storybook dev",
     "dev": "pnpm --filter playground dev",
@@ -22,7 +22,8 @@
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "pnpm build && changeset publish",
-    "prepare": "lefthook install"
+    "prepare": "lefthook install",
+    "ds:exceptions": "node scripts/ds-exceptions.mjs --max 10"
   },
   "lint-staged": {
     "*.{ts,vue,js,mjs}": [
@@ -34,12 +35,15 @@
     ]
   },
   "devDependencies": {
+    "@brewflocktechnologies-ui/eslint-plugin-ds": "workspace:*",
     "@changesets/changelog-github": "^0.5.0",
     "@changesets/cli": "^3.2.0",
     "@eslint/js": "^9.0.0",
     "eslint": "^9.0.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-vue": "^10.0.0",
     "eslint-plugin-vuejs-accessibility": "^2.4.0",
+    "globals": "^17.15.0",
     "lefthook": "^1.0.0",
     "lint-staged": "^16.0.0",
     "prettier": "^3.0.0",

@@ -1,10 +1,33 @@
 <script setup lang="ts">
+import { PButton } from '@brewflocktechnologies-ui/ui-kit'
+
 const title = 'Platform UI playground'
 </script>
 
 <template>
-  <main>
-    <h1>{{ title }}</h1>
-    <p>Scaffold only. Nuxt UI components are added in Step 03.</p>
-  </main>
+  <UApp>
+    <main class="space-y-6 p-6">
+      <h1 class="text-2xl font-semibold text-highlighted">{{ title }}</h1>
+
+      <section class="space-y-2">
+        <h2 class="text-sm text-muted">UButton (Nuxt UI)</h2>
+        <div class="flex gap-2">
+          <UButton color="primary" icon="i-lucide-send">Primary</UButton>
+          <UButton color="neutral" variant="outline">Outline</UButton>
+          <UButton color="error" variant="soft" loading>Loading</UButton>
+        </div>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-sm text-muted">PButton (kit)</h2>
+        <div class="flex gap-2">
+          <PButton color="primary" icon="i-lucide-send">Primary</PButton>
+          <PButton color="neutral" variant="outline">Outline</PButton>
+          <PButton color="error" variant="soft" loading>Loading</PButton>
+        </div>
+      </section>
+
+      <UInput placeholder="Search" icon="i-lucide-search" />
+    </main>
+  </UApp>
 </template>

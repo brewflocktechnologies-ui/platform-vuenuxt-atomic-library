@@ -1,0 +1,36 @@
+{
+  "name": "@brewflocktechnologies-ui/eslint-plugin-ds",
+  "version": "0.0.0",
+  "description": "ESLint rules that keep UI code inside Nuxt UI's look: no ui prop, no palette classes, no hard-coded colours",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "echo \"plain JavaScript, no typecheck\""
+  },
+  "peerDependencies": {
+    "eslint": "^9.0.0",
+    "vue-eslint-parser": "^10.0.0",
+    "@brewflocktechnologies-ui/ui-tokens": "^0.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^5.1.2",
+    "vue-eslint-parser": "^10.0.0",
+    "@brewflocktechnologies-ui/ui-tokens": "workspace:*"
+  },
+  "dependencies": {
+    "@typescript-eslint/parser": "^8.75.0"
+  }
+}

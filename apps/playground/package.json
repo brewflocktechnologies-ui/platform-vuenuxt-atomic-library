@@ -9,7 +9,12 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "vue": "^3.5.0"
+    "@brewflocktechnologies-ui/ui-kit": "workspace:*",
+    "@iconify-json/lucide": "^1.2.165",
+    "@nuxt/ui": "^4.13.2",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.0",
+    "vue-router": "^5.7.1"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.0",
