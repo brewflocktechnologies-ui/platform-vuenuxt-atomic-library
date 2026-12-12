@@ -1,0 +1,109 @@
+name: PR
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: pr-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: read
+
+env:
+  GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm format:check
+
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+  # Reserved gate names (enabled in later steps so branch protection is set once):
+  tokens:
+    if: false
+    runs-on: ubuntu-latest
+    steps: [{ run: echo "Step 02" }]
+  stories:
+    if: false
+    runs-on: ubuntu-latest
+    steps: [{ run: echo "Step 04" }]
+  a11y:
+    if: false
+    runs-on: ubuntu-latest
+    steps: [{ run: echo "Step 04" }]
+  parity:
+    if: false
+    runs-on: ubuntu-latest
+    steps: [{ run: echo "Step 04" }]
+  visual:
+    if: false
+    runs-on: ubuntu-latest
+    steps: [{ run: echo "Step 04" }]
+  contrast:
+    if: false
+    runs-on: ubuntu-latest
+    steps: [{ run: echo "Step 05" }]
+  bundle-size:
+    if: false
+    runs-on: ubuntu-latest
+    steps: [{ run: echo "Step 06" }]
+  api-report:
+    if: false
+    runs-on: ubuntu-latest
+    steps: [{ run: echo "Step 06" }]
+  pack-playground:
+    if: false
+    runs-on: ubuntu-latest
+    steps: [{ run: echo "Step 06" }]
+  docs:
+    if: false
+    runs-on: ubuntu-latest
+    steps: [{ run: echo "Step 11" }]

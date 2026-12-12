@@ -1,0 +1,10 @@
+{
+  "name": "storybook",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "echo \"Storybook is set up in Step 04\"",
+    "test": "echo \"Storybook tests are set up in Step 04\""
+  }
+}

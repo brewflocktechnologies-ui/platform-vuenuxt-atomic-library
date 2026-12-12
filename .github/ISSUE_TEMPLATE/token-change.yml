@@ -1,0 +1,17 @@
+name: Token change
+description: Propose adding, renaming or changing a design token
+labels: [tokens]
+body:
+  - type: textarea
+    id: change
+    attributes:
+      label: Token and change
+      description: Name (dot-separated, lowercase), tier (primitive, semantic, component), light and dark values, and `$description`.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why a new token and not an existing one?
+    validations:
+      required: true

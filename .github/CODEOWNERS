@@ -1,0 +1,5 @@
+# TODO (decision C3): replace with the design system owner and design lead GitHub handles or teams.
+# Invalid owners make GitHub ignore this file, so the rules stay commented out until then.
+# *                      @design-system-owner
+# /packages/tokens/      @design-system-owner @design-lead
+# **/__screenshots__/    @design-lead

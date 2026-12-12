@@ -1,0 +1,15 @@
+node_modules
+dist
+storybook-static
+.artifacts
+coverage
+*.local
+.DS_Store
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+test-results
+playwright-report
+.claude/settings.local.json
+/plan/

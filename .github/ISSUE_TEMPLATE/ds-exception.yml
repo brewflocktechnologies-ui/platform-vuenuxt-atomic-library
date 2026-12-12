@@ -1,0 +1,24 @@
+name: Design-system exception
+description: Request a one-off `ds-exception` (needs the design system owner's approval)
+labels: [ds-exception]
+body:
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason
+      description: Which rule do you need to break, and why can the kit not provide this?
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: File or component
+    validations:
+      required: true
+  - type: input
+    id: review
+    attributes:
+      label: Review date
+      description: When should this exception be removed or re-reviewed?
+    validations:
+      required: true

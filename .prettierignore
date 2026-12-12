@@ -1,0 +1,9 @@
+dist
+node_modules
+storybook-static
+.artifacts
+coverage
+pnpm-lock.yaml
+plan
+CHANGELOG.md
+**/__screenshots__

@@ -1,0 +1,32 @@
+name: Component proposal
+description: Propose a new kit component or a change to an existing one
+labels: [proposal]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can users or developers not do today?
+    validations:
+      required: true
+  - type: textarea
+    id: screens
+    attributes:
+      label: Screens that need it
+      description: Link designs or dashboard screens.
+    validations:
+      required: true
+  - type: textarea
+    id: similar
+    attributes:
+      label: Similar existing components
+      description: Which kit or Nuxt UI components are close, and why do they not fit?
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: Rough API
+      description: Props, slots, events. Must use only Nuxt UI options and tokens (no styling of our own).
+    validations:
+      required: true

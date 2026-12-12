@@ -1,0 +1,27 @@
+{
+  "name": "@brewflocktechnologies-ui/ui-tokens",
+  "version": "0.0.0",
+  "description": "Design tokens (W3C DTCG 2025.10 JSON) and generated CSS, Tailwind, Nuxt UI and TypeScript outputs",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.0"
+  }
+}
