@@ -6,6 +6,7 @@ export interface ResolvedComponent {
 
 // Keep in sync with src/components.ts. A test checks that they match.
 export const componentNames = [
+  'PAccountMenu',
   'PAgentCard',
   'PAgentStatusMenu',
   'PAiDraftPanel',
@@ -46,16 +47,20 @@ export const componentNames = [
   'PLink',
   'PMessageBubble',
   'PModal',
+  'PNavDrawer',
   'PNavigationMenu',
+  'PNotificationCenter',
   'POwnerBadge',
   'PPageHeader',
   'PPopover',
   'PPresenceIndicator',
+  'PPresenceToggle',
   'PSearchField',
   'PSelect',
   'PSeparator',
   'PSettingsLayout',
   'PShortcutSheet',
+  'PSideNav',
   'PSignInLayout',
   'PSkeleton',
   'PSlaTimer',
@@ -67,9 +72,12 @@ export const componentNames = [
   'PTable',
   'PTabs',
   'PTextarea',
+  'PThemeToggle',
   'PTimestamp',
   'PTooltip',
+  'PTopBar',
   'PTypingIndicator',
+  'PWorkspaceLayout',
 ] as const
 
 export function PlatformUIResolver() {

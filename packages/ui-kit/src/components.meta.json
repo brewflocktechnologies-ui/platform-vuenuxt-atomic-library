@@ -1,5 +1,11 @@
 [
   {
+    "name": "PAccountMenu",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "description": "Shows who is signed in and their status, and opens a short menu of account actions."
+  },
+  {
     "name": "PAgentCard",
     "layer": "molecule",
     "lifecycle": "alpha",
@@ -255,11 +261,23 @@
     "description": "A dialog over the page. Same props, slots and events as Nuxt UI's UModal."
   },
   {
+    "name": "PNavDrawer",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "description": "A menu button that opens the navigation in a panel from the side, for narrow screens."
+  },
+  {
     "name": "PNavigationMenu",
     "layer": "organism",
     "lifecycle": "alpha",
     "wraps": "UNavigationMenu",
     "description": "Navigation links, horizontal or vertical, that can collapse to icons. Same API as Nuxt UI's UNavigationMenu."
+  },
+  {
+    "name": "PNotificationCenter",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "description": "A bell that marks unread notifications and opens a panel listing them."
   },
   {
     "name": "POwnerBadge",
@@ -285,6 +303,12 @@
     "layer": "molecule",
     "lifecycle": "beta",
     "description": "An agent's availability (online, busy, away, offline) as a dot, optionally with its label."
+  },
+  {
+    "name": "PPresenceToggle",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "description": "A pill that says whether you are online and switches it when pressed."
   },
   {
     "name": "PSearchField",
@@ -317,6 +341,12 @@
     "layer": "organism",
     "lifecycle": "beta",
     "description": "Every keyboard shortcut in the app, grouped and searchable, read from the shortcut registry."
+  },
+  {
+    "name": "PSideNav",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "description": "The product sidebar: brand, a list of pages, and a footer for the account. It can fold to icons."
   },
   {
     "name": "PSignInLayout",
@@ -393,6 +423,12 @@
     "description": "A multi-line text input. Same props, slots and events as Nuxt UI's UTextarea."
   },
   {
+    "name": "PThemeToggle",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "description": "A button that switches between the light and dark theme and remembers the choice."
+  },
+  {
     "name": "PTimestamp",
     "layer": "atom",
     "lifecycle": "beta",
@@ -407,9 +443,21 @@
     "description": "A tooltip. Same props, slots and events as Nuxt UI's UTooltip."
   },
   {
+    "name": "PTopBar",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "description": "The bar above a page, with where you are on one side and global actions on the other."
+  },
+  {
     "name": "PTypingIndicator",
     "layer": "molecule",
     "lifecycle": "beta",
     "description": "Shows that someone is typing, as animated dots and as text for screen readers."
+  },
+  {
+    "name": "PWorkspaceLayout",
+    "layer": "template",
+    "lifecycle": "alpha",
+    "description": "The workspace shell: a sidebar, a top bar and the page, which fills what is left."
   }
 ]

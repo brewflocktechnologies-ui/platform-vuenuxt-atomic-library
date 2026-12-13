@@ -1,0 +1,135 @@
+[
+  {
+    "layer": "molecules",
+    "name": "PresenceToggle",
+    "description": "A pill that says whether you are online and switches it when pressed.",
+    "storyArgs": [{ "name": "Default", "args": {} }],
+    "usage": {
+      "summary": "Your own status, in the top bar.",
+      "when": ["The person can switch between online and offline in one press"],
+      "whenNot": ["There are more than two statuses: use `PAgentStatusMenu`"],
+      "related": ["PAgentStatusMenu", "PStatusDot"],
+      "accessibility": [
+        "The name says the current status and that pressing changes it.",
+        "The dot is never the only signal: the status is written."
+      ],
+      "keyboard": ["Enter or Space switches the status"]
+    }
+  },
+  {
+    "layer": "molecules",
+    "name": "ThemeToggle",
+    "description": "A button that switches between the light and dark theme and remembers the choice.",
+    "storyArgs": [{ "name": "Default", "args": {} }],
+    "usage": {
+      "summary": "Light or dark, in one press.",
+      "when": ["A top bar or a sign-in screen"],
+      "whenNot": ["The person should also be able to follow the system: offer a settings choice"],
+      "related": ["PTopBar"],
+      "accessibility": ["Named for what it does, with pressed state for dark."],
+      "keyboard": ["Enter or Space switches the theme"]
+    }
+  },
+  {
+    "layer": "organisms",
+    "name": "SideNav",
+    "description": "The product sidebar: brand, a list of pages, and a footer for the account. It can fold to icons.",
+    "storyArgs": [{ "name": "Default", "args": {} }],
+    "usage": {
+      "summary": "The main navigation of a workspace.",
+      "when": ["A workspace with a few top level pages"],
+      "whenNot": [
+        "The pages have levels below them: use `PNavigationMenu` in a layout of your own"
+      ],
+      "related": ["PNavDrawer", "PWorkspaceLayout"],
+      "accessibility": [
+        "A complementary landmark holding a named navigation.",
+        "Folded items keep their names."
+      ],
+      "keyboard": ["Tab moves through the buttons and links"]
+    }
+  },
+  {
+    "layer": "organisms",
+    "name": "NavDrawer",
+    "description": "A menu button that opens the navigation in a panel from the side, for narrow screens.",
+    "storyArgs": [{ "name": "Default", "args": {} }],
+    "usage": {
+      "summary": "The sidebar when there is no room for it.",
+      "when": ["Narrow screens"],
+      "whenNot": ["The sidebar fits beside the page"],
+      "related": ["PSideNav", "PSlideover"],
+      "accessibility": [
+        "The panel is a dialog with a name and a description.",
+        "Focus returns to the button when it closes."
+      ],
+      "keyboard": ["Enter or Space opens it", "Escape closes it"]
+    }
+  },
+  {
+    "layer": "organisms",
+    "name": "TopBar",
+    "description": "The bar above a page, with where you are on one side and global actions on the other.",
+    "storyArgs": [{ "name": "Default", "args": {} }],
+    "usage": {
+      "summary": "Says where you are and holds the actions that work on every page.",
+      "when": ["The top of a workspace"],
+      "whenNot": ["The actions belong to one page: use `PPageHeader`"],
+      "related": ["PBreadcrumb", "PPageHeader"],
+      "accessibility": ["The breadcrumb marks the current page."],
+      "keyboard": ["Tab moves through the actions"]
+    }
+  },
+  {
+    "layer": "organisms",
+    "name": "AccountMenu",
+    "description": "Shows who is signed in and their status, and opens a short menu of account actions.",
+    "storyArgs": [{ "name": "Default", "args": {} }],
+    "usage": {
+      "summary": "The signed-in person, at the foot of the sidebar.",
+      "when": ["Switching status, opening settings and signing out"],
+      "whenNot": ["Choosing between several presence statuses: use `PAgentStatusMenu`"],
+      "related": ["PSideNav", "PAgentStatusMenu"],
+      "accessibility": ["The button is named by the text it shows."],
+      "keyboard": [
+        "Enter or Space opens the menu",
+        "Tab moves through the items",
+        "Escape closes it"
+      ]
+    }
+  },
+  {
+    "layer": "organisms",
+    "name": "NotificationCenter",
+    "description": "A bell that marks unread notifications and opens a panel listing them.",
+    "storyArgs": [{ "name": "Default", "args": {} }],
+    "usage": {
+      "summary": "What happened while you were working.",
+      "when": ["The top bar of a workspace"],
+      "whenNot": ["A message needs attention now: use `PAlert` or a toast"],
+      "related": ["PTopBar", "PAlert"],
+      "accessibility": [
+        "The bell's name says when something is unread.",
+        "Unread items say so in words."
+      ],
+      "keyboard": ["Enter or Space opens the panel", "Escape closes it"]
+    }
+  },
+  {
+    "layer": "templates",
+    "name": "WorkspaceLayout",
+    "description": "The workspace shell: a sidebar, a top bar and the page, which fills what is left.",
+    "storyArgs": [{ "name": "Default", "args": {} }],
+    "usage": {
+      "summary": "The frame around every signed-in page.",
+      "when": ["A workspace with a sidebar and a top bar"],
+      "whenNot": [
+        "Resizable panels are needed: use `PAppShell`",
+        "A screen without navigation, such as sign-in"
+      ],
+      "related": ["PAppShell", "PSideNav", "PTopBar"],
+      "accessibility": ["The page is the main landmark and can take focus."],
+      "keyboard": ["Not focusable itself"]
+    }
+  }
+]
