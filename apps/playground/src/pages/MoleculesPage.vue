@@ -23,6 +23,15 @@ import {
   PCard,
   PChatMessage,
   PTabs,
+  PAgentCard,
+  PAuthStory,
+  PHandoffNotice,
+  PIdentity,
+  PPageHeader,
+  PPresenceToggle,
+  PReplyBox,
+  PStatCard,
+  PThemeToggle,
 } from '@brewflocktechnologies-ui/ui-kit'
 import ShowcaseSection from '../components/ShowcaseSection.vue'
 import { ago, canned, conversations, messages, soon } from '../data'
@@ -75,6 +84,9 @@ const answer = {
   color: 'primary' as const,
   parts: [{ type: 'text' as const, text: 'Hello' }],
 }
+
+const presence = ref<'online' | 'offline'>('online')
+const quickReply = ref('')
 </script>
 
 <template>
@@ -256,5 +268,71 @@ const answer = {
 
   <ShowcaseSection name="PTabs">
     <PTabs :items="tabs" :content="false" />
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PAgentCard">
+    <div class="max-w-sm">
+      <PAgentCard
+        name="Billing helper"
+        description="Answers questions about invoices and refunds."
+        status="Active"
+        footnote="42 chats this week"
+      >
+        <template #action>
+          <PButton color="neutral" variant="outline" size="sm">Edit</PButton>
+        </template>
+      </PAgentCard>
+    </div>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PAuthStory">
+    <PAuthStory
+      :title="['Every chat answered.', 'Every handoff clear.']"
+      lead="AI replies first and your team steps in when it matters."
+      :stats="[
+        { value: '24/7', note: 'first replies' },
+        { value: '2 min', note: 'to hand off' },
+      ]"
+    />
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PHandoffNotice">
+    <PHandoffNotice>
+      The assistant is replying to this chat.
+      <template #action><PButton size="sm">Take over</PButton></template>
+    </PHandoffNotice>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PIdentity">
+    <PIdentity name="Ada Lovelace" detail="ada@example.com" />
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PPageHeader">
+    <PPageHeader title="People" description="Everyone who has written to you.">
+      <template #actions><PButton>Add person</PButton></template>
+    </PPageHeader>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PPresenceToggle">
+    <div>
+      <PPresenceToggle
+        :status="presence"
+        @toggle="presence = presence === 'online' ? 'offline' : 'online'"
+      />
+    </div>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PReplyBox">
+    <PReplyBox v-model="quickReply" recipient="Ada" @send="quickReply = ''" />
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PStatCard">
+    <div class="max-w-xs">
+      <PStatCard label="Open chats" :value="12" note="3 waiting for you" />
+    </div>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PThemeToggle">
+    <div><PThemeToggle /></div>
   </ShowcaseSection>
 </template>

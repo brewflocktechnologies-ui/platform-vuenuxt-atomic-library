@@ -14,6 +14,9 @@ import {
   PInput,
   PSettingsLayout,
   PSignInLayout,
+  PSplitAuthLayout,
+  PThreePaneLayout,
+  PWorkspaceLayout,
   type PresenceStatus,
 } from '@brewflocktechnologies-ui/ui-kit'
 import { contact, conversations, messages, navigation } from '../data'
@@ -82,6 +85,27 @@ const sections = [
 
   <div v-else-if="name === 'PErrorPage'" class="flex min-h-screen flex-col">
     <PErrorPage :status="404" to="/templates" />
+  </div>
+
+  <PWorkspaceLayout v-else-if="name === 'PWorkspaceLayout'">
+    <template #sidebar><p class="w-60 p-4 text-muted">Your sidebar goes here.</p></template>
+    <template #topbar><p class="p-4 text-muted">Your top bar goes here.</p></template>
+    <p class="p-6 text-muted">Your page goes here.</p>
+  </PWorkspaceLayout>
+
+  <div v-else-if="name === 'PSplitAuthLayout'" class="flex min-h-screen flex-col">
+    <PSplitAuthLayout>
+      <template #brand><p class="font-semibold">Acme Support</p></template>
+      <template #story><p class="p-8 text-muted">Your pitch goes here.</p></template>
+      <p class="text-muted">Your form goes here.</p>
+    </PSplitAuthLayout>
+  </div>
+
+  <div v-else-if="name === 'PThreePaneLayout'" class="flex h-screen flex-col">
+    <PThreePaneLayout>
+      <template #filters><p class="p-4 text-muted">Filters</p></template>
+      <template #list><p class="p-4 text-muted">List</p></template>
+    </PThreePaneLayout>
   </div>
 
   <p v-else class="p-6 text-muted">There is no template called {{ name }}.</p>

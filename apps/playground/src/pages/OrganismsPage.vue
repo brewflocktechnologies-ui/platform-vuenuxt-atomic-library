@@ -20,9 +20,35 @@ import {
   PNavigationMenu,
   PSlideover,
   PTable,
+  PAccountMenu,
+  PAuthCard,
+  PConversationPanel,
+  PConversationQueue,
+  PFormDialog,
+  PFormField,
+  PInboxFilters,
+  PInput,
+  PNavDrawer,
+  PNotificationCenter,
+  PSideNav,
+  PTopBar,
 } from '@brewflocktechnologies-ui/ui-kit'
 import ShowcaseSection from '../components/ShowcaseSection.vue'
-import { attachments, canned, contact, conversations, messages, packet } from '../data'
+import {
+  accountItems,
+  filterGroups,
+  navBrand,
+  notifications,
+  panelMessages,
+  queueItems,
+  sideItems,
+  attachments,
+  canned,
+  contact,
+  conversations,
+  messages,
+  packet,
+} from '../data'
 
 const status = ref<PresenceStatus>('online')
 const paletteOpen = ref(false)
@@ -81,6 +107,12 @@ const tableColumns = [
   { accessorKey: 'name', header: 'Name' },
   { accessorKey: 'role', header: 'Role' },
 ]
+
+const formOpen = ref(false)
+const railCollapsed = ref(false)
+const queueSearch = ref('')
+const queueSort = ref<'newest' | 'oldest'>('newest')
+const queueFilter = ref('all')
 </script>
 
 <template>
@@ -173,5 +205,106 @@ const tableColumns = [
 
   <ShowcaseSection name="PTable">
     <PTable :data="tableRows" :columns="tableColumns" />
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PAccountMenu">
+    <div>
+      <PAccountMenu
+        name="Ada Lovelace"
+        detail="ada@example.com"
+        status="online"
+        :items="accountItems"
+      />
+    </div>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PAuthCard">
+    <PAuthCard
+      mark="A"
+      title="Welcome back"
+      lead="Log in to your workspace."
+      submit-label="Log in"
+      divider-label="or continue with"
+      :providers="['Google', 'Microsoft']"
+      switch-prompt="New here?"
+      switch-label="Create an account"
+      switch-to="/organisms"
+      show-options
+    />
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PConversationPanel">
+    <div class="flex h-96 flex-col">
+      <PConversationPanel
+        thread-id="c1"
+        name="Ada Lovelace"
+        subtitle="Billing question"
+        :messages="panelMessages"
+      />
+    </div>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PConversationQueue">
+    <div class="flex h-96 max-w-sm flex-col">
+      <PConversationQueue
+        v-model:search="queueSearch"
+        v-model:sort="queueSort"
+        title="All conversations"
+        :count="queueItems.length"
+        :items="queueItems"
+        selected-id="c1"
+        empty-text="No conversations match."
+      />
+    </div>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PFormDialog">
+    <div>
+      <PButton color="neutral" variant="outline" @click="formOpen = true">Open the form</PButton>
+    </div>
+    <PFormDialog
+      v-model:open="formOpen"
+      title="Create agent"
+      description="Add an assistant to your workspace."
+      submit-label="Create agent"
+      @submit="formOpen = false"
+    >
+      <PFormField label="Name"><PInput class="w-full" /></PFormField>
+    </PFormDialog>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PInboxFilters">
+    <div class="max-w-60">
+      <PInboxFilters v-model="queueFilter" :groups="filterGroups" />
+    </div>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PNavDrawer">
+    <div>
+      <PNavDrawer title="Menu" description="Where to go.">
+        <PSideNav :brand="navBrand" :items="sideItems" label="Drawer example" drawer />
+      </PNavDrawer>
+    </div>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PNotificationCenter">
+    <div><PNotificationCenter :items="notifications" /></div>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PSideNav">
+    <div class="flex h-96">
+      <PSideNav
+        :brand="navBrand"
+        :items="sideItems"
+        label="Sidebar example"
+        section-label="Workspace"
+        :collapsed="railCollapsed"
+        @toggle="railCollapsed = !railCollapsed"
+      />
+    </div>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PTopBar">
+    <PTopBar :crumbs="[{ label: 'Workspace', to: '/organisms' }, { label: 'Inbox' }]" />
   </ShowcaseSection>
 </template>

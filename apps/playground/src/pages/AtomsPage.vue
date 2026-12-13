@@ -20,6 +20,8 @@ import {
   PTooltip,
   PPopover,
   PSeparator,
+  PBrandMark,
+  PGlyph,
 } from '@brewflocktechnologies-ui/ui-kit'
 import ShowcaseSection from '../components/ShowcaseSection.vue'
 import { ago, colors } from '../data'
@@ -37,6 +39,8 @@ const text = ref('')
 const note = ref('')
 const choice = ref('Queue')
 const then = ago(95)
+
+const glyphs = ['chat', 'people', 'mail', 'bell', 'user', 'lock', 'moon', 'sun', 'sidebar'] as const
 </script>
 
 <template>
@@ -192,5 +196,22 @@ const then = ago(95)
         <p class="p-3 text-sm">Panel content</p>
       </template>
     </PPopover>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PBrandMark">
+    <div class="flex flex-wrap items-center gap-6">
+      <PBrandMark mark="A" name="Acme Support" />
+      <PBrandMark mark="A" name="Acme Support" variant="pill" />
+      <PBrandMark mark="A" variant="emblem" />
+    </div>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PGlyph">
+    <div class="flex flex-wrap gap-4">
+      <span v-for="glyph in glyphs" :key="glyph" class="flex items-center gap-2 text-sm">
+        <PGlyph :name="glyph" />
+        {{ glyph }}
+      </span>
+    </div>
   </ShowcaseSection>
 </template>
