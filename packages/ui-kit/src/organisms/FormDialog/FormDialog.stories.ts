@@ -6,7 +6,7 @@ import { PInput } from '../../atoms/Input'
 const meta = {
   title: 'Components/Organisms/FormDialog',
   component: PFormDialog,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: { open: true, title: 'Create an agent', submitLabel: 'Create agent' },
 } satisfies Meta<typeof PFormDialog>
 
@@ -17,6 +17,6 @@ export const Default: Story = {
   render: (args) => ({
     components: { PFormDialog, PFormField, PInput },
     setup: () => ({ args }),
-    template: `<PFormDialog v-bind="args"><PFormField label="Agent name"><PInput placeholder="For example, onboarding agent" /></PFormField></PFormDialog>`,
+    template: `<div><p class="text-sm text-muted">The dialog opens over the page.</p><PFormDialog v-bind="args"><PFormField label="Agent name"><PInput placeholder="For example, onboarding agent" /></PFormField></PFormDialog></div>`,
   }),
 }
