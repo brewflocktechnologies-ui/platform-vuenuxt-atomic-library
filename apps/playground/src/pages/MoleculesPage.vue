@@ -19,6 +19,10 @@ import {
   PSlaTimer,
   PTypingIndicator,
   type ConnectionState,
+  PBreadcrumb,
+  PCard,
+  PChatMessage,
+  PTabs,
 } from '@brewflocktechnologies-ui/ui-kit'
 import ShowcaseSection from '../components/ShowcaseSection.vue'
 import { ago, canned, conversations, messages, soon } from '../data'
@@ -50,6 +54,27 @@ const timers = [
   { label: 'Due soon', dueAt: soon(3) },
   { label: 'Overdue', dueAt: ago(5) },
 ]
+
+const tabs = [
+  { label: 'People', value: 'people' },
+  { label: 'Teams', value: 'teams' },
+]
+const crumbs = [{ label: 'Workspace' }, { label: 'AI Agents' }]
+const question = {
+  id: 'a',
+  role: 'user' as const,
+  side: 'left' as const,
+  variant: 'outline' as const,
+  parts: [{ type: 'text' as const, text: 'Hi' }],
+}
+const answer = {
+  id: 'b',
+  role: 'assistant' as const,
+  side: 'right' as const,
+  variant: 'soft' as const,
+  color: 'primary' as const,
+  parts: [{ type: 'text' as const, text: 'Hello' }],
+}
 </script>
 
 <template>
@@ -212,5 +237,24 @@ const timers = [
   <ShowcaseSection name="PTypingIndicator">
     <PTypingIndicator name="Ada" />
     <PTypingIndicator />
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PBreadcrumb">
+    <PBreadcrumb :items="crumbs" />
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PCard">
+    <PCard>
+      <p class="text-sm">Card body</p>
+    </PCard>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PChatMessage">
+    <PChatMessage v-bind="question" />
+    <PChatMessage v-bind="answer" />
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PTabs">
+    <PTabs :items="tabs" :content="false" />
   </ShowcaseSection>
 </template>

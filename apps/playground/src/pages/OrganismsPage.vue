@@ -16,6 +16,10 @@ import {
   type CommandGroup,
   type FilterState,
   type PresenceStatus,
+  PModal,
+  PNavigationMenu,
+  PSlideover,
+  PTable,
 } from '@brewflocktechnologies-ui/ui-kit'
 import ShowcaseSection from '../components/ShowcaseSection.vue'
 import { attachments, canned, contact, conversations, messages, packet } from '../data'
@@ -66,6 +70,16 @@ const groups: CommandGroup[] = [
       },
     ],
   },
+]
+
+const navItems = [
+  { label: 'Inbox', icon: 'i-lucide-inbox', active: true },
+  { label: 'Settings', icon: 'i-lucide-settings' },
+]
+const tableRows = [{ name: 'Alex Morgan', role: 'Admin' }]
+const tableColumns = [
+  { accessorKey: 'name', header: 'Name' },
+  { accessorKey: 'role', header: 'Role' },
 ]
 </script>
 
@@ -139,5 +153,25 @@ const groups: CommandGroup[] = [
     </div>
     <p class="text-sm text-muted">Or press the ? key.</p>
     <PShortcutSheet v-model:open="shortcutsOpen" />
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PModal">
+    <PModal title="Create agent" description="Add an assistant to your workspace.">
+      <PButton color="neutral" variant="outline">Open modal</PButton>
+    </PModal>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PNavigationMenu">
+    <PNavigationMenu orientation="vertical" :items="navItems" aria-label="Example navigation" />
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PSlideover">
+    <PSlideover title="Details" description="Extra information.">
+      <PButton color="neutral" variant="outline">Open slideover</PButton>
+    </PSlideover>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PTable">
+    <PTable :data="tableRows" :columns="tableColumns" />
   </ShowcaseSection>
 </template>

@@ -51,6 +51,13 @@
     "description": "A badge. Same props, slots and events as Nuxt UI's UBadge."
   },
   {
+    "name": "PBreadcrumb",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "wraps": "UBreadcrumb",
+    "description": "The path to the current page. Same props, slots and events as Nuxt UI's UBreadcrumb."
+  },
+  {
     "name": "PButton",
     "layer": "atom",
     "lifecycle": "beta",
@@ -62,6 +69,20 @@
     "layer": "molecule",
     "lifecycle": "beta",
     "description": "One saved reply in the composer's slash menu, with its title, preview and shortcut keys."
+  },
+  {
+    "name": "PCard",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "wraps": "UCard",
+    "description": "A bordered surface with header, body and footer slots. Same props and slots as Nuxt UI's UCard."
+  },
+  {
+    "name": "PChatMessage",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "wraps": "UChatMessage",
+    "description": "One chat bubble with side, variant and colour choices. Same props and slots as Nuxt UI's UChatMessage."
   },
   {
     "name": "PChatThread",
@@ -197,10 +218,31 @@
     "description": "One message in a conversation, in five author looks: customer, AI, agent, system and private note."
   },
   {
+    "name": "PModal",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "wraps": "UModal",
+    "description": "A dialog over the page. Same props, slots and events as Nuxt UI's UModal."
+  },
+  {
+    "name": "PNavigationMenu",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "wraps": "UNavigationMenu",
+    "description": "Navigation links, horizontal or vertical, that can collapse to icons. Same API as Nuxt UI's UNavigationMenu."
+  },
+  {
     "name": "POwnerBadge",
     "layer": "molecule",
     "lifecycle": "beta",
     "description": "Shows who has a conversation (AI, queue, you or a teammate) with a fixed colour, icon and label."
+  },
+  {
+    "name": "PPopover",
+    "layer": "atom",
+    "lifecycle": "alpha",
+    "wraps": "UPopover",
+    "description": "A floating panel opened from a trigger. Same props, slots and events as Nuxt UI's UPopover."
   },
   {
     "name": "PPresenceIndicator",
@@ -220,6 +262,13 @@
     "lifecycle": "beta",
     "wraps": "USelectMenu",
     "description": "A select with search. Same props, slots and events as Nuxt UI's USelectMenu."
+  },
+  {
+    "name": "PSeparator",
+    "layer": "atom",
+    "lifecycle": "alpha",
+    "wraps": "USeparator",
+    "description": "A dividing line with an optional label. Same props and slots as Nuxt UI's USeparator."
   },
   {
     "name": "PSettingsLayout",
@@ -253,6 +302,13 @@
     "description": "A countdown to the reply deadline, and a count-up once it is overdue, with its state in words."
   },
   {
+    "name": "PSlideover",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "wraps": "USlideover",
+    "description": "A panel that slides in from an edge. Same props, slots and events as Nuxt UI's USlideover."
+  },
+  {
     "name": "PSpinner",
     "layer": "atom",
     "lifecycle": "beta",
@@ -272,6 +328,20 @@
     "lifecycle": "beta",
     "wraps": "USwitch",
     "description": "A switch. Same props, slots and events as Nuxt UI's USwitch."
+  },
+  {
+    "name": "PTable",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "wraps": "UTable",
+    "description": "A data table driven by columns and rows. Same props, slots and events as Nuxt UI's UTable."
+  },
+  {
+    "name": "PTabs",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "wraps": "UTabs",
+    "description": "Tabs that switch between views. Same props, slots and events as Nuxt UI's UTabs."
   },
   {
     "name": "PTextarea",

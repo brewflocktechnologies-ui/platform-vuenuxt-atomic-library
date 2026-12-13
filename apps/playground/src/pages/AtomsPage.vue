@@ -18,6 +18,8 @@ import {
   PTextarea,
   PTimestamp,
   PTooltip,
+  PPopover,
+  PSeparator,
 } from '@brewflocktechnologies-ui/ui-kit'
 import ShowcaseSection from '../components/ShowcaseSection.vue'
 import { ago, colors } from '../data'
@@ -177,5 +179,18 @@ const then = ago(95)
         <PButton variant="outline" color="neutral">Hover or focus me</PButton>
       </PTooltip>
     </div>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PSeparator">
+    <PSeparator label="Or log in with" />
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PPopover">
+    <PPopover>
+      <PButton color="neutral" variant="outline">Open popover</PButton>
+      <template #content>
+        <p class="p-3 text-sm">Panel content</p>
+      </template>
+    </PPopover>
   </ShowcaseSection>
 </template>

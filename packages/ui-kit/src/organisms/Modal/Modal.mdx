@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Organisms/Modal/Usage" tags={['lifecycle:alpha']} />
+
+# PModal
+
+**Lifecycle:** alpha · **Wraps:** Nuxt UI `UModal`
+
+A task that must be finished or dismissed before going on.
+
+## Usage
+
+**Use it when**
+
+- A short form, such as creating a record
+
+**Do not use it when**
+
+- The content is optional reading: use `PPopover`
+
+**Related:** `PPopover`, `PSlideover`
+
+## Accessibility
+
+- Focus is trapped inside and returns to the trigger.
+- Always set a title.
+
+## Keyboard
+
+- Escape closes
+- Tab cycles inside the dialog
