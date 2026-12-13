@@ -1,5 +1,17 @@
 # @brewflocktechnologies-ui/ui-kit
 
+## 0.2.0
+
+### Minor Changes
+
+- [#2](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/pull/2) [`60fdeea`](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/commit/60fdeeaef76151295898a6dcf0d5cd0ea43f8bb3) Thanks [@brewflocktechnologies-ui](https://github.com/brewflocktechnologies-ui)! - Alpha components for product screens: `PGlyph`, `PBrandMark`, `PPageHeader`, `PStatCard`, `PAgentCard`,
+  `PIdentity`, `PFormDialog`, and for the workspace shell `PSideNav`, `PNavDrawer`, `PTopBar`,
+  `PAccountMenu`, `PNotificationCenter`, `PPresenceToggle`, `PThemeToggle` and `PWorkspaceLayout`, and for
+  sign-in `PAuthCard`, `PAuthStory` and `PSplitAuthLayout`, and for the inbox `PInboxFilters`,
+  `PConversationQueue`, `PConversationPanel`, `PReplyBox`, `PHandoffNotice` and `PThreePaneLayout`.
+
+- [#2](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/pull/2) [`6559020`](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/commit/65590202ec8fbcddbbe3c87aa60b618b0f18cb9f) Thanks [@brewflocktechnologies-ui](https://github.com/brewflocktechnologies-ui)! - Add ten alpha wrappers around Nuxt UI: PSeparator, PPopover, PCard, PTabs, PBreadcrumb, PChatMessage, PModal, PNavigationMenu, PTable and PSlideover.
+
 ## 0.1.0
 
 ### Minor Changes
