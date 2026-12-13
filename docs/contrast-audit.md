@@ -6,70 +6,70 @@ Text must reach 4.5:1 and component boundaries and focus indicators 3:1 (WCAG 2.
 
 **27 of 62 pairs fail.** 27 waivers still need the design lead's approval (`approvedBy` in `src/a11y-waivers.json`).
 
-| Pair                          | Mode  | Where it is used                                          | Ratio   | Needed | Result                |
-| ----------------------------- | ----- | --------------------------------------------------------- | ------- | ------ | --------------------- |
-| `text.highlighted/bg.default` | light | text-highlighted on the page background                   | 17.83:1 | 4.5:1  | Pass                  |
-| `text.default/bg.default`     | light | text-default on the page background                       | 10.36:1 | 4.5:1  | Pass                  |
-| `text.toned/bg.default`       | light | text-toned on the page background                         | 7.58:1  | 4.5:1  | Pass                  |
-| `text.muted/bg.default`       | light | text-muted on the page background                         | 4.76:1  | 4.5:1  | Pass                  |
-| `text.dimmed/bg.default`      | light | text-dimmed on the page background                        | 2.63:1  | 4.5:1  | Waived (floor 2.63:1) |
-| `text.muted/bg.elevated`      | light | text-muted on a raised surface                            | 4.35:1  | 4.5:1  | Waived (floor 4.34:1) |
-| `text.muted/bg.muted`         | light | text-muted on a subtle surface                            | 4.55:1  | 4.5:1  | Pass                  |
-| `feedback.primary.text`       | light | primary text (outline, ghost, link variants)              | 2.22:1  | 4.5:1  | Waived (floor 2.21:1) |
-| `feedback.primary.soft`       | light | primary text on its 10% tint (soft and subtle variants)   | 2.04:1  | 4.5:1  | Waived (floor 2.03:1) |
-| `feedback.primary.solid`      | light | inverted text on a solid primary surface                  | 2.22:1  | 4.5:1  | Waived (floor 2.21:1) |
-| `feedback.secondary.text`     | light | secondary text (outline, ghost, link variants)            | 3.76:1  | 4.5:1  | Waived (floor 3.76:1) |
-| `feedback.secondary.soft`     | light | secondary text on its 10% tint (soft and subtle variants) | 3.34:1  | 4.5:1  | Waived (floor 3.33:1) |
-| `feedback.secondary.solid`    | light | inverted text on a solid secondary surface                | 3.76:1  | 4.5:1  | Waived (floor 3.76:1) |
-| `feedback.success.text`       | light | success text (outline, ghost, link variants)              | 2.22:1  | 4.5:1  | Waived (floor 2.21:1) |
-| `feedback.success.soft`       | light | success text on its 10% tint (soft and subtle variants)   | 2.04:1  | 4.5:1  | Waived (floor 2.03:1) |
-| `feedback.success.solid`      | light | inverted text on a solid success surface                  | 2.22:1  | 4.5:1  | Waived (floor 2.21:1) |
-| `feedback.info.text`          | light | info text (outline, ghost, link variants)                 | 3.76:1  | 4.5:1  | Waived (floor 3.76:1) |
-| `feedback.info.soft`          | light | info text on its 10% tint (soft and subtle variants)      | 3.34:1  | 4.5:1  | Waived (floor 3.33:1) |
-| `feedback.info.solid`         | light | inverted text on a solid info surface                     | 3.76:1  | 4.5:1  | Waived (floor 3.76:1) |
-| `feedback.warning.text`       | light | warning text (outline, ghost, link variants)              | 1.91:1  | 4.5:1  | Waived (floor 1.91:1) |
-| `feedback.warning.soft`       | light | warning text on its 10% tint (soft and subtle variants)   | 1.79:1  | 4.5:1  | Waived (floor 1.78:1) |
-| `feedback.warning.solid`      | light | inverted text on a solid warning surface                  | 1.91:1  | 4.5:1  | Waived (floor 1.91:1) |
-| `feedback.error.text`         | light | error text (outline, ghost, link variants)                | 3.81:1  | 4.5:1  | Waived (floor 3.8:1)  |
-| `feedback.error.soft`         | light | error text on its 10% tint (soft and subtle variants)     | 3.30:1  | 4.5:1  | Waived (floor 3.3:1)  |
-| `feedback.error.solid`        | light | inverted text on a solid error surface                    | 3.81:1  | 4.5:1  | Waived (floor 3.8:1)  |
-| `feedback.neutral.text`       | light | neutral text (outline, ghost, link variants)              | 4.76:1  | 4.5:1  | Pass                  |
-| `feedback.neutral.soft`       | light | neutral text on its 10% tint (soft and subtle variants)   | 4.21:1  | 4.5:1  | Waived (floor 4.21:1) |
-| `feedback.neutral.solid`      | light | inverted text on the solid neutral surface                | 17.83:1 | 4.5:1  | Pass                  |
-| `boundary.input`              | light | input and select outline against the page                 | 1.49:1  | 3:1    | Waived (floor 1.48:1) |
-| `focus.input`                 | light | input focus ring (primary) against the page               | 2.22:1  | 3:1    | Waived (floor 2.21:1) |
-| `focus.button`                | light | button focus outline (primary at 25%) against the page    | 1.25:1  | 3:1    | Waived (floor 1.24:1) |
-| `text.highlighted/bg.default` | dark  | text-highlighted on the page background                   | 17.83:1 | 4.5:1  | Pass                  |
-| `text.default/bg.default`     | dark  | text-default on the page background                       | 14.46:1 | 4.5:1  | Pass                  |
-| `text.toned/bg.default`       | dark  | text-toned on the page background                         | 12.00:1 | 4.5:1  | Pass                  |
-| `text.muted/bg.default`       | dark  | text-muted on the page background                         | 6.78:1  | 4.5:1  | Pass                  |
-| `text.dimmed/bg.default`      | dark  | text-dimmed on the page background                        | 3.74:1  | 4.5:1  | Waived (floor 3.74:1) |
-| `text.muted/bg.elevated`      | dark  | text-muted on a raised surface                            | 5.56:1  | 4.5:1  | Pass                  |
-| `text.muted/bg.muted`         | dark  | text-muted on a subtle surface                            | 5.56:1  | 4.5:1  | Pass                  |
-| `feedback.primary.text`       | dark  | primary text (outline, ghost, link variants)              | 10.02:1 | 4.5:1  | Pass                  |
-| `feedback.primary.soft`       | dark  | primary text on its 10% tint (soft and subtle variants)   | 8.37:1  | 4.5:1  | Pass                  |
-| `feedback.primary.solid`      | dark  | inverted text on a solid primary surface                  | 10.02:1 | 4.5:1  | Pass                  |
-| `feedback.secondary.text`     | dark  | secondary text (outline, ghost, link variants)            | 6.76:1  | 4.5:1  | Pass                  |
-| `feedback.secondary.soft`     | dark  | secondary text on its 10% tint (soft and subtle variants) | 5.80:1  | 4.5:1  | Pass                  |
-| `feedback.secondary.solid`    | dark  | inverted text on a solid secondary surface                | 6.76:1  | 4.5:1  | Pass                  |
-| `feedback.success.text`       | dark  | success text (outline, ghost, link variants)              | 10.02:1 | 4.5:1  | Pass                  |
-| `feedback.success.soft`       | dark  | success text on its 10% tint (soft and subtle variants)   | 8.37:1  | 4.5:1  | Pass                  |
-| `feedback.success.solid`      | dark  | inverted text on a solid success surface                  | 10.02:1 | 4.5:1  | Pass                  |
-| `feedback.info.text`          | dark  | info text (outline, ghost, link variants)                 | 6.76:1  | 4.5:1  | Pass                  |
-| `feedback.info.soft`          | dark  | info text on its 10% tint (soft and subtle variants)      | 5.80:1  | 4.5:1  | Pass                  |
-| `feedback.info.solid`         | dark  | inverted text on a solid info surface                     | 6.76:1  | 4.5:1  | Pass                  |
-| `feedback.warning.text`       | dark  | warning text (outline, ghost, link variants)              | 11.33:1 | 4.5:1  | Pass                  |
-| `feedback.warning.soft`       | dark  | warning text on its 10% tint (soft and subtle variants)   | 9.31:1  | 4.5:1  | Pass                  |
-| `feedback.warning.solid`      | dark  | inverted text on a solid warning surface                  | 11.33:1 | 4.5:1  | Pass                  |
-| `feedback.error.text`         | dark  | error text (outline, ghost, link variants)                | 6.17:1  | 4.5:1  | Pass                  |
-| `feedback.error.soft`         | dark  | error text on its 10% tint (soft and subtle variants)     | 5.48:1  | 4.5:1  | Pass                  |
-| `feedback.error.solid`        | dark  | inverted text on a solid error surface                    | 6.17:1  | 4.5:1  | Pass                  |
-| `feedback.neutral.text`       | dark  | neutral text (outline, ghost, link variants)              | 6.78:1  | 4.5:1  | Pass                  |
-| `feedback.neutral.soft`       | dark  | neutral text on its 10% tint (soft and subtle variants)   | 5.81:1  | 4.5:1  | Pass                  |
-| `feedback.neutral.solid`      | dark  | inverted text on the solid neutral surface                | 17.83:1 | 4.5:1  | Pass                  |
-| `boundary.input`              | dark  | input and select outline against the page                 | 1.72:1  | 3:1    | Waived (floor 1.72:1) |
-| `focus.input`                 | dark  | input focus ring (primary) against the page               | 10.02:1 | 3:1    | Pass                  |
-| `focus.button`                | dark  | button focus outline (primary at 25%) against the page    | 1.73:1  | 3:1    | Waived (floor 1.72:1) |
+| Pair | Mode | Where it is used | Ratio | Needed | Result |
+| --- | --- | --- | --- | --- | --- |
+| `text.highlighted/bg.default` | light | text-highlighted on the page background | 17.83:1 | 4.5:1 | Pass |
+| `text.default/bg.default` | light | text-default on the page background | 10.36:1 | 4.5:1 | Pass |
+| `text.toned/bg.default` | light | text-toned on the page background | 7.58:1 | 4.5:1 | Pass |
+| `text.muted/bg.default` | light | text-muted on the page background | 4.76:1 | 4.5:1 | Pass |
+| `text.dimmed/bg.default` | light | text-dimmed on the page background | 2.63:1 | 4.5:1 | Waived (floor 2.63:1) |
+| `text.muted/bg.elevated` | light | text-muted on a raised surface | 4.35:1 | 4.5:1 | Waived (floor 4.34:1) |
+| `text.muted/bg.muted` | light | text-muted on a subtle surface | 4.55:1 | 4.5:1 | Pass |
+| `feedback.primary.text` | light | primary text (outline, ghost, link variants) | 2.22:1 | 4.5:1 | Waived (floor 2.21:1) |
+| `feedback.primary.soft` | light | primary text on its 10% tint (soft and subtle variants) | 2.04:1 | 4.5:1 | Waived (floor 2.03:1) |
+| `feedback.primary.solid` | light | inverted text on a solid primary surface | 2.22:1 | 4.5:1 | Waived (floor 2.21:1) |
+| `feedback.secondary.text` | light | secondary text (outline, ghost, link variants) | 3.76:1 | 4.5:1 | Waived (floor 3.76:1) |
+| `feedback.secondary.soft` | light | secondary text on its 10% tint (soft and subtle variants) | 3.34:1 | 4.5:1 | Waived (floor 3.33:1) |
+| `feedback.secondary.solid` | light | inverted text on a solid secondary surface | 3.76:1 | 4.5:1 | Waived (floor 3.76:1) |
+| `feedback.success.text` | light | success text (outline, ghost, link variants) | 2.22:1 | 4.5:1 | Waived (floor 2.21:1) |
+| `feedback.success.soft` | light | success text on its 10% tint (soft and subtle variants) | 2.04:1 | 4.5:1 | Waived (floor 2.03:1) |
+| `feedback.success.solid` | light | inverted text on a solid success surface | 2.22:1 | 4.5:1 | Waived (floor 2.21:1) |
+| `feedback.info.text` | light | info text (outline, ghost, link variants) | 3.76:1 | 4.5:1 | Waived (floor 3.76:1) |
+| `feedback.info.soft` | light | info text on its 10% tint (soft and subtle variants) | 3.34:1 | 4.5:1 | Waived (floor 3.33:1) |
+| `feedback.info.solid` | light | inverted text on a solid info surface | 3.76:1 | 4.5:1 | Waived (floor 3.76:1) |
+| `feedback.warning.text` | light | warning text (outline, ghost, link variants) | 1.91:1 | 4.5:1 | Waived (floor 1.91:1) |
+| `feedback.warning.soft` | light | warning text on its 10% tint (soft and subtle variants) | 1.79:1 | 4.5:1 | Waived (floor 1.78:1) |
+| `feedback.warning.solid` | light | inverted text on a solid warning surface | 1.91:1 | 4.5:1 | Waived (floor 1.91:1) |
+| `feedback.error.text` | light | error text (outline, ghost, link variants) | 3.81:1 | 4.5:1 | Waived (floor 3.8:1) |
+| `feedback.error.soft` | light | error text on its 10% tint (soft and subtle variants) | 3.30:1 | 4.5:1 | Waived (floor 3.3:1) |
+| `feedback.error.solid` | light | inverted text on a solid error surface | 3.81:1 | 4.5:1 | Waived (floor 3.8:1) |
+| `feedback.neutral.text` | light | neutral text (outline, ghost, link variants) | 4.76:1 | 4.5:1 | Pass |
+| `feedback.neutral.soft` | light | neutral text on its 10% tint (soft and subtle variants) | 4.21:1 | 4.5:1 | Waived (floor 4.21:1) |
+| `feedback.neutral.solid` | light | inverted text on the solid neutral surface | 17.83:1 | 4.5:1 | Pass |
+| `boundary.input` | light | input and select outline against the page | 1.49:1 | 3:1 | Waived (floor 1.48:1) |
+| `focus.input` | light | input focus ring (primary) against the page | 2.22:1 | 3:1 | Waived (floor 2.21:1) |
+| `focus.button` | light | button focus outline (primary at 25%) against the page | 1.25:1 | 3:1 | Waived (floor 1.24:1) |
+| `text.highlighted/bg.default` | dark | text-highlighted on the page background | 17.83:1 | 4.5:1 | Pass |
+| `text.default/bg.default` | dark | text-default on the page background | 14.46:1 | 4.5:1 | Pass |
+| `text.toned/bg.default` | dark | text-toned on the page background | 12.00:1 | 4.5:1 | Pass |
+| `text.muted/bg.default` | dark | text-muted on the page background | 6.78:1 | 4.5:1 | Pass |
+| `text.dimmed/bg.default` | dark | text-dimmed on the page background | 3.74:1 | 4.5:1 | Waived (floor 3.74:1) |
+| `text.muted/bg.elevated` | dark | text-muted on a raised surface | 5.56:1 | 4.5:1 | Pass |
+| `text.muted/bg.muted` | dark | text-muted on a subtle surface | 5.56:1 | 4.5:1 | Pass |
+| `feedback.primary.text` | dark | primary text (outline, ghost, link variants) | 10.02:1 | 4.5:1 | Pass |
+| `feedback.primary.soft` | dark | primary text on its 10% tint (soft and subtle variants) | 8.37:1 | 4.5:1 | Pass |
+| `feedback.primary.solid` | dark | inverted text on a solid primary surface | 10.02:1 | 4.5:1 | Pass |
+| `feedback.secondary.text` | dark | secondary text (outline, ghost, link variants) | 6.76:1 | 4.5:1 | Pass |
+| `feedback.secondary.soft` | dark | secondary text on its 10% tint (soft and subtle variants) | 5.80:1 | 4.5:1 | Pass |
+| `feedback.secondary.solid` | dark | inverted text on a solid secondary surface | 6.76:1 | 4.5:1 | Pass |
+| `feedback.success.text` | dark | success text (outline, ghost, link variants) | 10.02:1 | 4.5:1 | Pass |
+| `feedback.success.soft` | dark | success text on its 10% tint (soft and subtle variants) | 8.37:1 | 4.5:1 | Pass |
+| `feedback.success.solid` | dark | inverted text on a solid success surface | 10.02:1 | 4.5:1 | Pass |
+| `feedback.info.text` | dark | info text (outline, ghost, link variants) | 6.76:1 | 4.5:1 | Pass |
+| `feedback.info.soft` | dark | info text on its 10% tint (soft and subtle variants) | 5.80:1 | 4.5:1 | Pass |
+| `feedback.info.solid` | dark | inverted text on a solid info surface | 6.76:1 | 4.5:1 | Pass |
+| `feedback.warning.text` | dark | warning text (outline, ghost, link variants) | 11.33:1 | 4.5:1 | Pass |
+| `feedback.warning.soft` | dark | warning text on its 10% tint (soft and subtle variants) | 9.31:1 | 4.5:1 | Pass |
+| `feedback.warning.solid` | dark | inverted text on a solid warning surface | 11.33:1 | 4.5:1 | Pass |
+| `feedback.error.text` | dark | error text (outline, ghost, link variants) | 6.17:1 | 4.5:1 | Pass |
+| `feedback.error.soft` | dark | error text on its 10% tint (soft and subtle variants) | 5.48:1 | 4.5:1 | Pass |
+| `feedback.error.solid` | dark | inverted text on a solid error surface | 6.17:1 | 4.5:1 | Pass |
+| `feedback.neutral.text` | dark | neutral text (outline, ghost, link variants) | 6.78:1 | 4.5:1 | Pass |
+| `feedback.neutral.soft` | dark | neutral text on its 10% tint (soft and subtle variants) | 5.81:1 | 4.5:1 | Pass |
+| `feedback.neutral.solid` | dark | inverted text on the solid neutral surface | 17.83:1 | 4.5:1 | Pass |
+| `boundary.input` | dark | input and select outline against the page | 1.72:1 | 3:1 | Waived (floor 1.72:1) |
+| `focus.input` | dark | input focus ring (primary) against the page | 10.02:1 | 3:1 | Pass |
+| `focus.button` | dark | button focus outline (primary at 25%) against the page | 1.73:1 | 3:1 | Waived (floor 1.72:1) |
 
 ## Usage rules for waived pairs
 

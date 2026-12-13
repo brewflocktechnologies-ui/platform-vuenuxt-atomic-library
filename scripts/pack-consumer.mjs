@@ -115,7 +115,8 @@ try {
   preview = spawn(
     bin('npx'),
     ['vite', 'preview', '--port', String(port), '--strictPort', '--host', '127.0.0.1'],
-    { cwd: dir, shell: isWindows, stdio: 'inherit' },
+    // On Linux and macOS the server is a child of npx: give them their own process group, to stop both.
+    { cwd: dir, shell: isWindows, stdio: 'inherit', detached: !isWindows },
   )
   const url = `http://127.0.0.1:${port}`
   for (let i = 0; ; i++) {
@@ -148,7 +149,7 @@ try {
   if (preview && !preview.killed) {
     if (isWindows)
       spawnSync('taskkill', ['/pid', String(preview.pid), '/T', '/F'], { stdio: 'ignore' })
-    else preview.kill()
+    else process.kill(-preview.pid, 'SIGTERM')
   }
   if (!keep && existsSync(dir)) rmSync(dir, { recursive: true, force: true })
 }

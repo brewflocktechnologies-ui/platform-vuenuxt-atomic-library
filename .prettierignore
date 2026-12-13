@@ -13,3 +13,5 @@ packages/tokens/src/generated
 **/components.d.ts
 apps/storybook/storybook-static
 apps/storybook/tests/__screenshots__
+# Written by `contrast:write`; CI checks that regenerating it changes nothing.
+docs/contrast-audit.md
