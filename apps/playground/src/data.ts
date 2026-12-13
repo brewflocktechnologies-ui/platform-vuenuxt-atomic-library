@@ -95,3 +95,58 @@ export const navigation: NavItem[] = [
   { label: 'Inbox', icon: 'i-lucide-inbox', badge: 3, active: true },
   { label: 'Settings', icon: 'i-lucide-settings' },
 ]
+
+// Data for the app-screen components.
+export const navBrand = { mark: 'A', name: 'Acme Support' }
+
+export const sideItems = [
+  { label: 'Inbox', to: '/organisms', glyph: 'chat' as const, active: true },
+  { label: 'People', to: '/molecules', glyph: 'people' as const },
+]
+
+export const accountItems = [
+  { id: 'presence', label: 'Status', hint: 'Go offline', keepOpen: true },
+  { id: 'sign-out', label: 'Log out', tone: 'danger' as const, divider: true },
+]
+
+export const notifications = [
+  { id: 'n1', title: 'Ada Lovelace wrote to you', detail: '2m ago · Inbox', unread: true },
+  { id: 'n2', title: 'A chat was handed to you', detail: '1h ago · Inbox' },
+]
+
+export const filterGroups = [
+  {
+    rows: [
+      { id: 'all', label: 'All', count: 8 },
+      { id: 'mine', label: 'Mine', count: 2, strong: true },
+    ],
+  },
+  { label: 'Channels', rows: [{ id: 'email', label: 'Email', count: 3 }] },
+]
+
+export const queueItems = [
+  {
+    id: 'c1',
+    to: '/organisms',
+    name: 'Ada Lovelace',
+    age: '2m',
+    preview: 'I was charged twice.',
+    status: 'AI replying',
+    tone: 'primary' as const,
+  },
+  {
+    id: 'c2',
+    to: '/organisms',
+    name: 'Alan Turing',
+    age: '1h',
+    preview: 'Can I change my plan?',
+    status: 'Needs you',
+    tone: 'warning' as const,
+    strong: true,
+  },
+]
+
+export const panelMessages = [
+  { id: 'm1', side: 'start' as const, author: 'Ada Lovelace', text: 'I was charged twice.' },
+  { id: 'm2', side: 'end' as const, author: 'You', text: 'I am checking that now.' },
+]

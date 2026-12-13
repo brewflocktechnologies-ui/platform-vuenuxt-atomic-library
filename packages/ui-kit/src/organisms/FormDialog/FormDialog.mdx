@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Organisms/FormDialog/Usage" tags={['lifecycle:alpha']} />
+
+# PFormDialog
+
+**Lifecycle:** alpha
+
+Asks for a few values without leaving the page.
+
+## Usage
+
+**Use it when**
+
+- Creating or renaming something with up to a handful of fields
+
+**Do not use it when**
+
+- The form is long or needs steps: give it a page
+- Only a yes or no is needed: use `PModal`
+
+**Related:** `PModal`, `PFormField`
+
+## Accessibility
+
+- The title and description name the dialog.
+- Focus moves into the dialog and returns when it closes.
+
+## Keyboard
+
+- Enter submits
+- Escape closes

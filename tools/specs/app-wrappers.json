@@ -1,0 +1,531 @@
+[
+  {
+    "layer": "atoms",
+    "name": "Separator",
+    "wraps": "Separator",
+    "description": "A dividing line with an optional label. Same props and slots as Nuxt UI's USeparator.",
+    "testCases": [
+      {},
+      {
+        "label": "Or log in with"
+      },
+      {
+        "orientation": "vertical"
+      }
+    ],
+    "storyArgs": [
+      {
+        "name": "Default",
+        "args": {}
+      },
+      {
+        "name": "WithLabel",
+        "args": {
+          "label": "Or log in with"
+        }
+      }
+    ],
+    "usage": {
+      "summary": "A line between two groups of content.",
+      "when": ["Separating alternatives, such as a form and single sign-on"],
+      "whenNot": ["Spacing alone separates the groups well enough"],
+      "related": ["PCard"],
+      "accessibility": ["Rendered with the separator role."],
+      "keyboard": ["Not focusable"]
+    }
+  },
+  {
+    "layer": "atoms",
+    "name": "Popover",
+    "wraps": "Popover",
+    "description": "A floating panel opened from a trigger. Same props, slots and events as Nuxt UI's UPopover.",
+    "slot": "Open",
+    "slotTag": "button",
+    "testCases": [
+      {},
+      {
+        "arrow": true
+      }
+    ],
+    "usage": {
+      "summary": "A small panel of content next to the control that opened it.",
+      "when": ["Showing notifications or account actions"],
+      "whenNot": [
+        "The content must block the page: use `PModal`",
+        "Only a short hint is needed: use `PTooltip`"
+      ],
+      "related": ["PModal", "PTooltip"],
+      "accessibility": [
+        "Focus moves into the panel and returns to the trigger on close.",
+        "Give the trigger an accessible name."
+      ],
+      "keyboard": ["Enter or Space opens", "Escape closes"]
+    }
+  },
+  {
+    "layer": "molecules",
+    "name": "Card",
+    "wraps": "Card",
+    "description": "A bordered surface with header, body and footer slots. Same props and slots as Nuxt UI's UCard.",
+    "slot": "Body",
+    "testCases": [
+      {},
+      {
+        "title": "Research agent",
+        "description": "Searches documents"
+      },
+      {
+        "variant": "subtle"
+      }
+    ],
+    "usage": {
+      "summary": "A container for one self-contained item.",
+      "when": ["Grouping a metric, an agent or a form"],
+      "whenNot": ["The whole page is one group: no card is needed"],
+      "related": ["PSeparator"],
+      "accessibility": ["Has no role of its own: give headings inside it the right level."],
+      "keyboard": ["Not focusable"]
+    }
+  },
+  {
+    "layer": "molecules",
+    "name": "Tabs",
+    "wraps": "Tabs",
+    "description": "Tabs that switch between views. Same props, slots and events as Nuxt UI's UTabs.",
+    "testCases": [
+      {
+        "items": [
+          {
+            "label": "People",
+            "value": "people"
+          },
+          {
+            "label": "Teams",
+            "value": "teams"
+          },
+          {
+            "label": "Roles",
+            "value": "roles"
+          }
+        ]
+      },
+      {
+        "items": [
+          {
+            "label": "People",
+            "value": "people"
+          },
+          {
+            "label": "Teams",
+            "value": "teams"
+          },
+          {
+            "label": "Roles",
+            "value": "roles"
+          }
+        ],
+        "variant": "link"
+      },
+      {
+        "items": [
+          {
+            "label": "People",
+            "value": "people"
+          },
+          {
+            "label": "Teams",
+            "value": "teams"
+          },
+          {
+            "label": "Roles",
+            "value": "roles"
+          }
+        ],
+        "content": false,
+        "color": "neutral"
+      }
+    ],
+    "storyArgs": [
+      {
+        "name": "Default",
+        "args": {
+          "items": [
+            {
+              "label": "People",
+              "value": "people"
+            },
+            {
+              "label": "Teams",
+              "value": "teams"
+            },
+            {
+              "label": "Roles",
+              "value": "roles"
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "summary": "A short set of alternative views of the same area.",
+      "when": ["Switching between two to five views"],
+      "whenNot": ["Moving between pages: use `PNavigationMenu`"],
+      "related": ["PNavigationMenu", "PFilterBar"],
+      "accessibility": ["Uses the tablist pattern with the selected tab announced."],
+      "keyboard": ["Arrow keys move between tabs", "Tab enters the panel"]
+    }
+  },
+  {
+    "layer": "molecules",
+    "name": "Breadcrumb",
+    "wraps": "Breadcrumb",
+    "description": "The path to the current page. Same props, slots and events as Nuxt UI's UBreadcrumb.",
+    "testCases": [
+      {
+        "items": [
+          {
+            "label": "Workspace"
+          },
+          {
+            "label": "AI Agents"
+          }
+        ]
+      }
+    ],
+    "storyArgs": [
+      {
+        "name": "Default",
+        "args": {
+          "items": [
+            {
+              "label": "Workspace"
+            },
+            {
+              "label": "AI Agents"
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "summary": "Shows where the current page sits.",
+      "when": ["The page is one level or more below a section"],
+      "whenNot": ["There is only one level"],
+      "related": ["PNavigationMenu"],
+      "accessibility": ["A navigation landmark; the last item is the current page."],
+      "keyboard": ["Tab moves between links"]
+    }
+  },
+  {
+    "layer": "molecules",
+    "name": "ChatMessage",
+    "wraps": "ChatMessage",
+    "description": "One chat bubble with side, variant and colour choices. Same props and slots as Nuxt UI's UChatMessage.",
+    "testCases": [
+      {
+        "id": "m1",
+        "role": "user",
+        "parts": [
+          {
+            "type": "text",
+            "text": "Hello"
+          }
+        ]
+      },
+      {
+        "id": "m1",
+        "role": "user",
+        "parts": [
+          {
+            "type": "text",
+            "text": "Hello"
+          }
+        ],
+        "side": "right",
+        "variant": "soft",
+        "color": "primary"
+      },
+      {
+        "id": "m1",
+        "role": "user",
+        "parts": [
+          {
+            "type": "text",
+            "text": "Hello"
+          }
+        ],
+        "variant": "outline"
+      }
+    ],
+    "storyArgs": [
+      {
+        "name": "Default",
+        "args": {
+          "id": "m1",
+          "role": "user",
+          "parts": [
+            {
+              "type": "text",
+              "text": "Hello"
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "summary": "A bubble whose side and colour the app chooses.",
+      "when": ["An app needs a layout `PMessageBubble` does not offer"],
+      "whenNot": ["The standard author styles are right: use `PMessageBubble`"],
+      "related": ["PMessageBubble", "PChatThread"],
+      "accessibility": ["The app must say who wrote the message in text, for screen readers too."],
+      "keyboard": ["Not focusable"]
+    }
+  },
+  {
+    "layer": "organisms",
+    "name": "Modal",
+    "wraps": "Modal",
+    "description": "A dialog over the page. Same props, slots and events as Nuxt UI's UModal.",
+    "slot": "Open",
+    "slotTag": "button",
+    "testCases": [
+      {
+        "title": "Create agent"
+      },
+      {
+        "title": "Create agent",
+        "description": "Add one."
+      }
+    ],
+    "usage": {
+      "summary": "A task that must be finished or dismissed before going on.",
+      "when": ["A short form, such as creating a record"],
+      "whenNot": ["The content is optional reading: use `PPopover`"],
+      "related": ["PPopover", "PSlideover"],
+      "accessibility": [
+        "Focus is trapped inside and returns to the trigger.",
+        "Always set a title."
+      ],
+      "keyboard": ["Escape closes", "Tab cycles inside the dialog"]
+    }
+  },
+  {
+    "layer": "organisms",
+    "name": "NavigationMenu",
+    "wraps": "NavigationMenu",
+    "description": "Navigation links, horizontal or vertical, that can collapse to icons. Same API as Nuxt UI's UNavigationMenu.",
+    "testCases": [
+      {
+        "orientation": "vertical",
+        "items": [
+          {
+            "label": "Inbox",
+            "icon": "i-lucide-inbox",
+            "active": true
+          },
+          {
+            "label": "Settings",
+            "icon": "i-lucide-settings"
+          }
+        ]
+      },
+      {
+        "orientation": "vertical",
+        "items": [
+          {
+            "label": "Inbox",
+            "icon": "i-lucide-inbox",
+            "active": true
+          },
+          {
+            "label": "Settings",
+            "icon": "i-lucide-settings"
+          }
+        ],
+        "collapsed": true
+      }
+    ],
+    "storyArgs": [
+      {
+        "name": "Default",
+        "args": {
+          "orientation": "vertical",
+          "items": [
+            {
+              "label": "Inbox",
+              "icon": "i-lucide-inbox",
+              "active": true
+            },
+            {
+              "label": "Settings",
+              "icon": "i-lucide-settings"
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "summary": "The main or section navigation of an app.",
+      "when": ["Listing the pages of a workspace or settings"],
+      "whenNot": ["`PAppShell` already renders the navigation"],
+      "related": ["PAppShell", "PTabs"],
+      "accessibility": [
+        "A navigation landmark; give it an `aria-label`.",
+        "Collapsed items keep their names."
+      ],
+      "keyboard": ["Tab moves between links", "Arrow keys move within the menu"]
+    }
+  },
+  {
+    "layer": "organisms",
+    "name": "Table",
+    "wraps": "Table",
+    "description": "A data table driven by columns and rows. Same props, slots and events as Nuxt UI's UTable.",
+    "testCases": [
+      {
+        "data": [
+          {
+            "name": "Alex Morgan",
+            "role": "Admin"
+          }
+        ],
+        "columns": [
+          {
+            "accessorKey": "name",
+            "header": "Name"
+          },
+          {
+            "accessorKey": "role",
+            "header": "Role"
+          }
+        ]
+      },
+      {
+        "data": [],
+        "columns": [
+          {
+            "accessorKey": "name",
+            "header": "Name"
+          },
+          {
+            "accessorKey": "role",
+            "header": "Role"
+          }
+        ]
+      },
+      {
+        "data": [
+          {
+            "name": "Alex Morgan",
+            "role": "Admin"
+          }
+        ],
+        "columns": [
+          {
+            "accessorKey": "name",
+            "header": "Name"
+          },
+          {
+            "accessorKey": "role",
+            "header": "Role"
+          }
+        ],
+        "loading": true
+      }
+    ],
+    "storyArgs": [
+      {
+        "name": "Default",
+        "args": {
+          "data": [
+            {
+              "name": "Alex Morgan",
+              "role": "Admin"
+            }
+          ],
+          "columns": [
+            {
+              "accessorKey": "name",
+              "header": "Name"
+            },
+            {
+              "accessorKey": "role",
+              "header": "Role"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Empty",
+        "args": {
+          "data": [],
+          "columns": [
+            {
+              "accessorKey": "name",
+              "header": "Name"
+            },
+            {
+              "accessorKey": "role",
+              "header": "Role"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Loading",
+        "args": {
+          "data": [
+            {
+              "name": "Alex Morgan",
+              "role": "Admin"
+            }
+          ],
+          "columns": [
+            {
+              "accessorKey": "name",
+              "header": "Name"
+            },
+            {
+              "accessorKey": "role",
+              "header": "Role"
+            }
+          ],
+          "loading": true
+        }
+      }
+    ],
+    "usage": {
+      "summary": "Rows of records with the same fields.",
+      "when": ["Comparing people or records across several fields"],
+      "whenNot": ["Each item is one line of text: use a list"],
+      "related": ["PConversationList"],
+      "accessibility": ["Real table markup; set a `caption` or label it from a heading."],
+      "keyboard": ["Tab moves through controls inside cells"]
+    }
+  },
+  {
+    "layer": "organisms",
+    "name": "Slideover",
+    "wraps": "Slideover",
+    "description": "A panel that slides in from an edge. Same props, slots and events as Nuxt UI's USlideover.",
+    "slot": "Open",
+    "slotTag": "button",
+    "testCases": [
+      {
+        "title": "Menu"
+      },
+      {
+        "title": "Menu",
+        "side": "left"
+      }
+    ],
+    "usage": {
+      "summary": "A temporary panel for navigation or details.",
+      "when": ["Showing the sidebar or details on a narrow screen"],
+      "whenNot": ["There is room to show the content beside the page"],
+      "related": ["PModal", "PPopover"],
+      "accessibility": ["A dialog: focus is trapped and returns to the trigger."],
+      "keyboard": ["Escape closes"]
+    }
+  }
+]

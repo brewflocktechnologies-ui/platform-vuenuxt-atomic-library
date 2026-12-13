@@ -1,5 +1,17 @@
 [
   {
+    "name": "PAccountMenu",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "description": "Shows who is signed in and their status, and opens a short menu of account actions."
+  },
+  {
+    "name": "PAgentCard",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "description": "An AI agent with its status, name, description, a short fact and one action."
+  },
+  {
     "name": "PAgentStatusMenu",
     "layer": "organism",
     "lifecycle": "beta",
@@ -37,6 +49,18 @@
     "description": "A file in the composer or a message, with its name, type and size, upload and error states and a remove button."
   },
   {
+    "name": "PAuthCard",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "description": "A sign-in or sign-up card with email, password, single sign-on buttons and a link to the other form."
+  },
+  {
+    "name": "PAuthStory",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "description": "The pitch beside a sign-in card: a headline, one paragraph, a few figures and a picture."
+  },
+  {
     "name": "PAvatar",
     "layer": "atom",
     "lifecycle": "beta",
@@ -51,6 +75,19 @@
     "description": "A badge. Same props, slots and events as Nuxt UI's UBadge."
   },
   {
+    "name": "PBrandMark",
+    "layer": "atom",
+    "lifecycle": "alpha",
+    "description": "The product's mark, on its own or with its name, as a sidebar lockup, a pill or a round emblem."
+  },
+  {
+    "name": "PBreadcrumb",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "wraps": "UBreadcrumb",
+    "description": "The path to the current page. Same props, slots and events as Nuxt UI's UBreadcrumb."
+  },
+  {
     "name": "PButton",
     "layer": "atom",
     "lifecycle": "beta",
@@ -62,6 +99,20 @@
     "layer": "molecule",
     "lifecycle": "beta",
     "description": "One saved reply in the composer's slash menu, with its title, preview and shortcut keys."
+  },
+  {
+    "name": "PCard",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "wraps": "UCard",
+    "description": "A bordered surface with header, body and footer slots. Same props and slots as Nuxt UI's UCard."
+  },
+  {
+    "name": "PChatMessage",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "wraps": "UChatMessage",
+    "description": "One chat bubble with side, variant and colour choices. Same props and slots as Nuxt UI's UChatMessage."
   },
   {
     "name": "PChatThread",
@@ -113,6 +164,18 @@
     "description": "One row of the conversation list: contact, last message, time, owner, unread count and SLA."
   },
   {
+    "name": "PConversationPanel",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "description": "One conversation: who it is with, its messages, a notice and the reply area."
+  },
+  {
+    "name": "PConversationQueue",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "description": "A list of conversations as links, with a count, a sort order and a search box."
+  },
+  {
     "name": "PEmptyState",
     "layer": "molecule",
     "lifecycle": "beta",
@@ -131,11 +194,29 @@
     "description": "Tabs, search and removable filter chips for the conversation list."
   },
   {
+    "name": "PFormDialog",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "description": "A dialog holding a short form, with cancel and submit buttons."
+  },
+  {
     "name": "PFormField",
     "layer": "molecule",
     "lifecycle": "beta",
     "wraps": "UFormField",
     "description": "A label, hint and error around a control. Same props, slots and events as Nuxt UI's UFormField."
+  },
+  {
+    "name": "PGlyph",
+    "layer": "atom",
+    "lifecycle": "alpha",
+    "description": "A line icon from the product's own set, for places where Nuxt UI's icons do not match the design."
+  },
+  {
+    "name": "PHandoffNotice",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "description": "A short line above the reply box saying who is handling a chat, with an optional action."
   },
   {
     "name": "PHandoffPacketCard",
@@ -162,6 +243,18 @@
     "lifecycle": "beta",
     "description": "An icon-only button with a required accessible name and a tooltip. Built from UButton and UTooltip.",
     "builtFrom": ["UButton", "UTooltip"]
+  },
+  {
+    "name": "PIdentity",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "description": "A person's avatar with their name and one line about them."
+  },
+  {
+    "name": "PInboxFilters",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "description": "A column of inbox filters in named groups, each with a count, where one is chosen."
   },
   {
     "name": "PInboxLayout",
@@ -197,16 +290,67 @@
     "description": "One message in a conversation, in five author looks: customer, AI, agent, system and private note."
   },
   {
+    "name": "PModal",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "wraps": "UModal",
+    "description": "A dialog over the page. Same props, slots and events as Nuxt UI's UModal."
+  },
+  {
+    "name": "PNavDrawer",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "description": "A menu button that opens the navigation in a panel from the side, for narrow screens."
+  },
+  {
+    "name": "PNavigationMenu",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "wraps": "UNavigationMenu",
+    "description": "Navigation links, horizontal or vertical, that can collapse to icons. Same API as Nuxt UI's UNavigationMenu."
+  },
+  {
+    "name": "PNotificationCenter",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "description": "A bell that marks unread notifications and opens a panel listing them."
+  },
+  {
     "name": "POwnerBadge",
     "layer": "molecule",
     "lifecycle": "beta",
     "description": "Shows who has a conversation (AI, queue, you or a teammate) with a fixed colour, icon and label."
   },
   {
+    "name": "PPageHeader",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "description": "A page's main heading with one line of explanation and the page's actions beside it."
+  },
+  {
+    "name": "PPopover",
+    "layer": "atom",
+    "lifecycle": "alpha",
+    "wraps": "UPopover",
+    "description": "A floating panel opened from a trigger. Same props, slots and events as Nuxt UI's UPopover."
+  },
+  {
     "name": "PPresenceIndicator",
     "layer": "molecule",
     "lifecycle": "beta",
     "description": "An agent's availability (online, busy, away, offline) as a dot, optionally with its label."
+  },
+  {
+    "name": "PPresenceToggle",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "description": "A pill that says whether you are online and switches it when pressed."
+  },
+  {
+    "name": "PReplyBox",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "description": "A plain reply box for one recipient: Enter sends, Shift and Enter starts a new line."
   },
   {
     "name": "PSearchField",
@@ -222,6 +366,13 @@
     "description": "A select with search. Same props, slots and events as Nuxt UI's USelectMenu."
   },
   {
+    "name": "PSeparator",
+    "layer": "atom",
+    "lifecycle": "alpha",
+    "wraps": "USeparator",
+    "description": "A dividing line with an optional label. Same props and slots as Nuxt UI's USeparator."
+  },
+  {
     "name": "PSettingsLayout",
     "layer": "template",
     "lifecycle": "beta",
@@ -232,6 +383,12 @@
     "layer": "organism",
     "lifecycle": "beta",
     "description": "Every keyboard shortcut in the app, grouped and searchable, read from the shortcut registry."
+  },
+  {
+    "name": "PSideNav",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "description": "The product sidebar: brand, a list of pages, and a footer for the account. It can fold to icons."
   },
   {
     "name": "PSignInLayout",
@@ -253,11 +410,30 @@
     "description": "A countdown to the reply deadline, and a count-up once it is overdue, with its state in words."
   },
   {
+    "name": "PSlideover",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "wraps": "USlideover",
+    "description": "A panel that slides in from an edge. Same props, slots and events as Nuxt UI's USlideover."
+  },
+  {
     "name": "PSpinner",
     "layer": "atom",
     "lifecycle": "beta",
     "description": "An indeterminate loading indicator, announced to screen readers and still when motion is reduced.",
     "builtFrom": ["UIcon"]
+  },
+  {
+    "name": "PSplitAuthLayout",
+    "layer": "template",
+    "lifecycle": "alpha",
+    "description": "A sign-in screen with a story on one side and a card on the other, which can swap places."
+  },
+  {
+    "name": "PStatCard",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "description": "One number with its label and a short note, on a card."
   },
   {
     "name": "PStatusDot",
@@ -274,11 +450,37 @@
     "description": "A switch. Same props, slots and events as Nuxt UI's USwitch."
   },
   {
+    "name": "PTable",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "wraps": "UTable",
+    "description": "A data table driven by columns and rows. Same props, slots and events as Nuxt UI's UTable."
+  },
+  {
+    "name": "PTabs",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "wraps": "UTabs",
+    "description": "Tabs that switch between views. Same props, slots and events as Nuxt UI's UTabs."
+  },
+  {
     "name": "PTextarea",
     "layer": "atom",
     "lifecycle": "beta",
     "wraps": "UTextarea",
     "description": "A multi-line text input. Same props, slots and events as Nuxt UI's UTextarea."
+  },
+  {
+    "name": "PThemeToggle",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "description": "A button that switches between the light and dark theme and remembers the choice."
+  },
+  {
+    "name": "PThreePaneLayout",
+    "layer": "template",
+    "lifecycle": "alpha",
+    "description": "Filters, list and conversation side by side, two panes on smaller screens and one on phones."
   },
   {
     "name": "PTimestamp",
@@ -295,9 +497,21 @@
     "description": "A tooltip. Same props, slots and events as Nuxt UI's UTooltip."
   },
   {
+    "name": "PTopBar",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "description": "The bar above a page, with where you are on one side and global actions on the other."
+  },
+  {
     "name": "PTypingIndicator",
     "layer": "molecule",
     "lifecycle": "beta",
     "description": "Shows that someone is typing, as animated dots and as text for screen readers."
+  },
+  {
+    "name": "PWorkspaceLayout",
+    "layer": "template",
+    "lifecycle": "alpha",
+    "description": "The workspace shell: a sidebar, a top bar and the page, which fills what is left."
   }
 ]

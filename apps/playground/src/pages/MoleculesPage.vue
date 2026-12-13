@@ -19,6 +19,19 @@ import {
   PSlaTimer,
   PTypingIndicator,
   type ConnectionState,
+  PBreadcrumb,
+  PCard,
+  PChatMessage,
+  PTabs,
+  PAgentCard,
+  PAuthStory,
+  PHandoffNotice,
+  PIdentity,
+  PPageHeader,
+  PPresenceToggle,
+  PReplyBox,
+  PStatCard,
+  PThemeToggle,
 } from '@brewflocktechnologies-ui/ui-kit'
 import ShowcaseSection from '../components/ShowcaseSection.vue'
 import { ago, canned, conversations, messages, soon } from '../data'
@@ -50,6 +63,30 @@ const timers = [
   { label: 'Due soon', dueAt: soon(3) },
   { label: 'Overdue', dueAt: ago(5) },
 ]
+
+const tabs = [
+  { label: 'People', value: 'people' },
+  { label: 'Teams', value: 'teams' },
+]
+const crumbs = [{ label: 'Workspace' }, { label: 'AI Agents' }]
+const question = {
+  id: 'a',
+  role: 'user' as const,
+  side: 'left' as const,
+  variant: 'outline' as const,
+  parts: [{ type: 'text' as const, text: 'Hi' }],
+}
+const answer = {
+  id: 'b',
+  role: 'assistant' as const,
+  side: 'right' as const,
+  variant: 'soft' as const,
+  color: 'primary' as const,
+  parts: [{ type: 'text' as const, text: 'Hello' }],
+}
+
+const presence = ref<'online' | 'offline'>('online')
+const quickReply = ref('')
 </script>
 
 <template>
@@ -212,5 +249,90 @@ const timers = [
   <ShowcaseSection name="PTypingIndicator">
     <PTypingIndicator name="Ada" />
     <PTypingIndicator />
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PBreadcrumb">
+    <PBreadcrumb :items="crumbs" />
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PCard">
+    <PCard>
+      <p class="text-sm">Card body</p>
+    </PCard>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PChatMessage">
+    <PChatMessage v-bind="question" />
+    <PChatMessage v-bind="answer" />
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PTabs">
+    <PTabs :items="tabs" :content="false" />
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PAgentCard">
+    <div class="max-w-sm">
+      <PAgentCard
+        name="Billing helper"
+        description="Answers questions about invoices and refunds."
+        status="Active"
+        footnote="42 chats this week"
+      >
+        <template #action>
+          <PButton color="neutral" variant="outline" size="sm">Edit</PButton>
+        </template>
+      </PAgentCard>
+    </div>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PAuthStory">
+    <PAuthStory
+      :title="['Every chat answered.', 'Every handoff clear.']"
+      lead="AI replies first and your team steps in when it matters."
+      :stats="[
+        { value: '24/7', note: 'first replies' },
+        { value: '2 min', note: 'to hand off' },
+      ]"
+    />
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PHandoffNotice">
+    <PHandoffNotice>
+      The assistant is replying to this chat.
+      <template #action><PButton size="sm">Take over</PButton></template>
+    </PHandoffNotice>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PIdentity">
+    <PIdentity name="Ada Lovelace" detail="ada@example.com" />
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PPageHeader">
+    <PPageHeader title="People" description="Everyone who has written to you.">
+      <template #actions><PButton>Add person</PButton></template>
+    </PPageHeader>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PPresenceToggle">
+    <div>
+      <PPresenceToggle
+        :status="presence"
+        @toggle="presence = presence === 'online' ? 'offline' : 'online'"
+      />
+    </div>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PReplyBox">
+    <PReplyBox v-model="quickReply" recipient="Ada" @send="quickReply = ''" />
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PStatCard">
+    <div class="max-w-xs">
+      <PStatCard label="Open chats" :value="12" note="3 waiting for you" />
+    </div>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PThemeToggle">
+    <div><PThemeToggle /></div>
   </ShowcaseSection>
 </template>

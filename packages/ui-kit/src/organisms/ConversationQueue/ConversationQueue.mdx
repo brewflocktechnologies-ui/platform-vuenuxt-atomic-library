@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Organisms/ConversationQueue/Usage" tags={['lifecycle:alpha']} />
+
+# PConversationQueue
+
+**Lifecycle:** alpha
+
+Picks a conversation, each with its own address.
+
+## Usage
+
+**Use it when**
+
+- Every conversation has a route, and the list is short enough to render in full
+
+**Do not use it when**
+
+- Thousands of rows or keyboard triage are needed: use `PConversationList`
+
+**Related:** `PConversationList`, `PInboxFilters`
+
+## Accessibility
+
+- A named list of links. The open conversation is marked.
+- State is written, not only coloured.
+
+## Keyboard
+
+- Tab moves between the controls and links

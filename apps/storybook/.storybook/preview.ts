@@ -9,6 +9,7 @@ import {
   applyTenantTheme,
   basePrimaryPalette,
   clearTenantTheme,
+  STORAGE_KEYS,
 } from '@brewflocktechnologies-ui/ui-kit'
 import { tenantSeeds } from '../src/tenantSeeds'
 import './storybook.css'
@@ -26,7 +27,10 @@ setup((app) => {
 /** Applies the toolbar state to <html>, with the same functions the app uses after sign-in. */
 function applyGlobals(globals: Record<string, string | undefined>) {
   const root = document.documentElement
-  root.classList.toggle('dark', globals.mode === 'dark')
+  const mode = globals.mode === 'dark' ? 'dark' : 'light'
+  root.classList.toggle('dark', mode === 'dark')
+  // A story that reads the saved colour mode (the theme toggle) must agree with the toolbar.
+  localStorage.setItem(STORAGE_KEYS.mode, mode)
   applyDensity(globals.density === 'compact' ? 'compact' : 'comfortable', root, false)
   root.dir = globals.dir ?? 'ltr'
   const seed = globals.tenantSeed ?? basePrimaryPalette

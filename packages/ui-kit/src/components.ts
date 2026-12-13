@@ -9,9 +9,11 @@ import type { componentNames } from './resolver'
 export type ComponentName = (typeof componentNames)[number]
 
 /** Every kit component by its registered name. The resolver and the global registration both read this. */
-export const components: Record<ComponentName, Component> = {
+// Some Nuxt UI wrappers (PTable) are generic with strict slot types that do not fit Vue's Component type.
+// `satisfies` still fails the build when a registered name is missing.
+export const components = {
   ...atoms,
   ...molecules,
   ...organisms,
   ...templates,
-}
+} satisfies Record<ComponentName, unknown> as unknown as Record<ComponentName, Component>

@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Atoms/Popover/Usage" tags={['lifecycle:alpha']} />
+
+# PPopover
+
+**Lifecycle:** alpha · **Wraps:** Nuxt UI `UPopover`
+
+A small panel of content next to the control that opened it.
+
+## Usage
+
+**Use it when**
+
+- Showing notifications or account actions
+
+**Do not use it when**
+
+- The content must block the page: use `PModal`
+- Only a short hint is needed: use `PTooltip`
+
+**Related:** `PModal`, `PTooltip`
+
+## Accessibility
+
+- Focus moves into the panel and returns to the trigger on close.
+- Give the trigger an accessible name.
+
+## Keyboard
+
+- Enter or Space opens
+- Escape closes
