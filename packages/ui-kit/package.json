@@ -1,6 +1,6 @@
 {
   "name": "@brewflocktechnologies-ui/ui-kit",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Vue component library that wraps Nuxt UI v4 (atoms, molecules, organisms, templates)",
   "type": "module",
   "sideEffects": [

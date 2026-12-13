@@ -1,6 +1,6 @@
 {
   "name": "@brewflocktechnologies-ui/eslint-plugin-ds",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "ESLint rules that keep UI code inside Nuxt UI's look: no ui prop, no palette classes, no hard-coded colours",
   "type": "module",
   "main": "./src/index.js",
@@ -22,7 +22,7 @@
   "peerDependencies": {
     "eslint": "^9.0.0",
     "vue-eslint-parser": "^10.0.0",
-    "@brewflocktechnologies-ui/ui-tokens": "^0.0.0"
+    "@brewflocktechnologies-ui/ui-tokens": "^0.1.0"
   },
   "devDependencies": {
     "eslint": "^9.0.0",

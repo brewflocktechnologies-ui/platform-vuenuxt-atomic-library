@@ -1,6 +1,6 @@
 {
   "name": "@brewflocktechnologies-ui/ui-tokens",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Design tokens (W3C DTCG 2025.10 JSON) and generated CSS, Tailwind, Nuxt UI and TypeScript outputs",
   "type": "module",
   "sideEffects": [
