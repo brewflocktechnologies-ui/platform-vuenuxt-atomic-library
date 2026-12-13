@@ -49,6 +49,18 @@
     "description": "A file in the composer or a message, with its name, type and size, upload and error states and a remove button."
   },
   {
+    "name": "PAuthCard",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "description": "A sign-in or sign-up card with email, password, single sign-on buttons and a link to the other form."
+  },
+  {
+    "name": "PAuthStory",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "description": "The pitch beside a sign-in card: a headline, one paragraph, a few figures and a picture."
+  },
+  {
     "name": "PAvatar",
     "layer": "atom",
     "lifecycle": "beta",
@@ -380,6 +392,12 @@
     "lifecycle": "beta",
     "description": "An indeterminate loading indicator, announced to screen readers and still when motion is reduced.",
     "builtFrom": ["UIcon"]
+  },
+  {
+    "name": "PSplitAuthLayout",
+    "layer": "template",
+    "lifecycle": "alpha",
+    "description": "A sign-in screen with a story on one side and a card on the other, which can swap places."
   },
   {
     "name": "PStatCard",

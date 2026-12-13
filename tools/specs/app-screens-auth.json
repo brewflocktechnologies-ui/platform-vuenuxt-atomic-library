@@ -1,0 +1,53 @@
+[
+  {
+    "layer": "molecules",
+    "name": "AuthStory",
+    "description": "The pitch beside a sign-in card: a headline, one paragraph, a few figures and a picture.",
+    "storyArgs": [{ "name": "Default", "args": {} }],
+    "usage": {
+      "summary": "Says what the product is while someone signs in.",
+      "when": ["Beside `PAuthCard` on a wide screen"],
+      "whenNot": ["The screen is only a sign-in form: leave it out"],
+      "related": ["PAuthCard", "PSplitAuthLayout"],
+      "accessibility": [
+        "The headline is the page's level one heading.",
+        "Give the picture alternative text."
+      ],
+      "keyboard": ["Not interactive"]
+    }
+  },
+  {
+    "layer": "organisms",
+    "name": "AuthCard",
+    "description": "A sign-in or sign-up card with email, password, single sign-on buttons and a link to the other form.",
+    "storyArgs": [{ "name": "Default", "args": {} }],
+    "usage": {
+      "summary": "Signing in or creating an account.",
+      "when": ["A product with its own look for sign-in, with sign-up and single sign-on"],
+      "whenNot": ["A plain email and password page is enough: use `PSignInLayout`"],
+      "related": ["PSignInLayout", "PSplitAuthLayout"],
+      "accessibility": [
+        "Every field has a name; the placeholder repeats it.",
+        "When the title changes, focus moves to the new heading."
+      ],
+      "keyboard": ["Tab moves through the fields and buttons", "Enter submits"]
+    }
+  },
+  {
+    "layer": "templates",
+    "name": "SplitAuthLayout",
+    "description": "A sign-in screen with a story on one side and a card on the other, which can swap places.",
+    "storyArgs": [{ "name": "Default", "args": {} }],
+    "usage": {
+      "summary": "The frame of the sign-in and sign-up screens.",
+      "when": ["Sign-in with a product story beside it"],
+      "whenNot": ["A centred card is enough: use `PSignInLayout`"],
+      "related": ["PSignInLayout", "PAuthCard", "PAuthStory"],
+      "accessibility": [
+        "One main landmark.",
+        "On narrow screens the story is hidden on screen and still read."
+      ],
+      "keyboard": ["Not focusable itself"]
+    }
+  }
+]
