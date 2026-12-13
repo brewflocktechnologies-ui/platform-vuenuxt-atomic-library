@@ -1,0 +1,126 @@
+[
+  {
+    "layer": "atoms",
+    "name": "Glyph",
+    "description": "A line icon from the product's own set, for places where Nuxt UI's icons do not match the design.",
+    "storyArgs": [
+      { "name": "Default", "args": { "name": "chat" } },
+      { "name": "Large", "args": { "name": "people", "size": 32 } }
+    ],
+    "usage": {
+      "summary": "One of nine product icons, drawn in the current text colour.",
+      "when": ["Navigation, the top bar and sign-in fields of the product"],
+      "whenNot": ["A Lucide icon says the same thing: use `PIcon`"],
+      "related": ["PIcon"],
+      "accessibility": ["Always decorative. The control or text beside it carries the meaning."],
+      "keyboard": ["Not interactive"]
+    }
+  },
+  {
+    "layer": "atoms",
+    "name": "BrandMark",
+    "description": "The product's mark, on its own or with its name, as a sidebar lockup, a pill or a round emblem.",
+    "storyArgs": [
+      { "name": "Lockup", "args": { "mark": "B", "name": "Brewflock" } },
+      { "name": "Pill", "args": { "mark": "✦", "name": "Brewflock · AI", "variant": "pill" } },
+      { "name": "Emblem", "args": { "mark": "✦", "variant": "emblem" } }
+    ],
+    "usage": {
+      "summary": "Says which product the screen belongs to.",
+      "when": ["The head of a sidebar, the corner of a sign-in screen, the top of a sign-in card"],
+      "whenNot": ["A person or a customer is meant: use `PAvatar`"],
+      "related": ["PAvatar"],
+      "accessibility": [
+        "The letter in the mark is hidden from screen readers. The name is read as text."
+      ],
+      "keyboard": ["Not interactive"]
+    }
+  },
+  {
+    "layer": "molecules",
+    "name": "PageHeader",
+    "description": "A page's main heading with one line of explanation and the page's actions beside it.",
+    "storyArgs": [{ "name": "Default", "args": {} }],
+    "usage": {
+      "summary": "The top of a workspace page.",
+      "when": ["Every page that has its own heading"],
+      "whenNot": ["A panel inside a page needs a heading: use a plain heading in the panel"],
+      "related": ["PBreadcrumb"],
+      "accessibility": ["The title is the page's level one heading."],
+      "keyboard": ["Only the actions are focusable"]
+    }
+  },
+  {
+    "layer": "molecules",
+    "name": "StatCard",
+    "description": "One number with its label and a short note, on a card.",
+    "storyArgs": [
+      {
+        "name": "Default",
+        "args": { "label": "Resolved by AI", "value": "64%", "note": "Up 8% this week" }
+      }
+    ],
+    "usage": {
+      "summary": "A single figure worth seeing at a glance.",
+      "when": ["A row of two to four figures at the top of a page"],
+      "whenNot": ["The figures need comparing over time: use a chart or a table"],
+      "related": ["PCard"],
+      "accessibility": ["The label comes before the value in reading order."],
+      "keyboard": ["Not interactive"]
+    }
+  },
+  {
+    "layer": "molecules",
+    "name": "AgentCard",
+    "description": "An AI agent with its status, name, description, a short fact and one action.",
+    "storyArgs": [{ "name": "Default", "args": {} }],
+    "usage": {
+      "summary": "One agent in a grid of agents.",
+      "when": ["Listing AI agents as cards"],
+      "whenNot": ["Listing people: use a table with `PIdentity`"],
+      "related": ["PCard", "PStatCard"],
+      "accessibility": [
+        "The name is a level two heading. Give the action a name that says which agent it acts on."
+      ],
+      "keyboard": ["Only the action is focusable"]
+    }
+  },
+  {
+    "layer": "molecules",
+    "name": "Identity",
+    "description": "A person's avatar with their name and one line about them.",
+    "storyArgs": [
+      { "name": "Default", "args": { "name": "Ada Lovelace", "detail": "ada@example.com" } }
+    ],
+    "usage": {
+      "summary": "Who a row is about.",
+      "when": ["The first cell of a people table, or a list of people"],
+      "whenNot": ["Only the picture fits: use `PAvatar`"],
+      "related": ["PAvatar", "PPresenceIndicator"],
+      "accessibility": [
+        "The avatar is hidden from screen readers, because the name is written beside it."
+      ],
+      "keyboard": ["Not interactive"]
+    }
+  },
+  {
+    "layer": "organisms",
+    "name": "FormDialog",
+    "description": "A dialog holding a short form, with cancel and submit buttons.",
+    "storyArgs": [{ "name": "Default", "args": {} }],
+    "usage": {
+      "summary": "Asks for a few values without leaving the page.",
+      "when": ["Creating or renaming something with up to a handful of fields"],
+      "whenNot": [
+        "The form is long or needs steps: give it a page",
+        "Only a yes or no is needed: use `PModal`"
+      ],
+      "related": ["PModal", "PFormField"],
+      "accessibility": [
+        "The title and description name the dialog.",
+        "Focus moves into the dialog and returns when it closes."
+      ],
+      "keyboard": ["Enter submits", "Escape closes"]
+    }
+  }
+]

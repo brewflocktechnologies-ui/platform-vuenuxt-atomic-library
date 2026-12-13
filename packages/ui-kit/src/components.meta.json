@@ -1,5 +1,11 @@
 [
   {
+    "name": "PAgentCard",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "description": "An AI agent with its status, name, description, a short fact and one action."
+  },
+  {
     "name": "PAgentStatusMenu",
     "layer": "organism",
     "lifecycle": "beta",
@@ -49,6 +55,12 @@
     "lifecycle": "beta",
     "wraps": "UBadge",
     "description": "A badge. Same props, slots and events as Nuxt UI's UBadge."
+  },
+  {
+    "name": "PBrandMark",
+    "layer": "atom",
+    "lifecycle": "alpha",
+    "description": "The product's mark, on its own or with its name, as a sidebar lockup, a pill or a round emblem."
   },
   {
     "name": "PBreadcrumb",
@@ -152,11 +164,23 @@
     "description": "Tabs, search and removable filter chips for the conversation list."
   },
   {
+    "name": "PFormDialog",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "description": "A dialog holding a short form, with cancel and submit buttons."
+  },
+  {
     "name": "PFormField",
     "layer": "molecule",
     "lifecycle": "beta",
     "wraps": "UFormField",
     "description": "A label, hint and error around a control. Same props, slots and events as Nuxt UI's UFormField."
+  },
+  {
+    "name": "PGlyph",
+    "layer": "atom",
+    "lifecycle": "alpha",
+    "description": "A line icon from the product's own set, for places where Nuxt UI's icons do not match the design."
   },
   {
     "name": "PHandoffPacketCard",
@@ -183,6 +207,12 @@
     "lifecycle": "beta",
     "description": "An icon-only button with a required accessible name and a tooltip. Built from UButton and UTooltip.",
     "builtFrom": ["UButton", "UTooltip"]
+  },
+  {
+    "name": "PIdentity",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "description": "A person's avatar with their name and one line about them."
   },
   {
     "name": "PInboxLayout",
@@ -236,6 +266,12 @@
     "layer": "molecule",
     "lifecycle": "beta",
     "description": "Shows who has a conversation (AI, queue, you or a teammate) with a fixed colour, icon and label."
+  },
+  {
+    "name": "PPageHeader",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "description": "A page's main heading with one line of explanation and the page's actions beside it."
   },
   {
     "name": "PPopover",
@@ -314,6 +350,12 @@
     "lifecycle": "beta",
     "description": "An indeterminate loading indicator, announced to screen readers and still when motion is reduced.",
     "builtFrom": ["UIcon"]
+  },
+  {
+    "name": "PStatCard",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "description": "One number with its label and a short note, on a card."
   },
   {
     "name": "PStatusDot",

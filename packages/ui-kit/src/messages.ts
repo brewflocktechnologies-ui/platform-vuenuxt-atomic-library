@@ -64,6 +64,7 @@ export const defaultMessages = {
   'thread.newMessages': 'New messages',
   'thread.announce': '{name}: {text}',
   'action.retry': 'Try again',
+  'action.cancel': 'Cancel',
   // Composer
   'composer.mode': 'Reply mode',
   'composer.reply': 'Reply',
