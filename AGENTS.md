@@ -8,7 +8,7 @@ Guidance for AI coding agents and developers in this repository. The detailed pl
 - `packages/ui-kit`: `@brewflocktechnologies-ui/ui-kit` (Vue components with prefix `P`, wrapping Nuxt UI v4; theme composables; announcer; shortcut registry)
 - `packages/eslint-plugin`: `@brewflocktechnologies-ui/eslint-plugin-ds` (the guardrail rules)
 - `apps/storybook`: the docs site, parity stories and the browser tests
-- `apps/playground`: the inbox demo, built only from the kit
+- `apps/playground`: the component showcase (a tab each for atoms, molecules, organisms and templates), built only from the kit. Add a section for every new component. The inbox used by the packaging test is in `scripts/consumer-app/`
 - `docs/`: contributor and governance docs (`governance.md`, `release-process.md`, `quality-gates.md`, `design-workflow.md`). `api/`: the committed public API reports
 
 ## Commands

@@ -5,8 +5,8 @@
  *   node scripts/pack-consumer.mjs [--nuxt-ui <version>] [--keep]
  *
  * 1. Packs @brewflocktechnologies-ui/ui-tokens and ui-kit into tarballs (what the registry would serve).
- * 2. Copies the playground app to a temporary folder outside the workspace and installs the tarballs there
- *    with npm, so no workspace link can hide a missing file.
+ * 2. Copies the test app (the playground's configuration with the inbox in scripts/consumer-app/src) to a
+ *    temporary folder outside the workspace and installs the tarballs there with npm, so no workspace link can hide a missing file.
  * 3. Typechecks and builds it with the requested Nuxt UI version (the oldest and newest in the peer range in CI).
  * 4. Serves the build and runs the browser smoke test (apps/storybook/tests/consumer-smoke.spec.ts).
  */
@@ -58,13 +58,8 @@ const kitTgz = tarball('brewflocktechnologies-ui-ui-kit')
 const dir = mkdtempSync(join(tmpdir(), 'platform-ui-consumer-'))
 console.log(`\nConsumer app: ${dir}`)
 const playground = join(root, 'apps/playground')
-for (const item of [
-  'index.html',
-  'src',
-  'vite.config.ts',
-  'components.d.ts',
-  'auto-imports.d.ts',
-]) {
+cpSync(join(root, 'scripts/consumer-app/src'), join(dir, 'src'), { recursive: true })
+for (const item of ['index.html', 'vite.config.ts', 'components.d.ts', 'auto-imports.d.ts']) {
   if (existsSync(join(playground, item)))
     cpSync(join(playground, item), join(dir, item), { recursive: true })
 }

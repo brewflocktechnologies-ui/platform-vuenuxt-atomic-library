@@ -53,6 +53,9 @@ export default tseslint.config(
     'packages/ui-kit/src/**/*.{vue,ts}',
     'apps/storybook/{src,.storybook}/**/*.{vue,ts}',
   ]),
-  ...scope(ds.configs.app, ['apps/playground/src/**/*.{vue,ts}']),
+  ...scope(ds.configs.app, [
+    'apps/playground/src/**/*.{vue,ts}',
+    'scripts/consumer-app/src/**/*.{vue,ts}',
+  ]),
   prettier,
 )

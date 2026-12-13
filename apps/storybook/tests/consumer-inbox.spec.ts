@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { runAxe } from './axe'
 
 /**
- * The inbox built only from kit components (apps/playground/src/InboxDemo.vue), from the PACKED packages
+ * The inbox built only from kit components (scripts/consumer-app/src/InboxDemo.vue), from the PACKED packages
  * (scripts/pack-consumer.mjs sets CONSUMER_URL), driven with the keyboard alone: the "keyboard first"
  * principle. The five core tasks:
  *   1. open a conversation   2. reply   3. take over from the AI   4. add a private note   5. hand back

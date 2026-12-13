@@ -29,6 +29,7 @@ A component is ready for review when every box is true. `pnpm docs:gate` checks 
 
 - [ ] `<Name>.mdx`: when to use it, when not to, related components, accessibility, keyboard.
 - [ ] An entry in `components.meta.json` with the right lifecycle (the generator adds it).
+- [ ] A section in the showcase (`apps/playground/src/pages/`, the page for its layer).
 
 ## Release
 

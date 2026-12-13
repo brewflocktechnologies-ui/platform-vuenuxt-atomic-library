@@ -6,7 +6,7 @@ Record the date, the kit version, the browsers and the result in the release pul
 
 ## Screen readers
 
-Use the inbox demo (`pnpm dev`, `apps/playground`) and the Storybook patterns.
+Use the component showcase (`pnpm dev`, the Templates tab, `PInboxLayout` full screen) and the Storybook patterns. The five core inbox tasks run with the keyboard alone in `node scripts/pack-consumer.mjs` (the inbox in `scripts/consumer-app/`).
 
 | Combination                        | Done |
 | ---------------------------------- | ---- |
@@ -32,7 +32,7 @@ For each, check:
 - [ ] **200% zoom and reflow** at 1280 px wide: nothing is cut off, no horizontal scrolling for text.
 - [ ] **Forced colours** (Windows high contrast): every control, focus ring, badge and status is still visible.
 - [ ] **Reduced motion** (OS setting on): the typing dots and the spinner stand still, and their text still says what is happening.
-- [ ] **Keyboard only** in the inbox demo: all five core tasks, with a visible focus every time.
+- [ ] **Keyboard only**: `node scripts/pack-consumer.mjs` passes (all five core tasks, with a visible focus every time).
 - [ ] **Right to left** (toolbar Direction): the layouts mirror and nothing overlaps.
 - [ ] **Dark mode and three tenant colours**: nothing disappears. Check the waived contrast pairs against their usage rules in `docs/contrast-audit.md`.
 
