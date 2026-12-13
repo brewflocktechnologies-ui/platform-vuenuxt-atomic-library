@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Molecules/HandoffNotice/Usage" tags={['lifecycle:alpha']} />
+
+# PHandoffNotice
+
+**Lifecycle:** alpha
+
+Who is answering right now.
+
+## Usage
+
+**Use it when**
+
+- An AI is answering, or someone has just taken over
+
+**Do not use it when**
+
+- The full reason and history of a handoff are needed: use `PHandoffPacketCard`
+
+**Related:** `PHandoffPacketCard`, `PAlert`
+
+## Accessibility
+
+- Announce a change of owner with `useAnnouncer`; this line is not a live region.
+
+## Keyboard
+
+- Only the action is focusable

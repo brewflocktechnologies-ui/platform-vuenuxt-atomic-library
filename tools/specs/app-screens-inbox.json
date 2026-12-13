@@ -1,0 +1,100 @@
+[
+  {
+    "layer": "molecules",
+    "name": "ReplyBox",
+    "description": "A plain reply box for one recipient: Enter sends, Shift and Enter starts a new line.",
+    "storyArgs": [{ "name": "Default", "args": {} }],
+    "usage": {
+      "summary": "Write and send a reply.",
+      "when": ["A chat where only replies are written"],
+      "whenNot": ["Private notes, attachments or saved replies are needed: use `PComposer`"],
+      "related": ["PComposer", "PTextarea"],
+      "accessibility": ["The box is named after who the reply goes to."],
+      "keyboard": [
+        "Enter sends",
+        "Shift and Enter starts a new line",
+        "Enter while composing a word does not send"
+      ]
+    }
+  },
+  {
+    "layer": "molecules",
+    "name": "HandoffNotice",
+    "description": "A short line above the reply box saying who is handling a chat, with an optional action.",
+    "storyArgs": [{ "name": "Default", "args": {} }],
+    "usage": {
+      "summary": "Who is answering right now.",
+      "when": ["An AI is answering, or someone has just taken over"],
+      "whenNot": ["The full reason and history of a handoff are needed: use `PHandoffPacketCard`"],
+      "related": ["PHandoffPacketCard", "PAlert"],
+      "accessibility": [
+        "Announce a change of owner with `useAnnouncer`; this line is not a live region."
+      ],
+      "keyboard": ["Only the action is focusable"]
+    }
+  },
+  {
+    "layer": "organisms",
+    "name": "InboxFilters",
+    "description": "A column of inbox filters in named groups, each with a count, where one is chosen.",
+    "storyArgs": [{ "name": "Default", "args": {} }],
+    "usage": {
+      "summary": "Narrows a conversation list.",
+      "when": ["The filter column of an inbox"],
+      "whenNot": ["Tabs and search in one bar are enough: use `PFilterBar`"],
+      "related": ["PFilterBar", "PConversationQueue"],
+      "accessibility": ["Each group is named. The chosen filter is pressed."],
+      "keyboard": ["Tab moves between filters", "Enter or Space chooses one"]
+    }
+  },
+  {
+    "layer": "organisms",
+    "name": "ConversationQueue",
+    "description": "A list of conversations as links, with a count, a sort order and a search box.",
+    "storyArgs": [{ "name": "Default", "args": {} }],
+    "usage": {
+      "summary": "Picks a conversation, each with its own address.",
+      "when": ["Every conversation has a route, and the list is short enough to render in full"],
+      "whenNot": ["Thousands of rows or keyboard triage are needed: use `PConversationList`"],
+      "related": ["PConversationList", "PInboxFilters"],
+      "accessibility": [
+        "A named list of links. The open conversation is marked.",
+        "State is written, not only coloured."
+      ],
+      "keyboard": ["Tab moves between the controls and links"]
+    }
+  },
+  {
+    "layer": "organisms",
+    "name": "ConversationPanel",
+    "description": "One conversation: who it is with, its messages, a notice and the reply area.",
+    "storyArgs": [{ "name": "Default", "args": {} }],
+    "usage": {
+      "summary": "Reading and answering one conversation.",
+      "when": ["A chat with the customer on one side and your team on the other"],
+      "whenNot": [
+        "Messages must say whether an AI, an agent or a note wrote them by their look: use `PChatThread`"
+      ],
+      "related": ["PChatThread", "PReplyBox"],
+      "accessibility": [
+        "A named region. The messages can take focus and be scrolled with the keyboard.",
+        "Each message says who wrote it."
+      ],
+      "keyboard": ["Arrow keys scroll the messages"]
+    }
+  },
+  {
+    "layer": "templates",
+    "name": "ThreePaneLayout",
+    "description": "Filters, list and conversation side by side, two panes on smaller screens and one on phones.",
+    "storyArgs": [{ "name": "Default", "args": {} }],
+    "usage": {
+      "summary": "The frame of an inbox with fixed columns.",
+      "when": ["An inbox whose columns do not need resizing"],
+      "whenNot": ["People should resize the columns: use `PInboxLayout`"],
+      "related": ["PInboxLayout", "PWorkspaceLayout"],
+      "accessibility": ["The panes keep their reading order."],
+      "keyboard": ["Not focusable itself"]
+    }
+  }
+]

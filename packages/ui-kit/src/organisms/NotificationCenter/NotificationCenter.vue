@@ -108,9 +108,12 @@ const shown = computed(() => props.items.filter((n) => tab.value === 'all' || n.
             />
           </template>
         </UEmpty>
-        <p v-else-if="!shown.length" class="p-6 text-center text-[13px] text-muted">
-          {{ t(items.length ? 'notifications.no-unread' : 'notifications.caught-up') }}
-        </p>
+        <UEmpty
+          v-else-if="!shown.length"
+          variant="naked"
+          size="sm"
+          :description="t(items.length ? 'notifications.no-unread' : 'notifications.caught-up')"
+        />
         <ul v-else class="flex flex-col gap-2 overflow-y-auto p-3">
           <li
             v-for="item in shown"

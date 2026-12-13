@@ -164,6 +164,18 @@
     "description": "One row of the conversation list: contact, last message, time, owner, unread count and SLA."
   },
   {
+    "name": "PConversationPanel",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "description": "One conversation: who it is with, its messages, a notice and the reply area."
+  },
+  {
+    "name": "PConversationQueue",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "description": "A list of conversations as links, with a count, a sort order and a search box."
+  },
+  {
     "name": "PEmptyState",
     "layer": "molecule",
     "lifecycle": "beta",
@@ -201,6 +213,12 @@
     "description": "A line icon from the product's own set, for places where Nuxt UI's icons do not match the design."
   },
   {
+    "name": "PHandoffNotice",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "description": "A short line above the reply box saying who is handling a chat, with an optional action."
+  },
+  {
     "name": "PHandoffPacketCard",
     "layer": "organism",
     "lifecycle": "beta",
@@ -231,6 +249,12 @@
     "layer": "molecule",
     "lifecycle": "alpha",
     "description": "A person's avatar with their name and one line about them."
+  },
+  {
+    "name": "PInboxFilters",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "description": "A column of inbox filters in named groups, each with a count, where one is chosen."
   },
   {
     "name": "PInboxLayout",
@@ -321,6 +345,12 @@
     "layer": "molecule",
     "lifecycle": "alpha",
     "description": "A pill that says whether you are online and switches it when pressed."
+  },
+  {
+    "name": "PReplyBox",
+    "layer": "molecule",
+    "lifecycle": "alpha",
+    "description": "A plain reply box for one recipient: Enter sends, Shift and Enter starts a new line."
   },
   {
     "name": "PSearchField",
@@ -445,6 +475,12 @@
     "layer": "molecule",
     "lifecycle": "alpha",
     "description": "A button that switches between the light and dark theme and remembers the choice."
+  },
+  {
+    "name": "PThreePaneLayout",
+    "layer": "template",
+    "lifecycle": "alpha",
+    "description": "Filters, list and conversation side by side, two panes on smaller screens and one on phones."
   },
   {
     "name": "PTimestamp",
