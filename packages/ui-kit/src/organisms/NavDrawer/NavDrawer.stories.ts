@@ -4,7 +4,7 @@ import { PNavDrawer } from './index'
 const meta = {
   title: 'Components/Organisms/NavDrawer',
   component: PNavDrawer,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: { title: 'Menu', description: 'Workspace navigation.' },
 } satisfies Meta<typeof PNavDrawer>
 

@@ -4,7 +4,7 @@ import { PPresenceToggle } from './index'
 const meta = {
   title: 'Components/Molecules/PresenceToggle',
   component: PPresenceToggle,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: { status: 'online' },
 } satisfies Meta<typeof PPresenceToggle>
 

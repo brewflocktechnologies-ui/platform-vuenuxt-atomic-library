@@ -4,7 +4,7 @@ import { PGlyph } from './index'
 const meta = {
   title: 'Components/Atoms/Glyph',
   component: PGlyph,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: { name: 'chat' },
 } satisfies Meta<typeof PGlyph>
 

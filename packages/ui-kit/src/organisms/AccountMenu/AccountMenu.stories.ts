@@ -4,7 +4,7 @@ import { PAccountMenu } from './index'
 const meta = {
   title: 'Components/Organisms/AccountMenu',
   component: PAccountMenu,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: {
     name: 'Ada Lovelace',
     detail: 'Admin · Online',

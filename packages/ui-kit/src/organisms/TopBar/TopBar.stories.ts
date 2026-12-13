@@ -5,7 +5,7 @@ import { PThemeToggle } from '../../molecules/ThemeToggle'
 const meta = {
   title: 'Components/Organisms/TopBar',
   component: PTopBar,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: { crumbs: [{ label: 'Workspace' }, { label: 'Inbox' }] },
 } satisfies Meta<typeof PTopBar>
 

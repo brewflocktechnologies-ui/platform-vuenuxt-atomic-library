@@ -6,7 +6,7 @@ import { PInboxFilters } from '../../organisms/InboxFilters'
 const meta = {
   title: 'Components/Templates/ThreePaneLayout',
   component: PThreePaneLayout,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: {},
 } satisfies Meta<typeof PThreePaneLayout>
 

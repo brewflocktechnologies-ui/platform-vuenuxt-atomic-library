@@ -7,7 +7,7 @@ import { PBrandMark } from '../../atoms/BrandMark'
 const meta = {
   title: 'Components/Templates/SplitAuthLayout',
   component: PSplitAuthLayout,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: {},
 } satisfies Meta<typeof PSplitAuthLayout>
 

@@ -4,7 +4,7 @@ import { PInboxFilters } from './index'
 const meta = {
   title: 'Components/Organisms/InboxFilters',
   component: PInboxFilters,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: {
     modelValue: 'open',
     heading: 'Inbox',

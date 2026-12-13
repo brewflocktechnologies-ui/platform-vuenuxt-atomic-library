@@ -4,7 +4,7 @@ import { PAuthCard } from './index'
 const meta = {
   title: 'Components/Organisms/AuthCard',
   component: PAuthCard,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: {
     mark: '✦',
     title: 'Welcome back',

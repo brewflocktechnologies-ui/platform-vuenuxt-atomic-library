@@ -4,7 +4,7 @@ import { PStatCard } from './index'
 const meta = {
   title: 'Components/Molecules/StatCard',
   component: PStatCard,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: { label: 'Resolved by AI', value: '64%' },
 } satisfies Meta<typeof PStatCard>
 

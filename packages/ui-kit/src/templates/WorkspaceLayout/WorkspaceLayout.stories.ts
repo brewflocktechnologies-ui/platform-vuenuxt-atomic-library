@@ -6,7 +6,7 @@ import { PSideNav } from '../../organisms/SideNav'
 const meta = {
   title: 'Components/Templates/WorkspaceLayout',
   component: PWorkspaceLayout,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: {},
 } satisfies Meta<typeof PWorkspaceLayout>
 

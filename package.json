@@ -14,7 +14,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "pnpm tokens:build && pnpm --filter @brewflocktechnologies-ui/ui-kit build && pnpm -r --if-present typecheck",
-    "test": "pnpm tokens:build && pnpm -r --if-present test",
+    "test": "pnpm tokens:build && pnpm -r --if-present test && node --test scripts/api-compat.test.mjs",
     "tokens:build": "pnpm --filter @brewflocktechnologies-ui/ui-tokens build",
     "storybook": "pnpm tokens:build && pnpm --filter storybook dev",
     "dev": "pnpm --filter playground dev",

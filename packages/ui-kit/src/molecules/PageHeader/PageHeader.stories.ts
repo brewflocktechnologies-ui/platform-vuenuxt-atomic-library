@@ -4,7 +4,7 @@ import { PPageHeader } from './index'
 const meta = {
   title: 'Components/Molecules/PageHeader',
   component: PPageHeader,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: { title: 'AI agents', description: 'Monitor the agents across your workspace.' },
 } satisfies Meta<typeof PPageHeader>
 

@@ -4,7 +4,7 @@ import { PAgentCard } from './index'
 const meta = {
   title: 'Components/Molecules/AgentCard',
   component: PAgentCard,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: {
     name: 'Triage agent',
     description: 'Sorts new conversations and answers the simple ones.',

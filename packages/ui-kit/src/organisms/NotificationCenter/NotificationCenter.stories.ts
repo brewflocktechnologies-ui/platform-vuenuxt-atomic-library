@@ -4,7 +4,7 @@ import { PNotificationCenter } from './index'
 const meta = {
   title: 'Components/Organisms/NotificationCenter',
   component: PNotificationCenter,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: {
     items: [
       { id: '1', title: 'New handoff from Sarah', detail: '2m ago · Inbox', unread: true },

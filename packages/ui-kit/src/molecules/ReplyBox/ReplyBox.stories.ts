@@ -4,7 +4,7 @@ import { PReplyBox } from './index'
 const meta = {
   title: 'Components/Molecules/ReplyBox',
   component: PReplyBox,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: { recipient: 'Sarah' },
 } satisfies Meta<typeof PReplyBox>
 

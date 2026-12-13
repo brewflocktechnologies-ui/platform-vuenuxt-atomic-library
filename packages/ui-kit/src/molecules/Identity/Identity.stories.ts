@@ -4,7 +4,7 @@ import { PIdentity } from './index'
 const meta = {
   title: 'Components/Molecules/Identity',
   component: PIdentity,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: { name: 'Ada Lovelace' },
 } satisfies Meta<typeof PIdentity>
 

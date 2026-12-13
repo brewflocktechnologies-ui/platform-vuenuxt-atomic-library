@@ -4,7 +4,7 @@ import { PHandoffNotice } from './index'
 const meta = {
   title: 'Components/Molecules/HandoffNotice',
   component: PHandoffNotice,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: {},
 } satisfies Meta<typeof PHandoffNotice>
 

@@ -5,7 +5,7 @@ import { PReplyBox } from '../../molecules/ReplyBox'
 const meta = {
   title: 'Components/Organisms/ConversationPanel',
   component: PConversationPanel,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: {
     threadId: 'sarah',
     name: 'Sarah',

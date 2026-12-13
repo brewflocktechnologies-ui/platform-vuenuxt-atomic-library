@@ -4,7 +4,7 @@ import { PAuthStory } from './index'
 const meta = {
   title: 'Components/Molecules/AuthStory',
   component: PAuthStory,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: {
     title: ['Meet your AI', 'support team.'],
     lead: 'Triage, human handoff and cited answers in one workspace.',

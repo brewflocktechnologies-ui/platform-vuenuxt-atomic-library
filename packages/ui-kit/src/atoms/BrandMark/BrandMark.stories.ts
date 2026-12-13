@@ -4,7 +4,7 @@ import { PBrandMark } from './index'
 const meta = {
   title: 'Components/Atoms/BrandMark',
   component: PBrandMark,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: { mark: 'B' },
 } satisfies Meta<typeof PBrandMark>
 

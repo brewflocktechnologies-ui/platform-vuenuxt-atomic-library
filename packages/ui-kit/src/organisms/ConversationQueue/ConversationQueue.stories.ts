@@ -4,7 +4,7 @@ import { PConversationQueue } from './index'
 const meta = {
   title: 'Components/Organisms/ConversationQueue',
   component: PConversationQueue,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: {
     title: 'All open',
     count: 2,

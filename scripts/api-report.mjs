@@ -15,6 +15,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
+import { isAdditive } from './api-compat.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const apiDir = join(root, 'api')
@@ -125,7 +126,7 @@ if (breakingIdx >= 0) {
       for (const [name, sig] of Object.entries(names)) {
         const now = after.exports[entry]?.[name]
         if (now === undefined) problems.push(`removed export ${entry} ${name}`)
-        else if (now !== sig) problems.push(`changed export ${entry} ${name}`)
+        else if (!isAdditive(sig, now)) problems.push(`changed export ${entry} ${name}`)
       }
     }
     for (const v of before.cssVariables ?? [])

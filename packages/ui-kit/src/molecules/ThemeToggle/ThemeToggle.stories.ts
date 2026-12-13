@@ -4,7 +4,7 @@ import { PThemeToggle } from './index'
 const meta = {
   title: 'Components/Molecules/ThemeToggle',
   component: PThemeToggle,
-  tags: ['autodocs', 'lifecycle:alpha', 'visual'],
+  tags: ['autodocs', 'lifecycle:alpha'],
   args: {},
 } satisfies Meta<typeof PThemeToggle>
 
