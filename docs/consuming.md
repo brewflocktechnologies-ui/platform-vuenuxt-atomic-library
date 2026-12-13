@@ -71,7 +71,16 @@ import { PButton } from '@brewflocktechnologies-ui/ui-kit'
 <template><PButton color="primary">Save</PButton></template>
 ```
 
-Or let `unplugin-vue-components` import them: `Components({ resolvers: [PlatformUIResolver()] })` with `import { PlatformUIResolver } from '@brewflocktechnologies-ui/ui-kit/resolver'`.
+Or have them imported automatically. Nuxt UI already includes `unplugin-vue-components`, so give it the kit's resolver through `ui()` in `vite.config.ts`. Adding a second `Components()` plugin stops the build.
+
+```ts
+import { PlatformUIResolver } from '@brewflocktechnologies-ui/ui-kit/resolver'
+
+ui({
+  scanPackages: ['@brewflocktechnologies-ui/ui-kit'],
+  components: { resolvers: [PlatformUIResolver()] },
+})
+```
 
 Type-check with `vue-tsc`, as Nuxt UI itself requires.
 
