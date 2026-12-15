@@ -15,3 +15,7 @@ apps/storybook/storybook-static
 apps/storybook/tests/__screenshots__
 # Written by `contrast:write`; CI checks that regenerating it changes nothing.
 docs/contrast-audit.md
+# Skill references copied from upstream, kept byte-identical (see each SKILL.md "Source").
+.claude/skills/*/references
+.claude/skills/*/reference
+.claude/skills/*/LICENSE.md
