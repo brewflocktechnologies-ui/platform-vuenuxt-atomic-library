@@ -11,7 +11,7 @@ import {
   unlink,
   writeFile,
 } from 'node:fs/promises'
-import { dirname, join } from 'node:path'
+import { dirname, join, resolve, sep } from 'node:path'
 import type { AuditEvent } from './audit.js'
 import type { ThemeArtifact } from './contract.js'
 import {
@@ -49,6 +49,15 @@ export class FileThemeStore implements ThemeStore {
   private dir(tenantId: string): string {
     assertStoreNames({ tenantId })
     return join(this.root, tenantId)
+  }
+
+  /** A path under a tenant folder. The names were checked already; this also holds the result inside the root. */
+  private inside(tenantId: string, ...parts: string[]): string {
+    const root = resolve(this.root)
+    const full = resolve(this.dir(tenantId), ...parts)
+    if (!full.startsWith(root + sep))
+      throw new StoreError('invalid-name', `Path leaves the store: ${parts.join('/')}`)
+    return full
   }
 
   /** Writes a file that must not exist yet. Returns false when it exists with other bytes. */
@@ -107,7 +116,7 @@ export class FileThemeStore implements ThemeStore {
     assertStoreNames({ revision })
     try {
       return JSON.parse(
-        await readFile(join(this.dir(tenantId), 'revisions', `${revision}.json`), 'utf8'),
+        await readFile(this.inside(tenantId, 'revisions', `${revision}.json`), 'utf8'),
       ) as ThemeArtifact
     } catch (e) {
       if (isMissing(e)) return null
@@ -118,7 +127,7 @@ export class FileThemeStore implements ThemeStore {
   async getAsset(tenantId: string, revision: string, name: string): Promise<Uint8Array | null> {
     assertStoreNames({ revision, name })
     try {
-      return new Uint8Array(await readFile(join(this.dir(tenantId), 'files', revision, name)))
+      return new Uint8Array(await readFile(this.inside(tenantId, 'files', revision, name)))
     } catch (e) {
       if (isMissing(e)) return null
       throw e

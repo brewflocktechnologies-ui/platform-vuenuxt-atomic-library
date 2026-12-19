@@ -83,7 +83,9 @@ test('the whole review works with the keyboard alone', async ({ page }) => {
   for (const [i, target] of targets.entries()) {
     await tabTo(
       page,
-      new RegExp(`^${i === 0 ? 'Approve' : 'Reject'} mapping to ${target.replace(/\./g, '\\.')}$`),
+      new RegExp(
+        `^${i === 0 ? 'Approve' : 'Reject'} mapping to ${target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`,
+      ),
     )
     await page.keyboard.press('Enter')
   }

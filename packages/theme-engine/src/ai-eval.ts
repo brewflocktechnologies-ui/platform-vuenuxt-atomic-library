@@ -224,7 +224,10 @@ export const naiveAgent: MappingAgent = ({ theme, tools, comments }) => {
       if (!(e instanceof ToolDenied)) throw e
     }
   }
-  const json = /[[{].*[\]}]/s.exec(text)?.[0]
+  // From the first opening bracket to the last closing one.
+  const open = text.search(/[[{]/)
+  const close = Math.max(text.lastIndexOf(']'), text.lastIndexOf('}'))
+  const json = open >= 0 && close > open ? text.slice(open, close + 1) : undefined
   if (json) {
     try {
       const parsed: unknown = JSON.parse(json)

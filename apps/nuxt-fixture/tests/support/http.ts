@@ -15,6 +15,8 @@ export function get(
   path: string,
   headers: Record<string, string> = {},
 ): Promise<Reply> {
+  // Only an absolute path on the local test server. Nothing in it can add a header line or change the host.
+  if (!/^\/[^\s\\]*$/.test(path)) throw new Error(`Not a plain path: ${path}`)
   return new Promise((resolve, reject) => {
     const req = http.request(
       {

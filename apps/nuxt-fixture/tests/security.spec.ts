@@ -52,7 +52,7 @@ test('the policy header carries a fresh nonce on every response, and the same no
     expect(nonce).toMatch(/^[A-Za-z0-9+/=_-]{16,}$/)
     seen.add(nonce!)
     // Every inline script and style in the page uses it.
-    const tags = [...r.body.matchAll(/<(script|style)\b([^>]*)>/g)].filter(
+    const tags = [...r.body.matchAll(/<(script|style)\b([^>]*)>/gi)].filter(
       (m) => !/\bsrc=/.test(m[2]!) && !/type="application\/json"/.test(m[2]!),
     )
     expect(tags.length).toBeGreaterThan(0)

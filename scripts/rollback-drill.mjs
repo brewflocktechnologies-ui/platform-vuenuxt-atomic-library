@@ -266,7 +266,10 @@ export async function runDrill({ say = () => {} } = {}) {
 
 export function render(result, date) {
   const rows = result.steps
-    .map((s) => `| ${s.label} | \`${s.command.replace(/\|/g, '\\|')}\` | ${s.code} | ${s.ms} ms |`)
+    .map(
+      (s) =>
+        `| ${s.label} | \`${s.command.replace(/\\/g, '\\\\').replace(/\|/g, '\\|')}\` | ${s.code} | ${s.ms} ms |`,
+    )
     .join('\n')
   const audit = result.audit
     .split('\n')

@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import http from 'node:http'
 import https from 'node:https'
 import { join, relative, sep } from 'node:path'
@@ -20,11 +20,15 @@ const TEXT = /\.(json|svg)$/i
 export function readPackageDir(dir: string): PackageFiles {
   const files: PackageFiles = {}
   const walk = (folder: string) => {
-    for (const entry of readdirSync(folder).sort()) {
-      const full = join(folder, entry)
-      if (statSync(full).isDirectory()) walk(full)
-      else
-        files[relative(dir, full).split(sep).join('/')] = TEXT.test(entry)
+    const entries = readdirSync(folder, { withFileTypes: true }).sort((a, b) =>
+      a.name < b.name ? -1 : a.name > b.name ? 1 : 0,
+    )
+    for (const entry of entries) {
+      const full = join(folder, entry.name)
+      if (entry.isDirectory()) walk(full)
+      // A link could lead out of the package folder, so only plain files are read.
+      else if (entry.isFile())
+        files[relative(dir, full).split(sep).join('/')] = TEXT.test(entry.name)
           ? readFileSync(full, 'utf8')
           : new Uint8Array(readFileSync(full))
     }

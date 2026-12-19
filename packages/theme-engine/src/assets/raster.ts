@@ -14,8 +14,29 @@ export function sniffImage(bytes: Uint8Array): ImageKind | undefined {
     .decode(bytes.subarray(0, 1024))
     .replace(/^\uFEFF/, '')
     .trimStart()
-  if (/^(<\?xml[^>]*\?>\s*)?(<!--[\s\S]*?-->\s*)*<svg[\s>/]/i.test(head)) return 'image/svg+xml'
+  if (startsAsSvg(head)) return 'image/svg+xml'
   return undefined
+}
+
+/** An optional XML declaration and comments, then `<svg`. A scan, not a pattern, so no input can make it slow. */
+function startsAsSvg(text: string): boolean {
+  let i = 0
+  const skipSpace = () => {
+    while (i < text.length && /\s/.test(text[i]!)) i++
+  }
+  if (text.slice(0, 5).toLowerCase() === '<?xml') {
+    const end = text.indexOf('?>', 5)
+    if (end < 0) return false
+    i = end + 2
+    skipSpace()
+  }
+  while (text.startsWith('<!--', i)) {
+    const end = text.indexOf('-->', i + 4)
+    if (end < 0) return false
+    i = end + 3
+    skipSpace()
+  }
+  return /^<svg[\s>/]/i.test(text.slice(i, i + 5))
 }
 
 /** The type a file name says it is. Used only to compare with what the bytes say. */

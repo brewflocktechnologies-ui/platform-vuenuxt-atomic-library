@@ -3,7 +3,7 @@ import type { ThemeArtifact } from './contract.js'
 import { overridesFor, type ValidationResult } from './validate.js'
 import type { Problem } from './types.js'
 
-const cell = (s: string) => s.replace(/\|/g, '\\|')
+const cell = (s: string) => s.replace(/\\/g, '\\\\').replace(/\|/g, '\\|')
 
 const list = (title: string, items: string[]): string =>
   `## ${title}\n\n${items.length ? items.map((i) => `- ${i}`).join('\n') : 'None.'}\n`

@@ -368,6 +368,20 @@ describe('patches', () => {
     expect(under).toMatchObject({ ok: false })
   })
 
+  it('refuses a path that would write to the prototype', () => {
+    for (const path of [
+      '__proto__.polluted',
+      'color.__proto__.polluted',
+      'constructor.prototype.x',
+    ]) {
+      const r = applyPatch(tailwind.files, {
+        ops: [{ op: 'token', path, type: 'color', value: '#fff' }],
+      })
+      expect(r).toMatchObject({ ok: false })
+    }
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined()
+  })
+
   it('adds the token file to the manifest when the manifest names none', () => {
     const manifest = JSON.stringify({
       schema: 'theme-package/1',

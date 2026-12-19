@@ -125,7 +125,7 @@ export function render(result) {
   const rows = result.stages
     .map(
       (s) =>
-        `| ${s.stage} | ${s.who} | \`${s.command.replace(/\|/g, '\\|')}\` | ${s.code} | ${s.ms} ms |`,
+        `| ${s.stage} | ${s.who} | \`${s.command.replace(/\\/g, '\\\\').replace(/\|/g, '\\|')}\` | ${s.code} | ${s.ms} ms |`,
     )
     .join('\n')
   const total = result.stages.reduce((n, s) => n + s.ms, 0)

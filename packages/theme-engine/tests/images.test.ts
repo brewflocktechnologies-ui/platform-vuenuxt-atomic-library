@@ -109,6 +109,15 @@ describe('sniffing', () => {
       sniffImage(text('<?xml version="1.0"?>\n<svg xmlns="http://www.w3.org/2000/svg"/>')),
     ).toBe('image/svg+xml')
     expect(sniffImage(text('﻿<!-- c --><svg/>'))).toBe('image/svg+xml')
+    expect(sniffImage(text('<?XML version="1.0"?><!-- a --> <!-- b -->\n<svg/>'))).toBe(
+      'image/svg+xml',
+    )
+    expect(sniffImage(text('<!-- never closed <svg/>'))).toBeUndefined()
+    expect(sniffImage(text('<?xml version="1.0"<svg/>'))).toBeUndefined()
+    // Many comments, none of them closed in time, must not make it slow.
+    const started = Date.now()
+    expect(sniffImage(text(`<!--${'-->'.repeat(400)}`))).toBeUndefined()
+    expect(Date.now() - started).toBeLessThan(200)
     expect(sniffImage(text('<html><svg/></html>'))).toBeUndefined()
     expect(sniffImage(text('MZ executable'))).toBeUndefined()
     expect(declaredType('a/logo.PNG')).toBe('image/png')

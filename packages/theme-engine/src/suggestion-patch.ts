@@ -42,6 +42,9 @@ export function buildPatch(suggestions: readonly CheckedSuggestion[]): Patch {
 
 export type ApplyResult = { ok: true; files: PackageFiles } | { ok: false; reason: string }
 
+/** A path that names one of these would reach `Object.prototype` instead of a token. */
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
+
 const isObject = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v)
 
@@ -77,9 +80,11 @@ export function applyPatch(files: PackageFiles, patch: Patch): ApplyResult {
     else if (op.op === 'density') manifest.density = op.value as ThemeManifest['density']
     else {
       const parts = op.path.split('.')
+      if (parts.some((part) => FORBIDDEN_KEYS.has(part)))
+        return { ok: false, reason: `${op.path} is not a token path` }
       let node = tokens
       for (const part of parts.slice(0, -1)) {
-        const next = node[part]
+        const next = Object.hasOwn(node, part) ? node[part] : undefined
         if (next === undefined) node = node[part] = {}
         else if (isObject(next) && !('$value' in next)) node = next
         else return { ok: false, reason: `${op.path} sits below a token, so it cannot be written` }

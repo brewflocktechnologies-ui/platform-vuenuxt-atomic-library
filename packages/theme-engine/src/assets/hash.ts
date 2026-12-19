@@ -22,7 +22,9 @@ const SEGMENT = /^[A-Za-z0-9][A-Za-z0-9._-]*$/
 
 /** `<base>/<tenantId>/<revision>/<stored name>`. Throws when a part could change the meaning of the URL. */
 export function assetUrl(base: string, tenantId: string, revision: string, stored: string): string {
-  const trimmed = base.replace(/\/+$/, '')
+  let end = base.length
+  while (end > 0 && base[end - 1] === '/') end--
+  const trimmed = base.slice(0, end)
   if (!BASE.test(trimmed) || trimmed.includes('..'))
     throw new Error(`Unsafe asset base URL: ${base}`)
   for (const part of [tenantId, revision, stored])

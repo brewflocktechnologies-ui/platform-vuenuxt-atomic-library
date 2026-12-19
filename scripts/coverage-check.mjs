@@ -56,7 +56,9 @@ for (const [pkg, floor] of Object.entries(baseline.packages)) {
       problems.push(`${pkg}: ${key} threshold is ${set}, below the baseline ${floor[key]}`)
   }
   for (const [folder, f] of Object.entries(baseline.folders?.[pkg] ?? {})) {
-    const m = new RegExp(`'${folder.replace(/[*/]/g, '\\$&')}':\\s*\\{([^}]*)\\}`).exec(block)
+    const m = new RegExp(
+      `'${folder.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}':\\s*\\{([^}]*)\\}`,
+    ).exec(block)
     if (!m) {
       problems.push(`${pkg}: no threshold for ${folder}`)
       continue
