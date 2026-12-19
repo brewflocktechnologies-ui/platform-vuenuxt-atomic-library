@@ -20,6 +20,11 @@
     "job": "browser-checks",
     "contains": "playwright"
   },
+  {
+    "gate": "Tenant matrix: button, badge, text field and card in every tenant and mode",
+    "job": "browser-checks",
+    "contains": "tenant-matrix"
+  },
   { "gate": "Tenant palettes meet contrast", "job": "contrast", "contains": "contrast" },
   {
     "gate": "Contrast measured in the rendered page",

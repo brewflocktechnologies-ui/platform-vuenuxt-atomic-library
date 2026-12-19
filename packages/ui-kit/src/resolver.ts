@@ -79,6 +79,7 @@ export const componentNames = [
   'PSwitch',
   'PTable',
   'PTabs',
+  'PTextField',
   'PTextarea',
   'PThemeProvider',
   'PThemeToggle',

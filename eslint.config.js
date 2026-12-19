@@ -19,6 +19,7 @@ export default tseslint.config(
       // The fixture app's build output and the files its tests make.
       'apps/nuxt-fixture/{.nuxt,.output,.data,themes-data,test-results}/**',
       'packages/tokens/src/generated/**',
+      'apps/storybook/src/generated/**',
       '**/auto-imports.d.ts',
       '**/components.d.ts',
       'packages/eslint-plugin/tests/fixtures/**',

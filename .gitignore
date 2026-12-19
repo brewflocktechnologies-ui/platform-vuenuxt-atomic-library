@@ -25,3 +25,6 @@ apps/nuxt-fixture/.data
 apps/nuxt-fixture/themes-data
 apps/nuxt-fixture/test-results
 apps/nuxt-fixture/*.log
+
+# Compiled demo tenants for the Storybook toolbar.
+apps/storybook/src/generated

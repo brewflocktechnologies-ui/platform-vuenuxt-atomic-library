@@ -4,10 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "storybook dev -p 6006 --disable-telemetry",
-    "build": "storybook build -o storybook-static --quiet --disable-telemetry",
+    "tenants": "pnpm --filter @brewflocktechnologies-ui/theme-engine build && node scripts/make-tenants.mjs",
+    "dev": "pnpm tenants && storybook dev -p 6006 --disable-telemetry",
+    "build": "pnpm tenants && storybook build -o storybook-static --quiet --disable-telemetry",
     "serve:static": "http-server storybook-static -p 6007 -s -c-1",
-    "typecheck": "vue-tsc --noEmit",
+    "typecheck": "pnpm tenants && vue-tsc --noEmit",
     "test:parity": "playwright test tests/parity.spec.ts",
     "test:a11y": "playwright test tests/a11y.spec.ts",
     "test:visual": "playwright test tests/visual.spec.ts",
@@ -16,6 +17,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@brewflocktechnologies-ui/theme-engine": "workspace:*",
     "@brewflocktechnologies-ui/ui-kit": "workspace:*",
     "@brewflocktechnologies-ui/ui-tokens": "workspace:*",
     "@iconify-json/lucide": "^1.2.165",

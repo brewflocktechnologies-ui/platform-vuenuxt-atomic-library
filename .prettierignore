@@ -25,3 +25,4 @@ apps/nuxt-fixture/.output
 apps/nuxt-fixture/.data
 apps/nuxt-fixture/themes-data
 apps/nuxt-fixture/test-results
+apps/storybook/src/generated

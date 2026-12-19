@@ -17,6 +17,7 @@ import {
   PPresenceIndicator,
   PSearchField,
   PSlaTimer,
+  PTextField,
   PTypingIndicator,
   type ConnectionState,
   PBreadcrumb,
@@ -36,6 +37,7 @@ import {
 import ShowcaseSection from '../components/ShowcaseSection.vue'
 import { ago, canned, conversations, messages, soon } from '../data'
 
+const displayName = ref('')
 const connections: ConnectionState[] = ['live', 'reconnecting', 'offline']
 const connection = ref<ConnectionState>('reconnecting')
 const search = ref('')
@@ -189,6 +191,20 @@ const quickReply = ref('')
       <PFormField label="Email" error="Enter a full email address." required>
         <PInput v-model="email" type="email" class="w-full" />
       </PFormField>
+    </div>
+  </ShowcaseSection>
+
+  <ShowcaseSection name="PTextField">
+    <div class="flex max-w-sm flex-col gap-3">
+      <PTextField v-model="displayName" label="Display name" hint="As the customer sees it." />
+      <PTextField
+        v-model="email"
+        label="Email"
+        type="email"
+        required
+        error="Enter a full email address."
+      />
+      <PTextField label="Workspace" model-value="northstar" disabled />
     </div>
   </ShowcaseSection>
 

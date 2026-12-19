@@ -1,0 +1,50 @@
+name: Tenants nightly
+
+# Every story, for each demo tenant, in both modes: accessibility and contrast. Too slow for each pull request.
+# A failure opens an issue and does not block pull requests, until the backlog is cleared.
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+  issues: write
+
+env:
+  GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  tenants-all-stories:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm tokens:build
+      - run: pnpm --filter storybook build
+      - run: pnpm --filter storybook exec playwright test tests/tenants-all-stories.spec.ts
+        env:
+          TENANT_NIGHTLY: '1'
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: tenants-nightly-report
+          path: |
+            apps/storybook/playwright-report
+            apps/storybook/test-results
+      - name: Open an issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "Tenants nightly: accessibility or contrast failed in a demo tenant" \
+            --body "The nightly run over every story and the three demo tenants failed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

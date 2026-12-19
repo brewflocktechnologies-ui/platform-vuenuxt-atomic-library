@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Molecules/TextField/Usage" tags={['lifecycle:alpha']} />
+
+# PTextField
+
+**Lifecycle:** alpha · **Built from:** Nuxt UI `UFormField` and `UInput`
+
+A single-line text field with its label, hint and error message in one piece. It is the field to reach for first in a form.
+
+## Usage
+
+**Use it when**
+
+- A form needs a line of text, an email address, a password or a number, with a visible label
+- You want a hint and an error message connected to the field for screen readers
+
+**Do not use it when**
+
+- You need several lines of text: use `PTextarea` inside `PFormField`
+- You need a choice from a list: use `PSelect` inside `PFormField`
+- It is the search box of a page: use `PSearchField`, which has its own label and shortcut
+
+**Related:** `PFormField`, `PInput`, `PTextarea`, `PSelect`, `PSearchField`
+
+## Props
+
+`label` (required), `modelValue`, `hint`, `error`, `placeholder`, `type`, `name`, `autocomplete`, `required`, `disabled` and `size`.
+
+There is no `intent` prop. The kit passes Nuxt UI's own `size` (and `color` and `variant` on the components that have them) instead of inventing a second vocabulary. An error is set with `error`, which is a message, so a field can never look invalid without saying why.
+
+## Accessibility
+
+- The label is always visible and linked to the field (`for` and `id`). There is no placeholder-only field.
+- The hint and the error are linked with `aria-describedby`. The field has `aria-invalid="true"` when `error` is set. The error is text, not only a red outline.
+- `required` sets the `required` attribute and shows an asterisk in the label.
+- The tenant's colours apply to the focus ring and the border. The error colour is the same in every tenant.
+
+## Keyboard
+
+- Tab moves to the field. Shift and Tab move back.
+- Type to enter text. Nothing else is bound.

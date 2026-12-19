@@ -38,6 +38,14 @@ It prints each token whose value differs, and each token that exists on only one
 5. The design lead approves the visual baselines.
 6. Promote through `beta` and `stable` (`docs/governance.md`).
 
+## Reviewing a tenant in Storybook
+
+The **Tenant** menu in the Storybook toolbar lists the demo tenants (`baseline`, `northstar`, `trailhead`, `bloom`). Each is a real package from `packages/theme-engine/fixtures`, compiled by the engine when Storybook starts (`pnpm --filter storybook tenants`), and applied the way an app applies it in document mode. The menu shows each tenant's revision and how many tokens were mapped and how many warnings the engine gave, so a reviewer knows exactly what is rendered. `baseline` applies nothing and is plain Nuxt UI.
+
+The old **Seed** menu (`tenantSeed`) still works when no tenant is chosen, and is deprecated. It goes when the deprecated seed functions go.
+
+Each of the four components the PRD names (`PButton`, `PBadge`, `PTextField`, `PCard`) has a **Tenant matrix** story with every state in one frame. Only these four are tagged `visual`: 4 stories x 4 tenants x 2 modes = 32 baseline images, made by the `update-visual` workflow in the pinned container and approved by the design lead before they are merged. `pnpm docs:gate` checks the four stories exist and that nothing else is tagged `visual`.
+
 ## If Penpot is chosen
 
 Plan a manual rebuild of the Nuxt UI look in Penpot, and a converter from the DTCG output to Penpot's token format (the Tokens Studio multi-set file is not Penpot's format). Estimate it separately.
