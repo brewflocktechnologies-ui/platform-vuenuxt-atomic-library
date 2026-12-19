@@ -52,6 +52,16 @@ describe('the demo tenants', () => {
     })
   }
 
+  it('gives the same artefact and revision for the same input, every time', () => {
+    for (const name of goodTenants) {
+      const first = ok(loadFixture(name)).artifact
+      const second = ok(loadFixture(name)).artifact
+      expect(JSON.stringify(second), name).toBe(JSON.stringify(first))
+      expect(second.revision, name).toBe(first.revision)
+      expect(compileToCss(second), name).toBe(compileToCss(first))
+    }
+  })
+
   it('baseline changes nothing, so the Nuxt UI default applies', () => {
     const { artifact } = ok(loadFixture('baseline'))
     expect(artifact.vars).toEqual({ shared: {}, light: {}, dark: {} })
