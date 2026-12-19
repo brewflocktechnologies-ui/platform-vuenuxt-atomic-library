@@ -15,3 +15,5 @@ apps/storybook/storybook-static
 apps/storybook/tests/__screenshots__
 # Written by `contrast:write`; CI checks that regenerating it changes nothing.
 docs/contrast-audit.md
+# Deliberately broken test inputs (one has invalid JSON on purpose).
+packages/theme-engine/fixtures/broken

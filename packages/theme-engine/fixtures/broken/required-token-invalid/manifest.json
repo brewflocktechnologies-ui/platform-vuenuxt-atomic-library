@@ -1,0 +1,9 @@
+{
+  "schema": "theme-package/1",
+  "tenantId": "required-token-invalid",
+  "name": "Broken: required-token-invalid",
+  "dtcg": "2025.10",
+  "tokens": {
+    "base": "tokens/base.tokens.json"
+  }
+}

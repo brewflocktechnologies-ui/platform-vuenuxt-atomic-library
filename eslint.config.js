@@ -40,6 +40,7 @@ export default tseslint.config(
   {
     files: [
       'packages/eslint-plugin/**/*.js',
+      'packages/*/bin/*.js',
       'packages/tokens/**/*.ts',
       '**/*.config.{js,ts}',
       'scripts/**',
@@ -53,6 +54,17 @@ export default tseslint.config(
     'packages/ui-kit/src/**/*.{vue,ts}',
     'apps/storybook/{src,.storybook}/**/*.{vue,ts}',
   ]),
+  // Known shared module state, to be removed in Plan 2, Step 04 (scoped runtime). Each one is shared by every
+  // request on a server: useDensity and useTenantTheme hold per-tenant values, and useNow starts a timer per render.
+  // Do not add files here. Remove these three, then delete this block.
+  {
+    files: [
+      'packages/ui-kit/src/composables/useNow.ts',
+      'packages/ui-kit/src/theme/useDensity.ts',
+      'packages/ui-kit/src/theme/useTenantTheme.ts',
+    ],
+    rules: { 'ds/no-module-reactive-state': 'off' },
+  },
   ...scope(ds.configs.app, [
     'apps/playground/src/**/*.{vue,ts}',
     'scripts/consumer-app/src/**/*.{vue,ts}',

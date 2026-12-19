@@ -38,6 +38,18 @@ const packages = [
     entries: { '.': 'dist/index.d.ts', './theme': 'dist/theme/index.d.ts' },
     tokens: true,
   },
+  {
+    name: '@brewflocktechnologies-ui/theme-engine',
+    file: 'theme-engine.api.json',
+    dir: join(root, 'packages/theme-engine'),
+    entries: { '.': 'dist/index.d.ts', './assets': 'dist/assets/index.d.ts' },
+  },
+  {
+    name: '@brewflocktechnologies-ui/nuxt-theme',
+    file: 'nuxt-theme.api.json',
+    dir: join(root, 'packages/nuxt-theme'),
+    entries: { '.': 'dist/module.d.ts' },
+  },
 ]
 
 function exportsOf(dir, entries) {

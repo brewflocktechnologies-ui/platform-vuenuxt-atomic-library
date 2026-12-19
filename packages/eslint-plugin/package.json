@@ -17,19 +17,21 @@
   },
   "scripts": {
     "test": "vitest run",
-    "typecheck": "echo \"plain JavaScript, no typecheck\""
+    "typecheck": "echo \"plain JavaScript, no typecheck\"",
+    "test:coverage": "vitest run --coverage"
   },
   "peerDependencies": {
+    "@brewflocktechnologies-ui/ui-tokens": "^0.1.0",
     "eslint": "^9.0.0",
-    "vue-eslint-parser": "^10.0.0",
-    "@brewflocktechnologies-ui/ui-tokens": "^0.1.0"
+    "vue-eslint-parser": "^10.0.0"
   },
   "devDependencies": {
+    "@brewflocktechnologies-ui/ui-tokens": "workspace:*",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "^9.0.0",
     "typescript-eslint": "^8.0.0",
     "vitest": "^5.1.2",
-    "vue-eslint-parser": "^10.0.0",
-    "@brewflocktechnologies-ui/ui-tokens": "workspace:*"
+    "vue-eslint-parser": "^10.0.0"
   },
   "dependencies": {
     "@typescript-eslint/parser": "^8.75.0"

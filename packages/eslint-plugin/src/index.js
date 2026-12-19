@@ -8,7 +8,9 @@ import noHardcodedColor from './rules/no-hardcoded-color.js'
 import noImitationHtml from './rules/no-imitation-html.js'
 import noPaletteClasses from './rules/no-palette-classes.js'
 import noRawNuxtUiImport from './rules/no-raw-nuxt-ui-import.js'
+import noModuleReactiveState from './rules/no-module-reactive-state.js'
 import noThemeOverride from './rules/no-theme-override.js'
+import noUtheme from './rules/no-utheme.js'
 import noUiProp from './rules/no-ui-prop.js'
 import tokenUsage from './rules/token-usage.js'
 
@@ -19,10 +21,12 @@ const rules = {
   'no-arbitrary-style': noArbitraryStyle,
   'no-hardcoded-color': noHardcodedColor,
   'no-imitation-html': noImitationHtml,
+  'no-module-reactive-state': noModuleReactiveState,
   'no-palette-classes': noPaletteClasses,
   'no-raw-nuxt-ui-import': noRawNuxtUiImport,
   'no-theme-override': noThemeOverride,
   'no-ui-prop': noUiProp,
+  'no-utheme': noUtheme,
   'token-usage': tokenUsage,
 }
 
@@ -53,6 +57,7 @@ const shared = {
   'ds/no-hardcoded-color': 'error',
   'ds/no-arbitrary-style': 'error',
   'ds/no-imitation-html': 'warn',
+  'ds/no-utheme': 'error',
   'ds/exception-format': 'error',
 }
 
@@ -63,7 +68,12 @@ plugin.configs.kit = [
     files,
     plugins: { ds: plugin },
     languageOptions,
-    rules: { ...shared, 'ds/token-usage': 'error', 'ds/atomic-boundaries': 'error' },
+    rules: {
+      ...shared,
+      'ds/token-usage': 'error',
+      'ds/atomic-boundaries': 'error',
+      'ds/no-module-reactive-state': 'error',
+    },
   },
 ]
 

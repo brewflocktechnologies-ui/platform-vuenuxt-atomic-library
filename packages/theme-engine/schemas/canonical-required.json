@@ -1,0 +1,22 @@
+{
+  "version": "1",
+  "description": "Canonical paths a theme must settle. Each is mapped from the tenant, defaulted from the Nuxt UI baseline, or an error. Stage A is the first release; stage B is built and tested but off by policy.",
+  "paths": [
+    { "path": "color.action.primary", "kind": "scale", "stage": "a" },
+    { "path": "shape.radius.md", "kind": "dimension", "stage": "a" },
+    { "path": "typography.family.sans", "kind": "fontFamily", "stage": "a" },
+    { "path": "typography.family.mono", "kind": "fontFamily", "stage": "a" },
+    { "path": "density.default", "kind": "enum", "stage": "a" },
+    { "path": "color.action.secondary", "kind": "scale", "stage": "b" },
+    { "path": "color.neutral", "kind": "scale", "stage": "b" },
+    { "path": "color.text.default", "kind": "color", "stage": "b" },
+    { "path": "color.text.muted", "kind": "color", "stage": "b" },
+    { "path": "color.surface.default", "kind": "color", "stage": "b" },
+    { "path": "color.surface.elevated", "kind": "color", "stage": "b" },
+    { "path": "color.border.default", "kind": "color", "stage": "b" },
+    { "path": "color.feedback.success", "kind": "scale", "stage": "b" },
+    { "path": "color.feedback.warning", "kind": "scale", "stage": "b" },
+    { "path": "color.feedback.error", "kind": "scale", "stage": "b" },
+    { "path": "color.feedback.info", "kind": "scale", "stage": "b" }
+  ]
+}

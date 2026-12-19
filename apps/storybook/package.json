@@ -19,7 +19,7 @@
     "@brewflocktechnologies-ui/ui-kit": "workspace:*",
     "@brewflocktechnologies-ui/ui-tokens": "workspace:*",
     "@iconify-json/lucide": "^1.2.165",
-    "@nuxt/ui": "^4.13.2",
+    "@nuxt/ui": "^4.13.3",
     "@playwright/test": "^1.66.0",
     "@storybook/addon-a11y": "^10.6.10",
     "@storybook/addon-docs": "^10.6.10",

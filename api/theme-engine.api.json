@@ -1,0 +1,31 @@
+{
+  "package": "@brewflocktechnologies-ui/theme-engine",
+  "exports": {
+    ".": {
+      "ArtifactAsset": "type ArtifactAsset",
+      "ASSET_LIMITS": "{ readonly archive: { readonly maxCompressedBytes: number; readonly maxExpandedBytes: number; /** Expanded size divided by compressed size. A zip bomb is far above this. */ readonly maxRatio: 20; readonly maxFiles: 200; readonly maxPathDepth: 6; }; readonly logo: { readonly formats: readonly [\"image/svg+xml\", \"image/png\", \"image/webp\"]; readonly maxBytes: number; }; readonly favicon: { readonly formats: readonly [\"image/svg+xml\", \"image/png\", \"image/x-icon\", \"image/vnd.microsoft.icon\"]; readonly maxBytes: number; }; readonly svg: { readonly maxNodes: 2000; }; readonly font: { readonly formats: readonly [\"font/woff2\"]; readonly maxBytesPerFile: number; readonly maxFiles: 6; readonly maxWeights: 4; }; readonly icons: { readonly maxLocalIconBytes: number; }; }",
+      "cacheIdentity": "(artifact: Pick<ThemeArtifact, \"tenantId\" | \"revision\">, mode: \"light\" | \"dark\", assetVersion: string) => string",
+      "CONTRACT": "{ /** `schema` value of a tenant's manifest.json. */ readonly package: \"theme-package/1\"; /** `schema` value of a compiled artefact. */ readonly artifact: \"theme-artifact/1\"; /** Version of the canonical model (the paths in schemas/canonical-required.json). */ readonly canonical: \"1\"; /** The only token format accepted. A Community Group format, not a W3C Recommendation. */ readonly dtcg: \"2025.10\"; }",
+      "DENSITIES": "readonly [\"comfortable\", \"compact\"]",
+      "Density": "type \"comfortable\" | \"compact\"",
+      "ERROR_CODES": "readonly [\"manifest-invalid\", \"file-missing\", \"file-too-large\", \"json-invalid\", \"dtcg-version-unsupported\", \"token-type-unknown\", \"token-value-invalid\", \"alias-missing\", \"alias-cycle\", \"required-token-invalid\", \"policy-stage\", \"radius-out-of-range\", \"target-size\", \"contrast-too-low\", \"palette-not-monotonic\", \"palette-out-of-gamut\", \"hue-too-close\", \"archive-too-large\", \"archive-unsafe-path\", \"archive-ratio\", \"svg-forbidden\", \"image-type-mismatch\", \"font-not-woff2\", \"font-family-not-approved\", \"font-licence-missing\", \"icon-collection-unknown\", \"icon-slot-unknown\"]",
+      "ErrorCode": "type \"manifest-invalid\" | \"file-missing\" | \"file-too-large\" | \"json-invalid\" | \"dtcg-version-unsupported\" | \"token-type-unknown\" | \"token-value-invalid\" | \"alias-missing\" | \"alias-cycle\" | \"required-token-invalid\" | \"policy-stage\" | \"radius-out-of-range\" | \"target-size\" | \"contrast-too-low\" | \"palette-not-monotonic\" | \"palette-out-of-gamut\" | \"hue-too-close\" | \"archive-too-large\" | \"archive-unsafe-path\" | \"archive-ratio\" | \"svg-forbidden\" | \"image-type-mismatch\" | \"font-not-woff2\" | \"font-family-not-approved\" | \"font-licence-missing\" | \"icon-collection-unknown\" | \"icon-slot-unknown\"",
+      "FontLicence": "type FontLicence",
+      "isErrorCode": "(value: string) => value is \"manifest-invalid\" | \"file-missing\" | \"file-too-large\" | \"json-invalid\" | \"dtcg-version-unsupported\" | \"token-type-unknown\" | \"token-value-invalid\" | \"alias-missing\" | \"alias-cycle\" | \"required-token-invalid\" | \"policy-stage\" | \"radius-out-of-range\" | \"target-size\" | \"contrast-too-low\" | \"palette-not-monotonic\" | \"palette-out-of-gamut\" | \"hue-too-close\" | \"archive-too-large\" | \"archive-unsafe-path\" | \"archive-ratio\" | \"svg-forbidden\" | \"image-type-mismatch\" | \"font-not-woff2\" | \"font-family-not-approved\" | \"font-licence-missing\" | \"icon-collection-unknown\" | \"icon-slot-unknown\"",
+      "LIFECYCLE": "readonly [\"draft\", \"parsed\", \"mapped\", \"policy-checked\", \"previewed\", \"approved\", \"published\", \"monitored\", \"deprecated\"]",
+      "LifecycleState": "type \"draft\" | \"parsed\" | \"mapped\" | \"policy-checked\" | \"previewed\" | \"approved\" | \"published\" | \"monitored\" | \"deprecated\"",
+      "ManifestFont": "type ManifestFont",
+      "Mode": "type \"light\" | \"dark\"",
+      "MODES": "readonly [\"light\", \"dark\"]",
+      "ReportProblem": "type ReportProblem",
+      "Stage": "type \"a\" | \"b\"",
+      "STAGES": "readonly [\"a\", \"b\"]",
+      "ThemeArtifact": "type ThemeArtifact",
+      "ThemeManifest": "type ThemeManifest",
+      "ThemeReport": "type ThemeReport"
+    },
+    "./assets": {
+      "ASSET_LIMITS": "{ readonly archive: { readonly maxCompressedBytes: number; readonly maxExpandedBytes: number; /** Expanded size divided by compressed size. A zip bomb is far above this. */ readonly maxRatio: 20; readonly maxFiles: 200; readonly maxPathDepth: 6; }; readonly logo: { readonly formats: readonly [\"image/svg+xml\", \"image/png\", \"image/webp\"]; readonly maxBytes: number; }; readonly favicon: { readonly formats: readonly [\"image/svg+xml\", \"image/png\", \"image/x-icon\", \"image/vnd.microsoft.icon\"]; readonly maxBytes: number; }; readonly svg: { readonly maxNodes: 2000; }; readonly font: { readonly formats: readonly [\"font/woff2\"]; readonly maxBytesPerFile: number; readonly maxFiles: 6; readonly maxWeights: 4; }; readonly icons: { readonly maxLocalIconBytes: number; }; }"
+    }
+  }
+}

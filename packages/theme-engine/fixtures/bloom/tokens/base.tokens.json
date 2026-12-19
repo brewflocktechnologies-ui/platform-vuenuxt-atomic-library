@@ -1,0 +1,38 @@
+{
+  "$description": "Bloom Studio brand tokens",
+  "color": {
+    "$type": "color",
+    "action": {
+      "primary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5216, 0.3216, 0.651],
+          "alpha": 1,
+          "hex": "#8552a6"
+        }
+      }
+    }
+  },
+  "shape": {
+    "radius": {
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "typography": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": {
+        "$value": ["Georgia", "Times New Roman", "serif"]
+      },
+      "mono": {
+        "$value": ["ui-monospace", "monospace"]
+      }
+    }
+  }
+}

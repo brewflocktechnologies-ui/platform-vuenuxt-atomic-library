@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://brewflocktechnologies-ui.github.io/schemas/theme-artifact.schema.json",
+  "title": "Compiled theme artefact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "tenantId",
+    "name",
+    "revision",
+    "contract",
+    "stage",
+    "source",
+    "density",
+    "vars",
+    "assets",
+    "report"
+  ],
+  "properties": {
+    "schema": { "const": "theme-artifact/1" },
+    "tenantId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "revision": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+    "contract": { "const": "1" },
+    "stage": { "enum": ["a", "b"] },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hash", "dtcg"],
+      "properties": {
+        "hash": { "$ref": "#/$defs/hash" },
+        "dtcg": { "const": "2025.10" }
+      }
+    },
+    "density": { "enum": ["comfortable", "compact"] },
+    "vars": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shared", "light", "dark"],
+      "properties": {
+        "shared": { "$ref": "#/$defs/vars" },
+        "light": { "$ref": "#/$defs/vars" },
+        "dark": { "$ref": "#/$defs/vars" }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "path", "hash", "bytes"],
+        "properties": {
+          "kind": { "enum": ["logo", "logo-dark", "favicon", "font", "icon"] },
+          "path": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._/-]+$",
+            "not": { "pattern": "\\.\\." }
+          },
+          "hash": { "$ref": "#/$defs/hash" },
+          "bytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mapped", "defaulted", "unknown", "warnings"],
+      "properties": {
+        "mapped": { "type": "array", "items": { "type": "string" } },
+        "defaulted": { "type": "array", "items": { "type": "string" } },
+        "unknown": { "type": "array", "items": { "type": "string" } },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "message"],
+            "properties": {
+              "code": { "type": "string" },
+              "message": { "type": "string" },
+              "path": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256-[A-Za-z0-9+/]{43}=$" },
+    "vars": {
+      "type": "object",
+      "propertyNames": { "pattern": "^--[a-z][a-z0-9-]*$" },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 400,
+        "not": { "pattern": "url\\(|@import|expression\\(|[;{}<>]|javascript:" }
+      }
+    }
+  }
+}

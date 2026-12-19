@@ -4,6 +4,11 @@
   { "gate": "Exceptions stay under 10", "job": "lint", "contains": "pnpm ds:exceptions" },
   { "gate": "Types", "job": "typecheck", "contains": "pnpm typecheck" },
   { "gate": "Unit and component tests", "job": "test", "contains": "pnpm test" },
+  {
+    "gate": "Code coverage does not fall below the recorded baseline",
+    "job": "test",
+    "contains": "pnpm test:coverage"
+  },
   { "gate": "Build", "job": "build", "contains": "pnpm build" },
   { "gate": "Tokens validate, build and match Tailwind", "job": "tokens", "contains": "validate" },
   { "gate": "Every story renders", "job": "stories", "contains": "stories-render" },

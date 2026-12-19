@@ -1,0 +1,11 @@
+{
+  "package": "@brewflocktechnologies-ui/nuxt-theme",
+  "exports": {
+    ".": {
+      "default": "NuxtModule<ThemeModuleOptions>",
+      "DEFAULTS": "ThemeModuleOptions",
+      "MODULE_NAME": "\"@brewflocktechnologies-ui/nuxt-theme\"",
+      "ThemeModuleOptions": "type ThemeModuleOptions"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "@brewflocktechnologies-ui/theme-engine",
+  "version": "0.0.0",
+  "description": "Turns a tenant's design tokens and assets into a validated, immutable theme artefact. No framework, no DOM",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "schemas",
+    "bin"
+  ],
+  "bin": {
+    "theme-engine": "./bin/theme-engine.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./assets": {
+      "types": "./dist/assets/index.d.ts",
+      "import": "./dist/assets/index.js"
+    },
+    "./schemas/theme-package.schema.json": "./schemas/theme-package.schema.json",
+    "./schemas/theme-artifact.schema.json": "./schemas/theme-artifact.schema.json",
+    "./schemas/canonical-required.json": "./schemas/canonical-required.json"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints schemas/theme-package.schema.json schemas/theme-artifact.schema.json schemas/canonical-required.json"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "ajv": "^8.20.0",
+    "typescript": "~5.9.0",
+    "vitest": "^5.1.2"
+  }
+}

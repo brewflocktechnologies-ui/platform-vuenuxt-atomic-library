@@ -1,0 +1,8 @@
+{
+  "schema": "theme-package/1",
+  "name": "Broken: manifest-invalid",
+  "dtcg": "2025.10",
+  "tokens": {
+    "base": "tokens/base.tokens.json"
+  }
+}

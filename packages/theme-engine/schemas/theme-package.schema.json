@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://brewflocktechnologies-ui.github.io/schemas/theme-package.schema.json",
+  "title": "Tenant theme package manifest (manifest.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "tenantId", "name", "dtcg"],
+  "properties": {
+    "schema": { "const": "theme-package/1" },
+    "tenantId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "dtcg": { "const": "2025.10" },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "base": { "$ref": "#/$defs/packagePath" },
+        "light": { "$ref": "#/$defs/packagePath" },
+        "dark": { "$ref": "#/$defs/packagePath" }
+      }
+    },
+    "mappings": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)*$" },
+      "additionalProperties": { "type": "string", "pattern": "^\\{[^{}]+\\}$" }
+    },
+    "density": { "enum": ["comfortable", "compact"] },
+    "assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "logo": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "light": { "$ref": "#/$defs/packagePath" },
+            "dark": { "$ref": "#/$defs/packagePath" }
+          }
+        },
+        "favicon": { "$ref": "#/$defs/packagePath" },
+        "fonts": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["family", "file", "weight", "style", "licence"],
+            "properties": {
+              "family": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9 _-]{0,40}$" },
+              "file": { "$ref": "#/$defs/packagePath" },
+              "weight": { "type": "integer", "minimum": 100, "maximum": 900, "multipleOf": 100 },
+              "style": { "enum": ["normal", "italic"] },
+              "licence": { "enum": ["owned", "open-licence", "licensed-to-tenant"] }
+            }
+          }
+        },
+        "icons": {
+          "type": "array",
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["slot", "id"],
+            "properties": {
+              "slot": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+              "id": { "type": "string", "pattern": "^i-[a-z0-9-]+-[a-z0-9-]+$" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "packagePath": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^(tokens|assets)/[A-Za-z0-9._/-]+$",
+      "not": { "pattern": "\\.\\." }
+    }
+  }
+}

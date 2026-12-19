@@ -9,6 +9,7 @@ Every gate is a job in `.github/workflows/pr.yml`. Branch protection requires al
 | Exceptions stay under 10                                      | 10 or fewer `ds-exception` comments                                       | `lint`              |
 | Types                                                         | Zero TypeScript errors                                                    | `typecheck`         |
 | Unit and component tests                                      | All pass                                                                  | `test`              |
+| Code coverage does not fall below the recorded baseline       | Statements and branches at or above `docs/coverage-baseline.md`           | `test`              |
 | Build                                                         | Every package builds                                                      | `build`             |
 | Tokens validate, build and match Tailwind                     | Valid DTCG, light and dark present, palette equals Tailwind's             | `tokens`            |
 | Every story renders                                           | No story throws or logs an error                                          | `stories`           |
