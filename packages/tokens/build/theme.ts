@@ -1,41 +1,33 @@
-import { converter } from 'culori'
-import { themePairs, type ColorOf, type Mode } from './contrast.ts'
-import { colorToHex, isColorValue } from './format.ts'
+import {
+  BASE_PRIMARY,
+  closeMeaningColors,
+  floor2,
+  hueAndChroma,
+  HUE_GUARD_DEGREES,
+  isPrimaryPair,
+  PRIMARY_SHADE,
+  TENANT_FOCUS_MIN,
+  themePairs,
+  type ColorOf,
+  type Mode,
+} from '../src/contrast/index.ts'
+import { colorToHex, isColorValue } from '../src/dtcg/index.ts'
 import { Resolver, type Token } from './model.ts'
 
-const toOklch = converter('oklch')
-
-/** Tailwind palettes that are grey rather than a hue. They have no hue to clash with. */
-const GREY_CHROMA = 0.06
-
-/** A tenant primary may not sit this close (degrees of OKLCH hue) to success, info, warning or error. */
-export const HUE_GUARD_DEGREES = 10
-
-/** The palette Nuxt UI uses for primary by default. It is always allowed. */
-export const BASE_PRIMARY = 'green'
-
-const SHADE = { light: 500, dark: 400 } as const
+export { BASE_PRIMARY, HUE_GUARD_DEGREES, isPrimaryPair, TENANT_FOCUS_MIN }
 
 /** Hex colour of a token in a mode. `feedback.primary` can be replaced by a tenant palette at Nuxt UI's shade. */
 export function makeColorOf(r: Resolver, mode: Mode, primary?: string): ColorOf {
   return (name) => {
     const path =
-      primary && name === 'color.feedback.primary' ? `color.${primary}.${SHADE[mode]}` : name
+      primary && name === 'color.feedback.primary'
+        ? `color.${primary}.${PRIMARY_SHADE[mode]}`
+        : name
     const value = r.resolve(r.get(path, mode)?.value, mode)
     if (!isColorValue(value)) throw new Error(`${path} is not a colour`)
     return colorToHex(value)
   }
 }
-
-/**
- * Pairs that decide whether a palette is allowed: text on or in the primary colour.
- * Focus indicators depend on primary too, but Nuxt UI's own (primary at 25%) is below 3:1 for every palette,
- * including the default. They are waived in the audit and held to TENANT_FOCUS_MIN instead.
- */
-export const isPrimaryPair = (id: string) => id.startsWith('feedback.primary.')
-
-/** A tenant's focus indicator must still be at least this visible (Nuxt UI's default is not far above it). */
-export const TENANT_FOCUS_MIN = 1.4
 
 export interface PaletteVerdict {
   allowed: boolean
@@ -52,8 +44,6 @@ export interface ThemeData {
   floors: Record<string, { light: number; dark: number }>
   palettes: Record<string, PaletteVerdict>
 }
-
-const floor2 = (n: number) => Math.floor(n * 100) / 100
 
 /**
  * Which Tailwind palettes a tenant may use as its primary colour.
@@ -88,14 +78,10 @@ export function computeThemeData(tokens: Token[]): ThemeData {
     ),
   ]
 
-  const hueOf = (name: string) => {
-    const o = toOklch(makeColorOf(r, 'light')(`color.${name}.500`))
-    if (!o) throw new Error(`Cannot read the colour of ${name}`)
-    return o
-  }
+  const hueOf = (name: string) => hueAndChroma(makeColorOf(r, 'light')(`color.${name}.500`))
   const meaningHues = (['success', 'info', 'warning', 'error'] as const).map((f) => {
     const name = (r.get(`color.feedback.${f}`, 'light')!.value as string).split('.')[1] as string
-    return { name: f, h: hueOf(name).h ?? 0 }
+    return { name: f, h: hueOf(name).h }
   })
 
   const palettes: Record<string, PaletteVerdict> = {}
@@ -118,16 +104,14 @@ export function computeThemeData(tokens: Token[]): ThemeData {
         reasons.push(`${p.id} is ${d.ratio.toFixed(2)}:1 in dark, below the default's ${f.dark}:1`)
     }
     const o = hueOf(name)
-    if ((o.c ?? 0) >= GREY_CHROMA && name !== BASE_PRIMARY) {
-      for (const mh of meaningHues) {
-        const d = Math.abs((((((o.h ?? 0) - mh.h) % 360) + 540) % 360) - 180)
-        if (d < HUE_GUARD_DEGREES) reasons.push(`hue is within ${HUE_GUARD_DEGREES}° of ${mh.name}`)
-      }
+    if (name !== BASE_PRIMARY) {
+      for (const clash of closeMeaningColors(o, meaningHues))
+        reasons.push(`hue is within ${HUE_GUARD_DEGREES}° of ${clash}`)
     }
     palettes[name] = {
       allowed: name === BASE_PRIMARY || reasons.length === 0,
       reasons,
-      hue: Math.round((o.h ?? 0) * 10) / 10,
+      hue: Math.round(o.h * 10) / 10,
       ratios,
     }
   }

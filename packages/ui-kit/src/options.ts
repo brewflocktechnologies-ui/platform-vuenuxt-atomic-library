@@ -1,4 +1,5 @@
 import type { InjectionKey } from 'vue'
+import type { ThemeStateInit } from './theme/context'
 
 export interface PlatformUIOptions {
   /** Locale for dates, times and relative times, for example `en-GB`. Defaults to the browser's. */
@@ -9,9 +10,13 @@ export interface PlatformUIOptions {
   messages?: Record<string, string>
   /** Register every kit component globally (`<PButton>`). Off by default: import or use the resolver instead. */
   registerComponents?: boolean
+  /** The theme this app starts with. On a server, fill it from the request (the cookie), so the first render is right. */
+  theme?: ThemeStateInit
 }
 
-export type ResolvedPlatformUIOptions = Required<Omit<PlatformUIOptions, 'registerComponents'>>
+export type ResolvedPlatformUIOptions = Required<
+  Omit<PlatformUIOptions, 'registerComponents' | 'theme'>
+>
 
 export const platformUiOptionsKey: InjectionKey<ResolvedPlatformUIOptions> =
   Symbol('platform-ui-options')

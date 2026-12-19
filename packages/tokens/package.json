@@ -24,7 +24,15 @@
       "types": "./dist/theme/index.d.ts",
       "import": "./dist/theme/index.js"
     },
-    "./allowed-primary-palettes.json": "./dist/allowed-primary-palettes.json"
+    "./allowed-primary-palettes.json": "./dist/allowed-primary-palettes.json",
+    "./contrast": {
+      "types": "./dist/contrast/index.d.ts",
+      "import": "./dist/contrast/index.js"
+    },
+    "./dtcg": {
+      "types": "./dist/dtcg/index.d.ts",
+      "import": "./dist/dtcg/index.js"
+    }
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
@@ -41,13 +49,17 @@
     "contrast": "tsx scripts/contrast.ts",
     "contrast:write": "tsx scripts/contrast.ts --write",
     "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints tokens.css tailwind.css nuxt-ui.css docs.json figma.tokens.json figma.tokens-studio.json allowed-primary-palettes.json",
-    "drift": "tsx scripts/drift.ts"
+    "drift": "tsx scripts/drift.ts",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "culori": "^4.0.2"
   },
   "devDependencies": {
-    "@nuxt/ui": "^4.13.2",
+    "@nuxt/ui": "^4.13.3",
     "@types/culori": "^4.0.1",
     "@types/node": "^26.6.12",
-    "culori": "^4.0.2",
+    "@vitest/coverage-v8": "5.1.2",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "~5.9.0",

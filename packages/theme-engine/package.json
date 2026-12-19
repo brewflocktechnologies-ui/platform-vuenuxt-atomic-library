@@ -1,0 +1,88 @@
+{
+  "name": "@brewflocktechnologies-ui/theme-engine",
+  "version": "0.0.0",
+  "description": "Turns a tenant's design tokens and assets into a validated, immutable theme artefact. No framework, no DOM",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "schemas",
+    "prompts",
+    "ai-eval",
+    "bin"
+  ],
+  "bin": {
+    "theme-engine": "./bin/theme-engine.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./assets": {
+      "types": "./dist/assets/index.d.ts",
+      "import": "./dist/assets/index.js"
+    },
+    "./schemas/theme-package.schema.json": "./schemas/theme-package.schema.json",
+    "./schemas/theme-artifact.schema.json": "./schemas/theme-artifact.schema.json",
+    "./schemas/canonical-required.json": "./schemas/canonical-required.json",
+    "./schemas/mapping-suggestion.schema.json": "./schemas/mapping-suggestion.schema.json",
+    "./prompts/*": "./prompts/*",
+    "./ai-eval/*": "./ai-eval/*",
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "import": "./dist/node.js"
+    }
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "scripts": {
+    "build": "pnpm build:schemas && tsc -p tsconfig.build.json",
+    "typecheck": "pnpm build:schemas && tsc --noEmit -p tsconfig.json",
+    "test": "pnpm build:schemas && vitest run",
+    "test:coverage": "pnpm build:schemas && vitest run --coverage",
+    "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints schemas/theme-package.schema.json schemas/mapping-suggestion.schema.json schemas/theme-artifact.schema.json schemas/canonical-required.json",
+    "build:schemas": "node scripts/embed-schemas.mjs",
+    "curves:write": "tsx scripts/build-curves.ts",
+    "size": "size-limit"
+  },
+  "dependencies": {
+    "@brewflocktechnologies-ui/ui-tokens": "workspace:^",
+    "ajv": "^8.20.0",
+    "culori": "^4.0.2",
+    "fflate": "^0.8.4",
+    "fontkit": "^3.1.1",
+    "htmlparser2": "^12.0.0"
+  },
+  "devDependencies": {
+    "@size-limit/esbuild": "^14.3.0",
+    "@size-limit/file": "^14.3.0",
+    "@types/culori": "^4.0.1",
+    "@types/fontkit": "^2.0.9",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "fast-check": "^4.0.0",
+    "size-limit": "^14.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.0",
+    "vitest": "^5.1.2"
+  },
+  "size-limit": [
+    {
+      "name": "in a browser: check an artefact (verifyArtifact and the hashing it needs)",
+      "path": "dist/index.js",
+      "import": "{ verifyArtifact }",
+      "gzip": true,
+      "limit": "8 kB"
+    },
+    {
+      "name": "in a browser: build the event for the telemetry (makeThemeEvent)",
+      "path": "dist/index.js",
+      "import": "{ makeThemeEvent }",
+      "gzip": true,
+      "limit": "2 kB"
+    }
+  ]
+}

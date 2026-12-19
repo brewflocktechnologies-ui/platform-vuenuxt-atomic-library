@@ -16,7 +16,10 @@ export default tseslint.config(
       '**/storybook-static/**',
       '**/.artifacts/**',
       '**/coverage/**',
+      // The fixture app's build output and the files its tests make.
+      'apps/nuxt-fixture/{.nuxt,.output,.data,themes-data,test-results}/**',
       'packages/tokens/src/generated/**',
+      'apps/storybook/src/generated/**',
       '**/auto-imports.d.ts',
       '**/components.d.ts',
       'packages/eslint-plugin/tests/fixtures/**',
@@ -40,6 +43,7 @@ export default tseslint.config(
   {
     files: [
       'packages/eslint-plugin/**/*.js',
+      'packages/*/bin/*.js',
       'packages/tokens/**/*.ts',
       '**/*.config.{js,ts}',
       'scripts/**',
@@ -55,7 +59,26 @@ export default tseslint.config(
   ]),
   ...scope(ds.configs.app, [
     'apps/playground/src/**/*.{vue,ts}',
+    'apps/nuxt-fixture/app/**/*.{vue,ts}',
     'scripts/consumer-app/src/**/*.{vue,ts}',
   ]),
+  // This app exists to prove that the 0.2.x seed calls still work from the packed kit (docs/migration-theme-v2.md).
+  // Remove this block, and the calls, when they are removed in the next major version.
+  {
+    files: ['scripts/consumer-app/src/**/*.{vue,ts}'],
+    rules: { 'ds/deprecated': 'off' },
+  },
+  // The fixture is a Nuxt app: Nuxt auto-imports its own composables and the module's.
+  {
+    files: ['apps/nuxt-fixture/app/**/*.{vue,ts}'],
+    languageOptions: {
+      globals: {
+        useAsyncData: 'readonly',
+        useThemeAssets: 'readonly',
+        useRenderedTheme: 'readonly',
+        defineNuxtPlugin: 'readonly',
+      },
+    },
+  },
   prettier,
 )

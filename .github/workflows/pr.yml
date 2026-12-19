@@ -53,7 +53,11 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm test
+      # The playground's server rendering test uses the kit as an app does, from its built files.
+      - run: pnpm tokens:build && pnpm --filter "./packages/**" build
+      - run: pnpm test:coverage
+      - name: Coverage floors have not been lowered, and the numbers go in the job summary
+        run: node scripts/coverage-check.mjs --summary
 
   build:
     runs-on: ubuntu-latest
@@ -100,7 +104,7 @@ jobs:
         with:
           name: storybook-static
           path: apps/storybook/storybook-static
-      - run: pnpm --filter storybook exec playwright test tests/stories-render.spec.ts tests/selftest.spec.ts
+      - run: pnpm --filter storybook exec playwright test tests/stories-render.spec.ts tests/selftest.spec.ts tests/theme-review.spec.ts tests/reduced-motion.spec.ts
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -200,7 +204,7 @@ jobs:
         with:
           name: storybook-static
           path: apps/storybook/storybook-static
-      - run: pnpm --filter storybook exec playwright test tests/target-size.spec.ts tests/design-principles.spec.ts tests/performance.spec.ts tests/docs-pages.spec.ts
+      - run: pnpm --filter storybook exec playwright test tests/target-size.spec.ts tests/design-principles.spec.ts tests/performance.spec.ts tests/docs-pages.spec.ts tests/tenant-matrix.spec.ts tests/theme-switch.spec.ts
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -275,7 +279,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - name: Kit JavaScript stays under 60 KB gzip (Vue, Nuxt UI and tokens excluded)
+      - name: Kit JavaScript stays under 45 KB gzip (Vue, Nuxt UI and tokens excluded)
         run: pnpm size
 
   api-report:
@@ -318,6 +322,189 @@ jobs:
       - run: pnpm build
       - name: Install the packed packages in a clean app, build it and run it in a browser
         run: node scripts/pack-consumer.mjs --nuxt-ui ${{ matrix.nuxt-ui }}
+
+  nuxt-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm tokens:build && pnpm --filter "./packages/**" build
+      - name: Build the Nuxt fixture app (themes are compiled first)
+        run: pnpm --filter nuxt-fixture build:app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nuxt-fixture
+          # .output starts with a dot, and upload-artifact leaves such folders out unless it is told not to.
+          include-hidden-files: true
+          path: |
+            apps/nuxt-fixture/.output
+            apps/nuxt-fixture/themes-data
+
+  nuxt-isolation:
+    needs: nuxt-build
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The rollback test runs the engine from its built files.
+      - run: pnpm tokens:build && pnpm --filter "./packages/**" build
+      - uses: actions/download-artifact@v4
+        with:
+          name: nuxt-fixture
+          path: apps/nuxt-fixture
+      - name: One tenant per request, in one process and in four, under load and under failure
+        run: pnpm --filter nuxt-fixture test:isolation
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: nuxt-isolation-report
+          path: apps/nuxt-fixture/test-results
+
+  nuxt-browser:
+    needs: nuxt-build
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The web vitals test reads the engine from its built files.
+      - run: pnpm tokens:build && pnpm --filter "./packages/**" build
+      - uses: actions/download-artifact@v4
+        with:
+          name: nuxt-fixture
+          path: apps/nuxt-fixture
+      - name: No flash, no hydration warning, overlays, fonts, and a strict Content-Security-Policy
+        run: pnpm --filter nuxt-fixture test:browser
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: nuxt-browser-report
+          path: apps/nuxt-fixture/test-results
+
+  theme-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm tokens:build
+      - name: Theme engine, with the hostile corpus, the agent checks, fixed outputs and its own coverage floor (90%)
+        run: pnpm --filter @brewflocktechnologies-ui/theme-engine test:coverage
+
+  lighthouse:
+    needs: nuxt-build
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: nuxt-fixture
+          path: apps/nuxt-fixture
+      - name: Lighthouse regression guard (mobile, three tenants, median of five)
+        run: pnpm --filter nuxt-fixture test:lighthouse
+
+  vulnerabilities:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: No high or critical advisory reaches a published package (pnpm audit)
+        run: node scripts/audit-check.mjs --summary
+      - name: OSV scan of the lockfile (a score of 7 or more with a fix blocks)
+        run: |
+          docker run --rm -v "$PWD:/src:ro" ghcr.io/google/osv-scanner:v2.8.0 scan source --lockfile=/src/pnpm-lock.yaml --format json > osv.json || test -s osv.json
+          node scripts/osv-check.mjs osv.json --summary
+
+  licences:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Every production dependency has an allowed licence
+        run: node scripts/licence-check.mjs --summary
+
+  sbom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: A CycloneDX SBOM can be made for each published package
+        run: node scripts/sbom.mjs --out sbom
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks finds no secret in the commits
+        run: |
+          RANGE=""
+          if [ "${{ github.event_name }}" = "pull_request" ]; then RANGE="--log-opts=${{ github.event.pull_request.base.sha }}..${{ github.sha }}"; fi
+          docker run --rm -v "$PWD:/repo" -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo \
+            ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --config /repo/.gitleaks.toml --no-banner --redact $RANGE
+
+  codeql:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+          queries: security-extended
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:javascript-typescript
 
   # Gate jobs added in later steps keep these names so branch protection is set once.
   tokens:

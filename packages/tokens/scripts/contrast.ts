@@ -12,7 +12,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { themePairs, type Mode, type Pair } from '../build/contrast.ts'
+import { themePairs, type Mode, type Pair } from '../src/contrast/index.ts'
 import { loadTokens, readSourceFiles, Resolver } from '../build/model.ts'
 import { computeThemeData, makeColorOf, TENANT_FOCUS_MIN } from '../build/theme.ts'
 

@@ -87,6 +87,29 @@ for (const m of meta) {
     problems.push(`${m.name} is in components.meta.json but has no folder`)
 }
 
+// The four components the PRD names each have a "Tenant matrix" story tagged `visual`, so every tenant and mode is
+// rendered for them. Nothing else is tagged `visual`: the images are expensive to review (4 x 4 x 2 = 32).
+const MATRIX = {
+  'atoms/Button': 'PButton',
+  'atoms/Badge': 'PBadge',
+  'molecules/TextField': 'PTextField',
+  'molecules/Card': 'PCard',
+}
+for (const [where, component] of Object.entries(MATRIX)) {
+  const file = join(kit, where, `${where.split('/')[1]}.stories.ts`)
+  const text = existsSync(file) ? readFileSync(file, 'utf8') : ''
+  if (!/name: 'Tenant matrix',\s*tags: \['visual'\]/.test(text))
+    problems.push(`${where}: ${component} needs a story named 'Tenant matrix' tagged 'visual'`)
+}
+for (const file of readdirSync(kit, { recursive: true }).filter((f) =>
+  String(f).endsWith('.stories.ts'),
+)) {
+  const rel = String(file).replace(/\\/g, '/')
+  const dir = rel.split('/').slice(0, 2).join('/')
+  if (!(dir in MATRIX) && /tags: \[[^\]]*'visual'/.test(readFileSync(join(kit, rel), 'utf8')))
+    problems.push(`${rel}: only the four tenant matrix stories may be tagged 'visual'`)
+}
+
 // The documentation site has all its sections.
 const site = join(root, 'apps/storybook/src')
 for (const page of [
@@ -95,6 +118,8 @@ for (const page of [
   'docs/Accessibility.mdx',
   'docs/VoiceAndTone.mdx',
   'docs/Microcopy.mdx',
+  'docs/Theming.mdx',
+  'patterns/ThemeReview.stories.ts',
   ...['Ownership', 'Handoff', 'AiOutput', 'NotesVsReplies', 'RealtimeStates', 'PaneStates'].flatMap(
     (p) => [`patterns/${p}.mdx`, `patterns/${p}.stories.ts`],
   ),
@@ -105,6 +130,15 @@ for (const page of [
   'foundations/Themes.stories.ts',
 ]) {
   if (!existsSync(join(site, page))) problems.push(`documentation site: missing ${page}`)
+}
+
+// The Theming page has the parts a reader looks for: how it works, what a tenant may change, the matrix and the rules.
+const theming = join(site, 'docs/Theming.mdx')
+if (existsSync(theming)) {
+  const text = readFileSync(theming, 'utf8')
+  for (const heading of ['## What a tenant may change', '## Tenant matrix', '## Rules for apps'])
+    if (!text.includes(heading))
+      problems.push(`docs/Theming.mdx: needs a "${heading.slice(3)}" section`)
 }
 
 if (problems.length) {

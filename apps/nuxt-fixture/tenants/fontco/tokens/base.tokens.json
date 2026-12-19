@@ -1,0 +1,35 @@
+{
+  "$description": "Trailhead Commerce brand tokens",
+  "color": {
+    "$type": "color",
+    "action": {
+      "primary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7059, 0.3255, 0.0941],
+          "alpha": 1,
+          "hex": "#b45318"
+        }
+      }
+    }
+  },
+  "shape": {
+    "radius": {
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "typography": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": {
+        "$value": ["Brand Sans", "Arial", "sans-serif"]
+      }
+    }
+  }
+}

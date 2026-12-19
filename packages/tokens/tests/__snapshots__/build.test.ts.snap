@@ -223,6 +223,7 @@ exports[`tokens.css > matches the snapshot 1`] = `
     --p-motion-duration-fast: 0ms;
     --p-motion-duration-base: 0ms;
     --p-motion-duration-slow: 0ms;
+    --animate-spin: none;
   }
 }
 "

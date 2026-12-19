@@ -207,6 +207,41 @@ describe('ds/deprecated', () => {
   })
 })
 
+describe('ds/deprecated functions', () => {
+  const r = on('deprecated', { components: {} })
+  const KIT = '@brewflocktechnologies-ui/ui-kit'
+  it('flags the three theme functions of 0.2.x where they are imported', () => {
+    for (const name of ['applyTenantTheme', 'clearTenantTheme', 'useTenantTheme'])
+      expect(ids(lint(`import { ${name} } from '${KIT}'`, 'a.ts', r)), name).toEqual([
+        'ds/deprecated',
+      ])
+  })
+  it('flags them in a .vue script too, and names the replacement', () => {
+    const out = lint(vue('<p />', `import { useTenantTheme } from '${KIT}'`), 'a.vue', r)
+    expect(out.map((m) => m.message)).toEqual([
+      'useTenantTheme() is deprecated. Instead, useTheme().',
+    ])
+  })
+  it('flags each deprecated name of one import, and not the others', () => {
+    const out = lint(
+      `import { applyTenantTheme, useTheme, clearTenantTheme } from '${KIT}'`,
+      'a.ts',
+      r,
+    )
+    expect(out).toHaveLength(2)
+  })
+  it('leaves the same names from another package, and namespace imports, alone', () => {
+    expect(lint(`import { applyTenantTheme } from './mine'`, 'a.ts', r)).toEqual([])
+    expect(lint(`import * as kit from '${KIT}'`, 'a.ts', r)).toEqual([])
+    expect(lint(`import { useTheme, PButton } from '${KIT}'`, 'a.ts', r)).toEqual([])
+  })
+  it('takes its own list from the options', () => {
+    const own = on('deprecated', { components: {}, functions: { oldThing: 'newThing()' } })
+    expect(ids(lint(`import { oldThing } from '${KIT}'`, 'a.ts', own))).toEqual(['ds/deprecated'])
+    expect(lint(`import { applyTenantTheme } from '${KIT}'`, 'a.ts', own)).toEqual([])
+  })
+})
+
 describe('ds/deprecated from components.json', () => {
   it('lists deprecated components with their replacement', () => {
     const doc = {

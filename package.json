@@ -13,8 +13,9 @@
     "lint": "pnpm tokens:build && eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "pnpm tokens:build && pnpm --filter @brewflocktechnologies-ui/ui-kit build && pnpm -r --if-present typecheck",
-    "test": "pnpm tokens:build && pnpm -r --if-present test && node --test scripts/api-compat.test.mjs",
+    "typecheck": "pnpm tokens:build && pnpm --filter \"./packages/**\" build && pnpm -r --if-present typecheck",
+    "test": "pnpm tokens:build && pnpm -r --if-present test && node --test scripts/*.test.mjs scripts/codemods/*.test.mjs",
+    "test:coverage": "pnpm tokens:build && pnpm -r --if-present test:coverage && node --test scripts/*.test.mjs scripts/codemods/*.test.mjs",
     "tokens:build": "pnpm --filter @brewflocktechnologies-ui/ui-tokens build",
     "storybook": "pnpm tokens:build && pnpm --filter storybook dev",
     "dev": "pnpm --filter playground dev",
@@ -29,12 +30,17 @@
     "api:report": "node scripts/api-report.mjs",
     "api:check": "node scripts/api-report.mjs --check",
     "check:packages": "pnpm -r --if-present check:package",
-    "size": "pnpm --filter @brewflocktechnologies-ui/ui-kit size",
+    "size": "pnpm -r --if-present size",
     "pack:consumer": "node scripts/pack-consumer.mjs",
     "docs:gate": "node scripts/docs-gate.mjs",
     "ds:report": "node packages/eslint-plugin/bin/ds-report.js apps/playground/src",
     "check:gates": "node scripts/check-gates.mjs",
-    "tokens:drift": "pnpm --filter @brewflocktechnologies-ui/ui-tokens drift"
+    "tokens:drift": "pnpm --filter @brewflocktechnologies-ui/ui-tokens drift",
+    "coverage:check": "node scripts/coverage-check.mjs",
+    "audit:check": "node scripts/audit-check.mjs",
+    "licences:check": "node scripts/licence-check.mjs",
+    "sbom": "node scripts/sbom.mjs --out sbom",
+    "secrets:scan": "node scripts/secret-scan.mjs"
   },
   "lint-staged": {
     "*.{ts,vue,js,mjs}": [

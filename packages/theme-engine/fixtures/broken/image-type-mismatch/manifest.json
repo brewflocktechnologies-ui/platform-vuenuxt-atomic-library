@@ -1,0 +1,14 @@
+{
+  "schema": "theme-package/1",
+  "tenantId": "image-type-mismatch",
+  "name": "Broken: image-type-mismatch",
+  "dtcg": "2025.10",
+  "tokens": {
+    "base": "tokens/base.tokens.json"
+  },
+  "assets": {
+    "logo": {
+      "light": "assets/logo.png"
+    }
+  }
+}

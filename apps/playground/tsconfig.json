@@ -1,6 +1,13 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "types": ["vite/client"] },
+  "compilerOptions": {
+    "types": ["vite/client", "node"],
+    "resolveJsonModule": true,
+    "paths": {
+      "@brewflocktechnologies-ui/theme-engine": ["../../packages/theme-engine/src/index.ts"],
+      "@brewflocktechnologies-ui/theme-engine/ai-eval/*": ["../../packages/theme-engine/ai-eval/*"]
+    }
+  },
   "include": [
     "src/**/*.ts",
     "src/**/*.vue",

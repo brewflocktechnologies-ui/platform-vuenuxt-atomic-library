@@ -1,0 +1,8 @@
+{
+  "comment": "Set after the first run (docs/ai-eval.md) and never lowered. A change that raises them is welcome. Every agent, the reference one and the platform's own, is held to these.",
+  "precision": 0.95,
+  "recall": 0.7,
+  "recallWithPerson": 0.95,
+  "needsPersonShareMax": 0.35,
+  "policyViolations": 0
+}

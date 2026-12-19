@@ -27,6 +27,30 @@ For each, check:
 - [ ] The command palette and the shortcut sheet are dialogs with a title; focus returns where it was.
 - [ ] After a route change the new page title is read and focus is in the main area.
 
+## Theme review tab
+
+The Theme review screen (`pnpm dev` in the playground, tab "Theme review", and the story Patterns / Theme review in Storybook) is where a person approves a tenant's theme. A keyboard test covers it in CI (`apps/storybook/tests/theme-review.spec.ts`: the report comes first, every status has text as well as an icon, the whole review works with the keyboard alone, asking for changes is always possible, each decision is announced). This is the pass a person does as well.
+
+Keyboard only, then once with each screen reader above:
+
+- [ ] Tab order follows the reading order: the validation report, the suggested mappings, the preview, then the decision bar.
+- [ ] Every suggestion can be approved, rejected or left undecided with the keyboard. Focus stays where you were after a decision.
+- [ ] "Approve candidate" stays disabled while suggestions still need a decision, and the screen says so in words ("suggestions still need a decision"), not only with a disabled button. "Approve confident suggestions" leaves the ones that need a person.
+- [ ] Each status (for example "Needs a person" and "Not decided") is read as text. Colour is never the only signal.
+- [ ] Each decision is announced once, politely, and not for every suggestion that was already decided.
+- [ ] Text written by an AI is read as an AI draft ("AI draft").
+- [ ] The preview shows the candidate in light and dark. Moving through it with the keyboard does not trap focus.
+- [ ] At 200% zoom and in forced colours the report, the suggestions and the decision bar are all usable.
+
+## Tenant matrix
+
+The matrix stories show a button, a badge, a text field and a card in the baseline and each test tenant (`northstar`, `trailhead`, `bloom`), in light and dark mode (Storybook toolbar: Tenant, and the matrix stories of each component). CI checks axe, target size at both densities, contrast no worse than the baseline, hover, forced colours and reduced motion. A person checks:
+
+- [ ] In each tenant and mode, a focused control has a visible focus ring that you can see against its background.
+- [ ] A disabled control and an error state in a text field are still told apart without colour (an icon or text as well).
+- [ ] The tenant's font loads without the text jumping when it arrives.
+- [ ] The visual baselines in `apps/storybook/tests/__screenshots__` look right to the design lead. This is the approval of the baselines (`docs/governance.md`). CI cannot give it.
+
 ## Other checks
 
 - [ ] **200% zoom and reflow** at 1280 px wide: nothing is cut off, no horizontal scrolling for text.
@@ -34,7 +58,7 @@ For each, check:
 - [ ] **Reduced motion** (OS setting on): the typing dots and the spinner stand still, and their text still says what is happening.
 - [ ] **Keyboard only**: `node scripts/pack-consumer.mjs` passes (all five core tasks, with a visible focus every time).
 - [ ] **Right to left** (toolbar Direction): the layouts mirror and nothing overlaps.
-- [ ] **Dark mode and three tenant colours**: nothing disappears. Check the waived contrast pairs against their usage rules in `docs/contrast-audit.md`.
+- [ ] **Dark mode and the test tenants** (see the tenant matrix above): nothing disappears. Check the waived contrast pairs against their usage rules in `docs/contrast-audit.md`.
 
 ## Open issues
 

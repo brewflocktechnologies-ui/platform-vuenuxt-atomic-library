@@ -1,5 +1,8 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
+import { refPath } from '../src/dtcg/index.ts'
+
+export { collectRefs, refPath } from '../src/dtcg/index.ts'
 
 export type Tier = 'primitive' | 'semantic' | 'chat' | 'component'
 export type Mode = 'base' | 'light' | 'dark' | 'compact'
@@ -70,9 +73,17 @@ export function readSourceFiles(srcDir: string): SourceFile[] {
     }
     for (const name of entries.sort()) {
       const full = join(abs, name)
-      if (!statSync(full).isFile() || !name.endsWith('.json')) continue
+      if (!name.endsWith('.json')) continue
       const file = relative(srcDir, full).split(sep).join('/')
-      out.push({ file, json: JSON.parse(readFileSync(full, 'utf8')) })
+      let text: string
+      try {
+        text = readFileSync(full, 'utf8')
+      } catch (e) {
+        // A folder called something.json is not a token file.
+        if ((e as { code?: string }).code === 'EISDIR') continue
+        throw e
+      }
+      out.push({ file, json: JSON.parse(text) })
     }
   }
   return out
@@ -125,21 +136,6 @@ export function loadTokens(files: SourceFile[]): Token[] {
     tokens.push({ ...t, tier: base.tier })
   }
   return tokens
-}
-
-const REF = /^\{([^{}]+)\}$/
-
-export function refPath(value: unknown): string | undefined {
-  return typeof value === 'string' ? REF.exec(value)?.[1] : undefined
-}
-
-/** Every `{reference}` string found anywhere inside a value (composites included). */
-export function collectRefs(value: unknown, into: string[] = []): string[] {
-  const r = refPath(value)
-  if (r) into.push(r)
-  else if (Array.isArray(value)) value.forEach((v) => collectRefs(v, into))
-  else if (isObject(value)) Object.values(value).forEach((v) => collectRefs(v, into))
-  return into
 }
 
 export class Resolver {

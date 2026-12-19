@@ -7,3 +7,5 @@ pre-push:
   commands:
     typecheck:
       run: pnpm typecheck
+    secrets:
+      run: node scripts/secret-scan.mjs

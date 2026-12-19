@@ -37,9 +37,11 @@
   "scripts": {
     "build": "vite build && vue-tsc -p tsconfig.build.json && tsx scripts/build-components-json.ts",
     "typecheck": "vue-tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run && vitest run -c vitest.ssr.config.ts",
     "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints style.css tokens.css --ignore-rules internal-resolution-error",
-    "size": "size-limit"
+    "size": "size-limit",
+    "test:coverage": "vitest run --coverage",
+    "test:ssr": "vitest run -c vitest.ssr.config.ts"
   },
   "peerDependencies": {
     "@nuxt/ui": "^4.13.0",
@@ -48,10 +50,11 @@
     "vue-router": "^4.5.0 || ^5.0.0"
   },
   "devDependencies": {
-    "@nuxt/ui": "^4.13.2",
+    "@nuxt/ui": "^4.13.3",
     "@storybook/addon-docs": "^10.6.10",
     "@storybook/vue3-vite": "^10.6.10",
     "@vitejs/plugin-vue": "^6.1.1",
+    "@vitest/coverage-v8": "5.1.2",
     "@vue/test-utils": "^2.6.0",
     "ajv": "^8.20.0",
     "jsdom": "^31.2.0",
@@ -76,7 +79,7 @@
       "name": "whole kit, bundled and gzipped (Vue, Nuxt UI, VueUse, the virtual list and the tokens are not counted)",
       "path": "dist/index.js",
       "gzip": true,
-      "limit": "60 kB",
+      "limit": "45 kB",
       "ignore": [
         "vue",
         "vue-router",

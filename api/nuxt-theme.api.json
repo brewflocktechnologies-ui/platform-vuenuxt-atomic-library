@@ -1,0 +1,23 @@
+{
+  "package": "@brewflocktechnologies-ui/nuxt-theme",
+  "exports": {
+    ".": {
+      "default": "NuxtModule<ThemeModuleOptions>",
+      "DEFAULTS": "ThemeModuleOptions",
+      "MODULE_NAME": "\"@brewflocktechnologies-ui/nuxt-theme\"",
+      "ThemeModuleOptions": "type ThemeModuleOptions"
+    },
+    "./hooks": {
+      "defineThemeHooks": "(hooks: ThemeHooks) => ThemeHooks",
+      "DegradedInfo": "type DegradedInfo",
+      "ThemeHooks": "type ThemeHooks",
+      "ThemePointer": "type ThemePointer",
+      "ThemeSource": "type ThemeSource",
+      "themeSourceFromStore": "(store: ThemeStore) => ThemeSource"
+    },
+    "./runtime/composables": {
+      "useRenderedTheme": "() => Pick<PublicTheme, \"tenantId\" | \"name\" | \"revision\" | \"mode\" | \"origin\">",
+      "useThemeAssets": "() => { logoUrl?: string; logoDarkUrl?: string; faviconUrl?: string; }"
+    }
+  }
+}

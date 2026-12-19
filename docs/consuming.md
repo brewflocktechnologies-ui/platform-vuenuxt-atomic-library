@@ -1,5 +1,7 @@
 # Using the kit in an app (platform-dashboard)
 
+**Theming.** To show a tenant's brand, read `docs/theming-nuxt.md` (a Nuxt app, with the module) or `docs/theming-vue.md` (a plain Vue app, with `PThemeProvider`). The steps below set up the kit; section 4 says which of the two to choose. A tenant prepares its theme as in `docs/tenant-onboarding.md`. If your app still calls `applyTenantTheme`, see `docs/migration-theme-v2.md`.
+
 The kit ships as two npm packages on GitHub Packages. The app installs them like any other dependency and never imports kit source. The steps below are exactly what the playground does, and `pnpm pack:consumer` proves them on every pull request with the packed tarballs, the oldest and the newest supported Nuxt UI, and a real browser.
 
 ## 1. Get access to the registry
@@ -38,7 +40,7 @@ export default defineConfig({
   plugins: [
     vue(),
     ui({ scanPackages: ['@brewflocktechnologies-ui/ui-kit'] }), // let Nuxt UI see components used inside the kit
-    platformThemeBootstrap(), // tenant colours, colour mode and density before first paint
+    platformThemeBootstrap(), // colour mode and density before first paint (and any palette cached by the deprecated seed functions)
   ],
   resolve: { dedupe: ['vue', 'vue-router', '@nuxt/ui'] }, // one copy, even with pnpm
 })
@@ -84,14 +86,59 @@ ui({
 
 Type-check with `vue-tsc`, as Nuxt UI itself requires.
 
-## 4. Apply the tenant's brand after sign-in
+## 4. Themes
 
-```ts
-import { applyTenantTheme } from '@brewflocktechnologies-ui/ui-kit'
-const result = applyTenantTheme({ primary: tenant.primaryColor }) // a Tailwind palette name, such as "indigo"
+A theme comes from a tenant's checked package, compiled by the theme engine into an artefact. Pick by what your app is.
+
+| Your app                                                                            | Use                                                                                   |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| A server-rendered Nuxt app with many tenants                                        | The Nuxt module (`@brewflocktechnologies-ui/nuxt-theme`). See `docs/theming-nuxt.md`. |
+| A plain Vue app (a single-page app, or one rendered with Vue's own server renderer) | `<PThemeProvider>` with an artefact. See `docs/theming-vue.md`.                       |
+| A page that shows several tenants, or a preview                                     | `<PThemeProvider>` with an artefact, one for each tenant                              |
+
+Never write theme variables yourself and never use Nuxt UI's `UTheme`. The seed-based functions (`applyTenantTheme` and the others) are deprecated; see the end of this section.
+
+### A scoped theme
+
+An artefact is what `theme-engine compile` writes. `<PThemeProvider>` shows its content in that theme and mode, and writes nothing outside its own element, so it works while rendering on a server and several can sit on one page.
+
+```vue
+<PThemeProvider id="acme-preview" :artifact="artifact" mode="dark">
+  <PButton label="Send reply" />
+</PThemeProvider>
 ```
 
-Validate the same value on the server when the tenant saves it, with no DOM needed:
+Dialogs, popovers and toasts opened inside it are drawn inside it, so they follow its theme and mode. See its usage page in Storybook for the limits.
+
+### The Nuxt module
+
+For a Nuxt 4 app that serves many tenants, the module picks the tenant on every request, checks the tenant's theme, and writes its colours, radius, font, density and mode into the server HTML, so the first paint is already right and there is no flash. List it before `@nuxt/ui`:
+
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({
+  modules: ['@brewflocktechnologies-ui/nuxt-theme', '@nuxt/ui'],
+  platformTheme: { hooks: '~~/server/theme-hooks' },
+})
+```
+
+The hooks file (who the tenant is, where themes are kept), the options, the colour mode cookie, the Content-Security-Policy and nonce settings, shared-cache headers (`Vary`, `x-theme-key`, and a shared-cache lifetime of 60 seconds or less), the fallback chain (`x-theme-source`) and telemetry are in `docs/theming-nuxt.md`. In pages, use the kit as usual.
+
+### State is per app
+
+`PlatformUI` creates one theme state for each app, and `useTheme()`, `useDensity()` and `useThemeMode()` read it. On a server each request has its own app, so nothing is shared between users. Pass the starting theme (for example from a cookie) as an option:
+
+```ts
+app.use(PlatformUI, { theme: { artifact, mode: 'dark', density: 'compact' } })
+```
+
+`useTheme()` throws "Install PlatformUI first" when the plugin is missing. It never falls back to a shared object.
+
+### The seed-based functions (deprecated)
+
+`applyTenantTheme`, `clearTenantTheme` and `useTenantTheme` still work in the browser and read the same cache. They take a Tailwind palette name, not a tenant's theme. They log one warning in development and will be removed in the next major version. Do not use them in new code. How to move off them, with before and after code and a codemod, is in `docs/migration-theme-v2.md`.
+
+You can still validate a palette name on the server when a tenant saves it, with no DOM needed:
 
 ```ts
 import { validateTenantSeed } from '@brewflocktechnologies-ui/ui-tokens/theme'

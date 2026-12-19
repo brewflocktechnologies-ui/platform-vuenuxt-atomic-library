@@ -36,6 +36,11 @@ describe('default messages follow the content rules', () => {
       'percent',
       'reason',
       'title',
+      'revision',
+      'tenant',
+      'passed',
+      'total',
+      'target',
     ])
     for (const [, text] of entries) {
       for (const m of text.matchAll(/\{(\w+)\}/g))

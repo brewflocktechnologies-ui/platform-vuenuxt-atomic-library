@@ -25,6 +25,7 @@ export type Mode = (typeof modes)[number]
 
 export interface Globals {
   seed?: string
+  tenant?: string
   density?: 'comfortable' | 'compact'
 }
 
@@ -32,6 +33,7 @@ export const storyUrl = (id: string, mode: Mode, extra = '', globals: Globals = 
   const g = [
     `mode:${mode}`,
     globals.seed && `tenantSeed:${globals.seed}`,
+    globals.tenant && `tenant:${globals.tenant}`,
     globals.density && `density:${globals.density}`,
   ]
   return `/iframe.html?id=${id}&viewMode=story&globals=${g.filter(Boolean).join(';')}${extra}`

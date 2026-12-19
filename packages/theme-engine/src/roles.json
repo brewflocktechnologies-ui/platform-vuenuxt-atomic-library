@@ -1,0 +1,28 @@
+{
+  "comment": "Who may do what. The service that enforces access imports `authorize` from the engine, so there is one matrix. A transition is the state it moves a theme into. A command is something an operator runs.",
+  "roles": ["submitter", "mapper", "approver", "publisher", "rollbacker", "auditor"],
+  "transitions": {
+    "parsed": ["submitter", "mapper"],
+    "mapped": ["mapper"],
+    "policy-checked": ["submitter", "mapper"],
+    "previewed": ["submitter", "mapper", "approver"],
+    "approved": ["approver"],
+    "published": ["publisher"],
+    "monitored": ["publisher"],
+    "deprecated": ["publisher", "approver"]
+  },
+  "commands": {
+    "put": ["submitter", "mapper"],
+    "publish": ["publisher"],
+    "rollback": ["rollbacker", "publisher"],
+    "check": ["publisher", "rollbacker", "auditor"],
+    "read-audit": ["auditor", "approver", "publisher", "rollbacker"]
+  },
+  "highRisk": {
+    "comment": "For a tenant marked high risk the same person may not do both of a pair on one revision.",
+    "separate": [
+      ["submit", "approve"],
+      ["approve", "publish"]
+    ]
+  }
+}

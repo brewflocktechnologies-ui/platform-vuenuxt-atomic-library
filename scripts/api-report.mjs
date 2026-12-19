@@ -35,8 +35,33 @@ const packages = [
     name: '@brewflocktechnologies-ui/ui-tokens',
     file: 'ui-tokens.api.json',
     dir: join(root, 'packages/tokens'),
-    entries: { '.': 'dist/index.d.ts', './theme': 'dist/theme/index.d.ts' },
+    entries: {
+      '.': 'dist/index.d.ts',
+      './theme': 'dist/theme/index.d.ts',
+      './contrast': 'dist/contrast/index.d.ts',
+      './dtcg': 'dist/dtcg/index.d.ts',
+    },
     tokens: true,
+  },
+  {
+    name: '@brewflocktechnologies-ui/theme-engine',
+    file: 'theme-engine.api.json',
+    dir: join(root, 'packages/theme-engine'),
+    entries: {
+      '.': 'dist/index.d.ts',
+      './assets': 'dist/assets/index.d.ts',
+      './node': 'dist/node.d.ts',
+    },
+  },
+  {
+    name: '@brewflocktechnologies-ui/nuxt-theme',
+    file: 'nuxt-theme.api.json',
+    dir: join(root, 'packages/nuxt-theme'),
+    entries: {
+      '.': 'dist/module.d.ts',
+      './hooks': 'dist/hooks.d.ts',
+      './runtime/composables': 'dist/runtime/composables.d.ts',
+    },
   },
 ]
 
@@ -94,6 +119,15 @@ function report(pkg) {
   return `${JSON.stringify(api, null, 2)}\n`
 }
 
+/**
+ * Exports that hold generated policy data, not a signature. Their printed type spells out every value, so a
+ * documented policy change (a palette the hue guard now allows) changes the type without breaking anyone's code.
+ * Their values may change in a minor release; removing one is still breaking.
+ */
+const GENERATED_DATA = new Set([
+  '@brewflocktechnologies-ui/ui-tokens ./theme primaryPaletteVerdicts',
+])
+
 const args = process.argv.slice(2)
 const check = args.includes('--check')
 const breakingIdx = args.indexOf('--breaking')
@@ -126,7 +160,8 @@ if (breakingIdx >= 0) {
       for (const [name, sig] of Object.entries(names)) {
         const now = after.exports[entry]?.[name]
         if (now === undefined) problems.push(`removed export ${entry} ${name}`)
-        else if (!isAdditive(sig, now)) problems.push(`changed export ${entry} ${name}`)
+        else if (!isAdditive(sig, now) && !GENERATED_DATA.has(`${pkg.name} ${entry} ${name}`))
+          problems.push(`changed export ${entry} ${name}`)
       }
     }
     for (const v of before.cssVariables ?? [])

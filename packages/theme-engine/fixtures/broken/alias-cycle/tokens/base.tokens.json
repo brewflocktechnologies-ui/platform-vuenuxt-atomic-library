@@ -1,0 +1,36 @@
+{
+  "$description": "alias-cycle",
+  "color": {
+    "$type": "color",
+    "action": {
+      "primary": {
+        "$value": "{color.action.secondary}"
+      },
+      "secondary": {
+        "$value": "{color.action.primary}"
+      }
+    }
+  },
+  "shape": {
+    "radius": {
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "typography": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": {
+        "$value": ["Inter", "system-ui", "sans-serif"]
+      },
+      "mono": {
+        "$value": ["ui-monospace", "monospace"]
+      }
+    }
+  }
+}

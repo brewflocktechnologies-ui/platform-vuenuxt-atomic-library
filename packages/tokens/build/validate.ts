@@ -6,7 +6,7 @@ import {
   type ResolveMode,
   type Token,
 } from './model.ts'
-import { isColorValue, TYPOGRAPHY_FIELDS, TYPOGRAPHY_FIELD_TYPE } from './format.ts'
+import { isColorValue, TYPOGRAPHY_FIELDS, TYPOGRAPHY_FIELD_TYPE } from '../src/dtcg/index.ts'
 
 export interface Violation {
   rule: string

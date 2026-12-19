@@ -1,0 +1,38 @@
+{
+  "$description": "low-contrast",
+  "color": {
+    "$type": "color",
+    "action": {
+      "primary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.9529, 0.6275],
+          "alpha": 1,
+          "hex": "#fff3a0"
+        }
+      }
+    }
+  },
+  "shape": {
+    "radius": {
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "typography": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": {
+        "$value": ["Inter", "system-ui", "sans-serif"]
+      },
+      "mono": {
+        "$value": ["ui-monospace", "monospace"]
+      }
+    }
+  }
+}

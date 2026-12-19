@@ -1,0 +1,70 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './ThemeProvider.stories'
+
+<Meta title="Components/Organisms/ThemeProvider/Usage" tags={['lifecycle:alpha']} />
+
+# PThemeProvider
+
+**Lifecycle:** alpha
+
+Shows its content in one tenant's theme and colour mode. Several can sit on one page, side by side or inside each other. It writes only to its own element: no `document`, no `window`, no storage. It works while rendering on a server.
+
+<Canvas of={Stories.ThreeTenantsSideBySide} />
+
+## Usage
+
+```vue
+<PThemeProvider id="acme-preview" :artifact="artifact" mode="dark">
+  <PButton label="Send reply" />
+</PThemeProvider>
+```
+
+| Prop       | What it does                                                                                    |
+| ---------- | ----------------------------------------------------------------------------------------------- |
+| `artifact` | The theme artefact the engine compiled. A bad one shows a plain message instead of the content. |
+| `mode`     | `light` or `dark`. Required: a scope never follows the page.                                    |
+| `density`  | `comfortable` or `compact`. Defaults to the artefact's.                                         |
+| `as`       | The element to render. Default `div`.                                                           |
+| `id`       | Names the scope: 3 to 40 lower case letters, digits and hyphens. Unique on the page.            |
+
+**Use it when**
+
+- an admin or a reviewer needs to see a tenant's theme next to another, or next to the default;
+- a page shows a preview of a theme that is not the one the signed-in user has;
+- you test a component in a tenant's theme and mode.
+
+**Do not use it when**
+
+- the whole app has one theme. Use the Nuxt module (a server-rendered app). In a single-page app, one provider around the whole app is the way (see `docs/theming-vue.md`), but it sets the theme later than the module does;
+- you want to change one colour of one component. Use Nuxt UI's own `color` and `variant` props.
+
+**Related:** `PThemeToggle` (the agent's own light or dark choice), `PModal`.
+
+## What is inside a scope
+
+Everything the theme contract allows: the primary colour scale, radius, font family and density. The provider checks every variable name and value again before it writes it, so an artefact that reaches the browser as data cannot put anything else into the page.
+
+<Canvas of={Stories.DarkScopeInsideLightPage} />
+
+## Dialogs, popovers and toasts
+
+Nuxt UI draws these in `<body>` by default, outside the scope, so they would show the page's theme. The outermost provider renders `UApp` with its own element as the portal target, so they are drawn **inside** the scope and follow its theme and mode.
+
+<Canvas of={Stories.DialogInsideScope} />
+
+Limits:
+
+- A provider inside another provider reuses the outer one's overlay target. A dialog opened in the inner scope is drawn in the outer scope's theme.
+- The outer provider renders its own toaster. If the page also has one, a toast added from inside the scope shows in both.
+- Tailwind's `dark:` variant looks at the nearest `.dark` ancestor. A `light` scope inside a dark page still matches `dark:` classes written by an app. The kit's own components use Nuxt UI's semantic colours and do not depend on it.
+
+## Accessibility
+
+- The scope is a plain element with no role. It adds no landmark and no live region.
+- Contrast: the engine refuses a theme whose pairs are below the floor, and the rendered contrast test runs inside each demo tenant in both modes.
+- A theme that cannot be used shows a message with `role="alert"`, in plain words, in place of the content.
+
+## Keyboard
+
+- The provider has no controls and handles no keys.
+- Focus order is the order of its content. An overlay opened inside a scope returns focus to its trigger, as Nuxt UI's does.

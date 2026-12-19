@@ -1,0 +1,64 @@
+{
+  "schema": "theme-artifact/1",
+  "tenantId": "bloom",
+  "name": "Bloom Studio",
+  "revision": "9f0a9d9f482d8bf0",
+  "contract": "1",
+  "stage": "a",
+  "source": {
+    "hash": "sha256-wbN5u+mMWLlIsnkcCCULq2ZOW/orHrATVwLi2WQc7jA=",
+    "dtcg": "2025.10"
+  },
+  "density": "comfortable",
+  "vars": {
+    "shared": {
+      "--font-mono": "ui-monospace, monospace",
+      "--font-sans": "Georgia, \"Times New Roman\", serif",
+      "--ui-color-primary-100": "oklch(0.956 0.026 310.575)",
+      "--ui-color-primary-200": "oklch(0.912 0.05 310.575)",
+      "--ui-color-primary-300": "oklch(0.851 0.085 310.575)",
+      "--ui-color-primary-400": "oklch(0.74 0.121 310.575)",
+      "--ui-color-primary-50": "oklch(0.98 0.011 310.575)",
+      "--ui-color-primary-500": "oklch(0.639 0.137 310.575)",
+      "--ui-color-primary-600": "oklch(0.532 0.136 310.575)",
+      "--ui-color-primary-700": "oklch(0.466 0.12 310.575)",
+      "--ui-color-primary-800": "oklch(0.386 0.099 310.575)",
+      "--ui-color-primary-900": "oklch(0.332 0.08 310.575)",
+      "--ui-color-primary-950": "oklch(0.231 0.057 310.575)",
+      "--ui-radius": "1rem"
+    },
+    "light": {
+      "--ui-primary": "var(--ui-color-primary-600)"
+    },
+    "dark": {
+      "--ui-primary": "var(--ui-color-primary-400)"
+    }
+  },
+  "assets": [
+    {
+      "kind": "logo",
+      "path": "312d794406123a96.svg",
+      "hash": "sha256-MS15RAYSOpbeivb0e1PKmpo1tnxlT7Ag3xbe1okLO8M=",
+      "bytes": 214
+    }
+  ],
+  "icons": [
+    {
+      "slot": "brand",
+      "id": "i-lucide-flower-2"
+    }
+  ],
+  "report": {
+    "mapped": [
+      "color.action.primary",
+      "density.default",
+      "shape.radius.md",
+      "typography.family.mono",
+      "typography.family.sans"
+    ],
+    "defaulted": [],
+    "unknown": [],
+    "warnings": [],
+    "cssGzipBytes": 311
+  }
+}

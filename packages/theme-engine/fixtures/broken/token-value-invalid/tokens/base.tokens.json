@@ -1,0 +1,33 @@
+{
+  "$description": "token-value-invalid",
+  "color": {
+    "$type": "color",
+    "action": {
+      "primary": {
+        "$value": "not-a-colour"
+      }
+    }
+  },
+  "shape": {
+    "radius": {
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "typography": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": {
+        "$value": ["Inter", "system-ui", "sans-serif"]
+      },
+      "mono": {
+        "$value": ["ui-monospace", "monospace"]
+      }
+    }
+  }
+}

@@ -1,4 +1,6 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { createApp, h, nextTick, ref } from 'vue'
+import { PlatformUI } from '../src/plugin'
 import {
   FAVICON_LIMITS,
   LOGO_LIMITS,
@@ -7,8 +9,14 @@ import {
   applyFavicon,
   applyTenantTheme,
   clearTenantTheme,
+  createThemeState,
+  themeStateKey,
   readCachedTheme,
   themeBootstrapScript,
+  useDensity,
+  useTenantTheme,
+  useTheme,
+  useThemeMode,
   validateBrandingFile,
 } from '../src'
 import { platformThemeBootstrap } from '../src/vite'
@@ -36,7 +44,7 @@ describe('tenant theme', () => {
   })
 
   it('rejects an invalid seed without touching the page', () => {
-    const r = applyTenantTheme({ primary: 'blue' })
+    const r = applyTenantTheme({ primary: 'red' })
     expect(r.ok).toBe(false)
     expect(primary500()).toBe('')
     expect(localStorage.getItem(STORAGE_KEYS.theme)).toBeNull()
@@ -143,5 +151,134 @@ describe('branding', () => {
     expect(document.querySelector<HTMLLinkElement>('link[rel~="icon"]')?.getAttribute('href')).toBe(
       '/tenant-2.png',
     )
+  })
+})
+
+describe('the old seed-based functions', () => {
+  it('warn once in development, naming the replacement', async () => {
+    const { resetThemeWarning } = await import('../src/theme/useTenantTheme')
+    resetThemeWarning()
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+    applyTenantTheme({ primary: 'indigo' })
+    applyTenantTheme({ primary: 'orange' })
+    clearTenantTheme()
+    expect(warn).toHaveBeenCalledTimes(1)
+    expect(String(warn.mock.calls[0]?.[0])).toContain('PThemeProvider')
+    expect(String(warn.mock.calls[0]?.[0])).toContain('applyTenantTheme()')
+    warn.mockRestore()
+  })
+
+  it('write to the element they are given, not to the page', () => {
+    const pane = document.createElement('div')
+    applyTenantTheme({ primary: 'indigo' }, pane)
+    expect(pane.style.getPropertyValue('--ui-color-primary-500')).toMatch(/^oklch\(/)
+    expect(primary500()).toBe('')
+    clearTenantTheme(pane)
+    expect(pane.style.getPropertyValue('--ui-color-primary-500')).toBe('')
+  })
+})
+
+describe('composables use the state of their own app', () => {
+  const inApp = <T>(
+    fn: () => T,
+    theme?: Parameters<typeof createThemeState>[0],
+    install = true,
+  ) => {
+    let out: T | undefined
+    const app = createApp({
+      setup() {
+        out = fn()
+        return () => h('div')
+      },
+    })
+    if (install) app.use(PlatformUI, { theme })
+    app.mount(document.createElement('div'))
+    return { out: out as T, app }
+  }
+
+  it('useDensity keeps the density per app and writes the attribute on the page', () => {
+    const a = inApp(() => useDensity(), { density: 'compact' })
+    const b = inApp(() => useDensity())
+    expect(a.out.density.value).toBe('compact')
+    expect(b.out.density.value).toBe('comfortable')
+    b.out.set('compact')
+    expect(root.dataset.density).toBe('compact')
+    expect(b.out.density.value).toBe('compact')
+    expect(a.out.density.value).toBe('compact')
+    a.out.set('comfortable')
+    expect(a.out.density.value).toBe('comfortable')
+    expect(b.out.density.value).toBe('compact')
+  })
+
+  it('useDensity writes a pane without changing the app density', () => {
+    const { out } = inApp(() => useDensity())
+    const pane = document.createElement('div')
+    out.set('compact', pane)
+    expect(pane.dataset.density).toBe('compact')
+    expect(out.density.value).toBe('comfortable')
+  })
+
+  it('PlatformUI keeps a theme state that the host already provided', () => {
+    const state = createThemeState({ mode: 'dark' })
+    const app = createApp({ render: () => h('div') })
+    app.provide(themeStateKey, state)
+    app.use(PlatformUI, { theme: { mode: 'light' } })
+    expect(app.runWithContext(() => useTheme())).toBe(state)
+    expect(state.mode.value).toBe('dark')
+  })
+
+  it('useDensity says what to do when PlatformUI is missing', () => {
+    expect(() => useDensity()).toThrow(/Install PlatformUI first/)
+  })
+
+  it('useThemeMode starts from the mode the app was given, and reports changes back', async () => {
+    const { out, app } = inApp(() => ({ mode: useThemeMode(), state: useTheme() }), {
+      mode: 'dark',
+    })
+    expect(out.mode.resolved.value).toBe('dark')
+    out.mode.preference.value = 'light'
+    await nextTick()
+    expect(out.state.mode.value).toBe('light')
+    app.unmount()
+  })
+
+  it('useThemeMode defers to a host that owns the colour mode', () => {
+    const preference = ref<'light' | 'dark' | 'auto'>('dark')
+    const resolved = ref<'light' | 'dark'>('dark')
+    const state = createThemeState()
+    state.modeBinding = { preference, resolved }
+    let seen: ReturnType<typeof useThemeMode> | undefined
+    const app = createApp({
+      setup() {
+        seen = useThemeMode()
+        return () => h('div')
+      },
+    })
+    app.provide(themeStateKey, state)
+    app.mount(document.createElement('div'))
+    expect(seen!.preference).toBe(preference)
+    expect(seen!.resolved).toBe(resolved)
+    seen!.preference.value = 'light'
+    expect(preference.value).toBe('light')
+  })
+
+  it('useTenantTheme reads the cache into its own ref and keeps it per app', () => {
+    applyTenantTheme({ primary: 'indigo' })
+    const a = inApp(() => useTenantTheme())
+    const b = inApp(() => useTenantTheme())
+    expect(a.out.primary.value).toBe('indigo')
+    a.out.clear()
+    expect(a.out.primary.value).toBeNull()
+    expect(readCachedTheme()).toBeNull()
+    expect(a.out.apply({ primary: 'orange' }).ok).toBe(true)
+    expect(a.out.primary.value).toBe('orange')
+    expect(b.out.primary.value).toBe('indigo')
+    expect(a.out.apply({ primary: 'red' }).ok).toBe(false)
+    expect(a.out.primary.value).toBe('orange')
+  })
+
+  it('useTenantTheme works without PlatformUI, with a ref of its own', () => {
+    const { out } = inApp(() => [useTenantTheme(), useTenantTheme()] as const, undefined, false)
+    expect(out[0].primary).not.toBe(out[1].primary)
   })
 })

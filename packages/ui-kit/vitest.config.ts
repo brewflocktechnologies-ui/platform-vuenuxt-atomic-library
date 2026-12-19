@@ -7,7 +7,21 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     include: ['tests/**/*.test.ts', 'src/**/*.test.ts'],
+    exclude: ['tests/ssr/**', '**/node_modules/**'],
     setupFiles: ['tests/setup.ts'],
     server: { deps: { inline: [/@nuxt\/ui/] } },
+    coverage: {
+      provider: 'v8',
+      thresholds: { statements: 94, branches: 88 },
+      reporter: ['text-summary', 'json-summary', 'lcov'],
+      include: ['src/**/*.{ts,vue}'],
+      exclude: [
+        'src/**/*.stories.ts',
+        'src/**/*.test.ts',
+        'src/**/*.d.ts',
+        'src/**/index.ts',
+        'src/components.meta.json',
+      ],
+    },
   },
 })

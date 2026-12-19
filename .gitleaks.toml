@@ -1,0 +1,15 @@
+# gitleaks configuration: the default rules, plus the folders that only hold generated or recorded output.
+title = "platform-ui"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Generated and recorded files"
+paths = [
+  '''pnpm-lock\.yaml''',
+  '''.*/__screenshots__/.*''',
+  '''.*/__golden__/.*''',
+  # Evaluation and injection cases for the AI-assisted mapping. Token names such as Brand.Primary.950 look like keys.
+  '''packages/theme-engine/ai-eval/.*''',
+]

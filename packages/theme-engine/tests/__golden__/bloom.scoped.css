@@ -1,0 +1,26 @@
+/* theme bloom 9f0a9d9f482d8bf0 */
+[data-theme-scope="demo-scope"] {
+  --font-mono: ui-monospace, monospace;
+  --font-sans: Georgia, "Times New Roman", serif;
+  --ui-color-primary-100: oklch(0.956 0.026 310.575);
+  --ui-color-primary-200: oklch(0.912 0.05 310.575);
+  --ui-color-primary-300: oklch(0.851 0.085 310.575);
+  --ui-color-primary-400: oklch(0.74 0.121 310.575);
+  --ui-color-primary-50: oklch(0.98 0.011 310.575);
+  --ui-color-primary-500: oklch(0.639 0.137 310.575);
+  --ui-color-primary-600: oklch(0.532 0.136 310.575);
+  --ui-color-primary-700: oklch(0.466 0.12 310.575);
+  --ui-color-primary-800: oklch(0.386 0.099 310.575);
+  --ui-color-primary-900: oklch(0.332 0.08 310.575);
+  --ui-color-primary-950: oklch(0.231 0.057 310.575);
+  --ui-radius: 1rem;
+}
+
+[data-theme-scope="demo-scope"].light {
+  --ui-primary: var(--ui-color-primary-600);
+}
+
+[data-theme-scope="demo-scope"].dark {
+  --ui-primary: var(--ui-color-primary-400);
+}
+

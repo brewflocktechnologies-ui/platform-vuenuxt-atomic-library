@@ -53,7 +53,7 @@ Latest versions found on the npm registry on 2026-12-12. "Chosen" is what the re
 ## Step 05 findings (theming and contrast)
 
 - **Nuxt UI's default theme does not reach WCAG AA.** 27 of 62 default pairs fail (see `docs/contrast-audit.md`): for example white text on the solid green is 2.22:1 in light mode, and the default focus outline (primary at 25%) is 1.4 to 1.7:1. Each is waived with a usage rule in `packages/tokens/src/a11y-waivers.json`. All waivers are marked `approvedBy: null` until the design lead signs them off.
-- **Tenant palettes:** 20 of 26 Tailwind palettes are allowed. Rejected: `blue`, `red`, `rose` (hue within 10 degrees of info or error), and `amber`, `yellow`, `lime` (primary text less legible than the default green). The rule for the rest is "no worse than the default" on every primary-dependent text pair, because a stricter rule would reject all palettes in light mode.
+- **Tenant palettes:** 21 of 26 Tailwind palettes are allowed. Rejected: `red`, `rose` (hue within 10 degrees of error), and `amber`, `yellow`, `lime` (primary text less legible than the default green). The rule for the rest is "no worse than the default" on every primary-dependent text pair, because a stricter rule would reject all palettes in light mode.
 - **Nuxt UI generates `--ui-color-*` in JavaScript** inside `@layer theme`; the tenant colours are written as inline styles on `:root`, which win. Verified in a real browser: a solid `UButton` paints with the tenant colour, with no rebuild.
 - **Colour mode:** Nuxt UI's Vue plugin uses VueUse `useDark` with storage key `vueuse-color-scheme`. The kit's `useThemeMode` uses the same key and values (`dark`, `light`, `auto`), so they cannot disagree.
 - **Only literal OKLCH** is written for tenant colours, because Tailwind only emits palette variables that a stylesheet uses.
@@ -124,3 +124,10 @@ Latest versions found on the npm registry on 2026-12-12. "Chosen" is what the re
 - **Drift check** (`packages/tokens/scripts/drift.ts`, `drift-check.yml`): compares `design/figma-export.json` with the generated Tokens Studio file and opens a `token-drift` issue. With no export it passes with a note. It has never run against a real Figma export: the designer has to make the first one, and the import route (DTCG variables or Tokens Studio) is still to be chosen.
 - **Metrics** (`scripts/metrics.mjs`, `metrics.yml`): monthly issue with the lifecycle counts, kit share, exceptions and unapproved waivers, plus open `a11y`, `token-drift`, `component-proposal` and `ds-exception` issues. "Median time from proposal to beta" is not automated: it needs issue history that does not exist yet.
 - **Not done, and why (also in `docs/tenant-test-readiness.md`):** the owner and design lead are unnamed so `CODEOWNERS` stays commented out; all 27 contrast waivers are unapproved; nothing is published; Storybook is not deployed (no Cloudflare project); no component is `stable`; Linux visual baselines for composites are not made; the screen-reader pass is manual; the dashboard is not migrated.
+
+## Plan 2, Step 01 (theme foundations)
+
+- **`@nuxt/ui` 4.13.3** is now the development version (devDependency `^4.13.3` in tokens, ui-kit, storybook and playground). The kit's peer range stays `^4.13.0`. The Nuxt UI parity test in `packages/tokens` and the Linux parity, visual and axe gates were re-run on it; all 576 parity, visual and axe tests passed on Linux (Playwright 1.66.0 container) with no baseline changes.
+- **`@vitest/coverage-v8` 5.1.2** added for coverage. Baselines are in `docs/coverage-baseline.md`.
+- **`@nuxt/kit` and `@nuxt/schema` 4.7.x** are dependencies of `@brewflocktechnologies-ui/nuxt-theme`. The package is built with `tsc` for now and moves to `@nuxt/module-builder` only if Step 05 needs it.
+- **`ajv` 8.20** validates the theme schemas in tests (a dev dependency of `theme-engine`).

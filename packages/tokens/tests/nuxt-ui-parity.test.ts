@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { NUXT_UI_PALETTES } from '../build/emit.ts'
-import { colorToHex, isColorValue } from '../build/format.ts'
+import { colorToHex, isColorValue } from '../src/dtcg/index.ts'
 import { Resolver } from '../build/model.ts'
 import { realTokens } from './helpers.ts'
 

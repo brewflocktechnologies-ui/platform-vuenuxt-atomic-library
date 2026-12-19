@@ -1,0 +1,61 @@
+{
+  "name": "@brewflocktechnologies-ui/nuxt-theme",
+  "version": "0.0.0",
+  "description": "Optional Nuxt module: resolves the tenant on each request, writes the tenant's theme into the server HTML, and keeps tenants apart",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/module.d.ts",
+      "import": "./dist/module.js"
+    },
+    "./hooks": {
+      "types": "./dist/hooks.d.ts",
+      "import": "./dist/hooks.js"
+    },
+    "./runtime/composables": {
+      "types": "./dist/runtime/composables.d.ts",
+      "import": "./dist/runtime/composables.js"
+    }
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "check:package": "publint && attw --pack . --profile esm-only",
+    "size": "size-limit"
+  },
+  "dependencies": {
+    "@nuxt/kit": "^4.7.1",
+    "@nuxt/schema": "^4.7.1",
+    "h3": "^1.15.11",
+    "web-vitals": "^6.2.3"
+  },
+  "peerDependencies": {
+    "@brewflocktechnologies-ui/theme-engine": "workspace:^",
+    "@brewflocktechnologies-ui/ui-kit": "workspace:^",
+    "@nuxt/ui": "^4.13.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@brewflocktechnologies-ui/theme-engine": "workspace:*",
+    "@brewflocktechnologies-ui/ui-kit": "workspace:*",
+    "@size-limit/esbuild": "^14.3.0",
+    "@size-limit/file": "^14.3.0",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "nitropack": "^2.14.0",
+    "size-limit": "^14.3.0",
+    "typescript": "~5.9.0",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.0"
+  }
+}
