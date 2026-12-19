@@ -47,7 +47,7 @@ What is built and tested in this repository:
 
 - [x] Quality gates traced to jobs (`pnpm check:gates`, 40 gates)
 - [ ] **All gates set as required status checks in branch protection.** A repository admin does this once. The jobs are listed in `docs/quality-gates.md`, and include the ones added for theming (`nuxt-build`, `nuxt-isolation`, `nuxt-browser`, `theme-engine` and `lighthouse`)
-- [ ] **Owner and design lead named in `.github/CODEOWNERS`** (decision C3). Until then the file is commented out
+- [x] **Owner and design lead named in `.github/CODEOWNERS`** (decision C3): Madhusudan holds both roles
 - [ ] **Owners named** for the approval step of a tenant theme, the alerts, the dashboard of real-reader metrics and the on-call rota (`docs/governance.md`)
 - [ ] **The runbook reviewed by the person on call** (`docs/theme-operations.md`)
 - [ ] First monthly review held. The `Monthly metrics` workflow opens the issue
@@ -65,4 +65,4 @@ What is built and tested in this repository:
 
 ## Decisions still open
 
-Name of the design system owner and the design lead (C3), approval of the theme contract, the 27 contrast waivers, design tool confirmation (C2), the AI disclosure wording, and the chat widget timing. The platform's own agents and CI for the AI-assisted mapping are also not set up: the repository holds the checker, the permissions and the evaluation, and no agent runs against a real service yet.
+Approval of the theme contract (Madhusudan, as owner and design lead), the 27 contrast waivers, design tool confirmation (C2), the AI disclosure wording, and the chat widget timing. The platform's own agents and CI for the AI-assisted mapping are also not set up: the repository holds the checker, the permissions and the evaluation, and no agent runs against a real service yet.

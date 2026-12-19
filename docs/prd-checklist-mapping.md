@@ -25,7 +25,7 @@ The PRD ends with a 20-item release checklist. This page says, for each item, wh
 | 19  | Publish and rollback rehearsed   | `docs/drills/rollback-2026-12-19.md` (run by `scripts/rollback-drill.mjs`, repeated in the `nuxt-isolation` job). The on-call reviewer has not read the runbook | partly: drill automated, runbook review open                        | Platform team                    |
 | 20  | AI permissions scoped            | `agent-safety.test.ts` permission table and gateway, `publishWithApproval`, injection corpus (`docs/ai-operations.md`)                                          | automated; the platform runs its own agents through the same corpus | Platform team                    |
 
-Role names stand for the people to be named in `.github/CODEOWNERS` (decision C3 in `docs/governance.md`). Until they are named, "owner" means the design system owner, who decides who does the work.
+Role names stand for the people named in `.github/CODEOWNERS` (decision C3 in `docs/governance.md`). The design system owner and the design lead are both Madhusudan. "Owner" means the design system owner, who decides who does the work.
 
 ## Supply chain and security (beyond the PRD list)
 
