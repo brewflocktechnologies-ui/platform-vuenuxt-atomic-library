@@ -185,6 +185,16 @@
     "contains": "codeql-action/analyze"
   },
   {
+    "gate": "AI-assisted mapping: the suggestion checker, the permission table, run records, the prompt injection corpus (83 cases against a naive agent) and the evaluation thresholds",
+    "job": "theme-engine",
+    "contains": "test:coverage"
+  },
+  {
+    "gate": "The theme review screen used with the keyboard alone",
+    "job": "stories",
+    "contains": "theme-review"
+  },
+  {
     "gate": "Every gate above traces to a job",
     "job": "docs",
     "contains": "check:gates"

@@ -1,7 +1,14 @@
 import { hashTenant, privacyProblem } from './events.js'
 import type { Person } from './lifecycle.js'
 
-export const AUDIT_ACTIONS = ['put', 'publish', 'rollback', 'check', 'transition'] as const
+export const AUDIT_ACTIONS = [
+  'put',
+  'publish',
+  'rollback',
+  'check',
+  'transition',
+  'agent-run',
+] as const
 export type AuditAction = (typeof AUDIT_ACTIONS)[number]
 
 /** `ok` happened. `refused` was not allowed (a role, a rule). `failed` was allowed and did not work. */
@@ -15,6 +22,25 @@ export interface MappingDecision {
   /** The canonical path it was mapped to. */
   target: string
   decidedBy: string
+}
+
+/** What an agent run adds to the audit line: counts, hashes and cost, never the suggestions themselves. */
+export interface AgentRunSummary {
+  id: string
+  /** `intake`, `mapping` or `report-writer`. */
+  role: string
+  accepted: number
+  rejected: number
+  needsPerson: number
+  /** In the service's own cost unit. */
+  cost: number
+  durationMs: number
+  inputHashes: string[]
+  outputHash: string
+  /** Tool name and version, such as `run-validation: 1.4.0`. */
+  tools: Record<string, string>
+  /** Why a run stopped before it finished, as a code. */
+  stopReason?: string
 }
 
 /**
@@ -38,9 +64,11 @@ export interface AuditEvent {
   reportHash?: string
   /** The approver, when the action needed one. */
   approvedBy?: string
-  /** Versions of the model and prompt that suggested the mappings. Empty until Step 09. */
+  /** Versions of the model and prompt that suggested the mappings. */
   model?: { name: string; version: string }
   prompt?: { name: string; version: string }
+  /** Set on an `agent-run` line. */
+  run?: AgentRunSummary
 }
 
 export type AuditFields = Omit<AuditEvent, 'time' | 'tenant'> & {
@@ -60,6 +88,17 @@ export function makeAuditEvent(f: AuditFields): AuditEvent {
     throw new Error('An actor id is an opaque id, with no spaces and no "@"')
   if (f.reason !== undefined && !/^[a-z-]{1,40}$/.test(f.reason))
     throw new Error('An audit reason is a short code, not text')
+  if (f.run) {
+    const r = f.run
+    if (!ID.test(r.id) || !/^[a-z-]{1,20}$/.test(r.role))
+      throw new Error('A run id is an opaque id and a run role is a role name')
+    if (r.stopReason !== undefined && !/^[a-z-]{1,40}$/.test(r.stopReason))
+      throw new Error('A stop reason is a short code, not text')
+    for (const h of [...r.inputHashes, r.outputHash])
+      if (!HASHLIKE.test(h)) throw new Error('An audit hash or id has unexpected characters')
+    for (const n of [r.accepted, r.rejected, r.needsPerson, r.cost, r.durationMs])
+      if (!Number.isFinite(n) || n < 0) throw new Error('A run count is a number, zero or more')
+  }
   for (const h of [f.sourceHashes?.source, f.sourceHashes?.artifact, f.reportHash, f.approvedBy])
     if (h !== undefined && !HASHLIKE.test(h))
       throw new Error('An audit hash or id has unexpected characters')
@@ -77,6 +116,7 @@ export function makeAuditEvent(f: AuditFields): AuditEvent {
     ...(f.approvedBy !== undefined && { approvedBy: f.approvedBy }),
     ...(f.model && { model: f.model }),
     ...(f.prompt && { prompt: f.prompt }),
+    ...(f.run && { run: f.run }),
   }
   const problem = privacyProblem(event)
   if (problem) throw new Error(`Refusing to write an audit event: ${problem}`)

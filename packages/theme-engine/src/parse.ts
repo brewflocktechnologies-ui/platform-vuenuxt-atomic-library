@@ -155,6 +155,7 @@ function flatten(
         file,
         line: lines.get(path.join('.')),
         extensions: node.$extensions,
+        description: typeof node.$description === 'string' ? node.$description : undefined,
       })
       return
     }
@@ -201,7 +202,7 @@ const lookup = (tokens: FlatToken[], mode: 'light' | 'dark') => {
 }
 
 /** Checks that a value has the shape its type needs. Returns the reason when it does not. */
-function valueProblem(type: string, value: unknown): string | undefined {
+export function valueProblem(type: string, value: unknown): string | undefined {
   switch (type) {
     case 'color':
       if (isColorValue(value)) {

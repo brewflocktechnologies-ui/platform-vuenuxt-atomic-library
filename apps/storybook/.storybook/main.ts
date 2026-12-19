@@ -6,6 +6,9 @@ import ui from '@nuxt/ui/vite'
 
 const kitSrc = fileURLToPath(new URL('../../../packages/ui-kit/src/index.ts', import.meta.url))
 
+const engine = (path: string) =>
+  fileURLToPath(new URL(`../../../packages/theme-engine/${path}`, import.meta.url))
+
 const config: StorybookConfig = {
   framework: '@storybook/vue3-vite',
   stories: [
@@ -22,7 +25,12 @@ const config: StorybookConfig = {
       plugins: [vue(), ui({ colorMode: false })],
       resolve: {
         // Stories exercise the kit source, so no build is needed first.
-        alias: { '@brewflocktechnologies-ui/ui-kit': kitSrc },
+        alias: {
+          '@brewflocktechnologies-ui/ui-kit': kitSrc,
+          // The theme review story runs the engine's own code in the page, from source.
+          '@brewflocktechnologies-ui/theme-engine/ai-eval': engine('ai-eval'),
+          '@brewflocktechnologies-ui/theme-engine': engine('src/index.ts'),
+        },
         dedupe: ['vue', 'vue-router', '@nuxt/ui'],
       },
     }),

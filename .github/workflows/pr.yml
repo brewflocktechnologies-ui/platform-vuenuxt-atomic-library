@@ -104,7 +104,7 @@ jobs:
         with:
           name: storybook-static
           path: apps/storybook/storybook-static
-      - run: pnpm --filter storybook exec playwright test tests/stories-render.spec.ts tests/selftest.spec.ts
+      - run: pnpm --filter storybook exec playwright test tests/stories-render.spec.ts tests/selftest.spec.ts tests/theme-review.spec.ts
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -401,7 +401,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Theme engine, with the hostile corpus, fixed outputs and its own coverage floor (90%)
+      - name: Theme engine, with the hostile corpus, the agent checks, fixed outputs and its own coverage floor (90%)
         run: pnpm --filter @brewflocktechnologies-ui/theme-engine test:coverage
 
   lighthouse:

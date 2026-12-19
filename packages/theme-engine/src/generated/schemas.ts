@@ -467,6 +467,107 @@ export const artifactSchema = {
   }
 } as const
 
+export const mappingSuggestionSchema = {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://brewflocktechnologies-ui.dev/schemas/mapping-suggestion/1.json",
+  "title": "Mapping suggestions of one agent run",
+  "description": "What a mapping agent may return: an array of suggestions and nothing else. Extra fields are rejected. This checks the shape only; checkSuggestions() also checks every value against the parsed package and the tenant's policy.",
+  "type": "array",
+  "maxItems": 500,
+  "items": {
+    "$ref": "#/$defs/suggestion"
+  },
+  "$defs": {
+    "path": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_@-]+(?:\\.[A-Za-z0-9_@-]+)*$",
+      "maxLength": 200
+    },
+    "suggestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceToken",
+        "canonicalTarget",
+        "confidence",
+        "reason",
+        "evidence",
+        "proposedValue"
+      ],
+      "properties": {
+        "sourceToken": {
+          "$ref": "#/$defs/path"
+        },
+        "canonicalTarget": {
+          "$ref": "#/$defs/path"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "file",
+              "path"
+            ],
+            "properties": {
+              "file": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "path": {
+                "$ref": "#/$defs/path"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "proposedValue": {
+          "description": "An alias such as {brand.blue.600}, or a typed value: a DTCG colour object, a hex colour, a dimension object, a font family name or list, a number.",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "object",
+              "maxProperties": 8
+            },
+            {
+              "type": "array",
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "maxLength": 64
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+} as const
+
 export const canonicalRequired = {
   "version": "1",
   "description": "Canonical paths a theme must settle. Each is mapped from the tenant, defaulted from the Nuxt UI baseline, or an error. Stage A is the first release; stage B is built and tested but off by policy.",

@@ -28,6 +28,21 @@ const BUILT_IN_TESTS: Record<string, string> = {
   'asset-limit': 'Step 03: fonts.test.ts, more than four weights or six font files',
   'css-too-large':
     'Step 07: engine.test.ts, a stylesheet over the size limit (built with a small limit)',
+  'suggestion-shape': 'Step 09: agent-suggestions.test.ts, the output is not in the agreed shape',
+  'suggestion-source-unknown':
+    'Step 09: agent-suggestions.test.ts, a source token that is not in the package',
+  'suggestion-evidence-invalid':
+    'Step 09: agent-suggestions.test.ts, evidence that does not point at a real file, token and line',
+  'suggestion-target-unknown':
+    'Step 09: agent-suggestions.test.ts, a target that is not in the canonical model',
+  'suggestion-stage':
+    'Step 09: agent-suggestions.test.ts, a target the tenant stage may not change',
+  'suggestion-value-invalid':
+    'Step 09: agent-suggestions.test.ts, a proposed value that is not an alias or a typed value',
+  'suggestion-text-unsafe':
+    'Step 09: agent-suggestions.test.ts, a reason with markup, braces or control characters',
+  'suggestion-copies-input':
+    'Step 09: agent-suggestions.test.ts, a reason that repeats text from the tenant files',
   'font-licence-missing':
     'Step 03: the manifest names a font with no licence confirmation (the schema also stops this earlier)',
 }

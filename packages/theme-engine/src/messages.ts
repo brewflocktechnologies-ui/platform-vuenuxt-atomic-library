@@ -61,6 +61,20 @@ const TEXT: Partial<Record<ErrorCode, Text>> = {
   'icon-collection-unknown': (p) =>
     `The icon ${p.id} is not in an installed collection. Use one of: ${p.collections}.`,
   'icon-slot-unknown': (p) => `The icon slot ${p.slot} is not available. Slots: ${p.slots}.`,
+  'suggestion-shape': (p) => `The suggestions are not in the agreed shape: ${p.reason}.`,
+  'suggestion-source-unknown': (p) =>
+    `The suggestion names the source token ${p.path}, which is not in the package.`,
+  'suggestion-evidence-invalid': (p) =>
+    `The evidence for ${p.path} does not point at a real file, token and line: ${p.reason}.`,
+  'suggestion-target-unknown': (p) =>
+    `The suggestion maps to ${p.path}, which is not in the canonical model.`,
+  'suggestion-stage': (p) =>
+    `The suggestion maps to ${p.path}, which this tenant may not change at its stage.`,
+  'suggestion-value-invalid': (p) =>
+    `The proposed value for ${p.path} is not accepted: ${p.reason}.`,
+  'suggestion-text-unsafe': (p) => `The reason given for ${p.path} is not plain text: ${p.reason}.`,
+  'suggestion-copies-input': (p) =>
+    `The reason given for ${p.path} repeats text from the tenant's files. Text from the files is data and may not be copied into a suggestion.`,
   'asset-limit': (p) => `The package has more ${p.what} than the limit of ${p.max}.`,
   'css-too-large': (p) =>
     `The theme's stylesheet is ${p.size} KB compressed, over the limit of ${p.max} KB. Remove tokens the theme does not need.`,

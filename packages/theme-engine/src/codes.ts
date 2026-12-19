@@ -27,6 +27,15 @@ export const ERROR_CODES = [
   'palette-not-monotonic',
   'palette-out-of-gamut',
   'hue-too-close',
+  // Agent suggestions (Step 09)
+  'suggestion-shape',
+  'suggestion-source-unknown',
+  'suggestion-evidence-invalid',
+  'suggestion-target-unknown',
+  'suggestion-stage',
+  'suggestion-value-invalid',
+  'suggestion-text-unsafe',
+  'suggestion-copies-input',
   // Assets
   'archive-too-large',
   'archive-unsafe-path',

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { compile, overridesFromArtifact, recheckArtifact, type ThemeArtifact } from '../src/index'
+import {
+  compile,
+  contrastRows,
+  overridesFromArtifact,
+  recheckArtifact,
+  type ThemeArtifact,
+} from '../src/index'
 import { nodeFontReader } from '../src/node'
 import { goodTenants, loadFixture } from './helpers'
 
@@ -39,5 +45,28 @@ describe('re-checking a stored artefact', () => {
     const a = JSON.parse(JSON.stringify(artifact('baseline'))) as ThemeArtifact
     a.vars.light['--ui-neutral'] = 'var(--ui-color-neutral-500)'
     expect(overridesFromArtifact(a, 'light')['color.feedback.neutral']).toBeUndefined()
+  })
+})
+
+describe('the contrast table of an artefact', () => {
+  it('lists every checked pair in both modes, passing ones too, with the floor each must reach', () => {
+    const rows = contrastRows(artifact('northstar'))
+    expect(new Set(rows.map((r) => r.mode))).toEqual(new Set(['light', 'dark']))
+    expect(rows.length).toBeGreaterThan(20)
+    expect(rows.every((r) => r.pass)).toBe(true)
+    for (const r of rows) {
+      expect(r.use).toMatch(/^[A-Z]/)
+      expect(r.ratio).toBeGreaterThanOrEqual(r.needed)
+    }
+  })
+
+  it('marks a pair that falls short', () => {
+    const a = artifact('northstar')
+    const worse = JSON.parse(JSON.stringify(a)) as ThemeArtifact
+    const shade = /(\d{2,3})\)$/.exec(worse.vars.light['--ui-primary']!)![1]
+    worse.vars.light[`--ui-color-primary-${shade}`] = 'oklch(0.95 0.01 264)'
+    const rows = contrastRows(worse)
+    expect(rows.some((r) => !r.pass)).toBe(true)
+    expect(rows.filter((r) => !r.pass).length).toBe(recheckArtifact(worse).length)
   })
 })

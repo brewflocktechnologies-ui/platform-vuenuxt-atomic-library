@@ -33,6 +33,8 @@ export interface FlatToken {
   file: string
   line?: number
   extensions?: unknown
+  /** `$description`, free text written by the tenant. Data only: nothing reads it as an instruction. */
+  description?: string
 }
 
 /** A token after aliases are resolved for one mode. `value` has no `{reference}` left in it. */

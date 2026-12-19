@@ -9,7 +9,7 @@ import {
   useDensity,
   useThemeMode,
 } from '@brewflocktechnologies-ui/ui-kit'
-import { inLayer, layers } from './catalog'
+import { inLayer, layers, reviewTab } from './catalog'
 
 const route = useRoute()
 const items = computed(() => inLayer(route.meta.layer))
@@ -41,6 +41,15 @@ const compact = computed(() => density.value === 'compact')
             <PBadge color="neutral" variant="subtle" size="sm">
               {{ inLayer(tab.layer).length }}
             </PBadge>
+          </PButton>
+          <PButton
+            :to="reviewTab.path"
+            color="neutral"
+            variant="ghost"
+            active-color="primary"
+            active-variant="soft"
+          >
+            {{ reviewTab.label }}
           </PButton>
         </nav>
         <div class="ms-auto flex gap-1">

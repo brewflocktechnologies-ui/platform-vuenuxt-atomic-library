@@ -17,6 +17,7 @@ import { verifyArtifact, verifyAssetBytes } from './verify.js'
 /** Why an operation did not happen. A code for tools, and a plain sentence for people. */
 export type OperationCode =
   | 'unauthorized'
+  | 'not-approved'
   | 'invalid-input'
   | 'same-person'
   | 'artifact-missing'
@@ -84,7 +85,10 @@ export async function verifyStored(
 }
 
 type AuditExtra = Partial<
-  Pick<AuditEvent, 'reason' | 'sourceHashes' | 'reportHash' | 'approvedBy' | 'model' | 'prompt'>
+  Pick<
+    AuditEvent,
+    'reason' | 'sourceHashes' | 'reportHash' | 'approvedBy' | 'model' | 'prompt' | 'run'
+  >
 > & { mappingDecisions?: MappingDecision[] }
 
 async function record(

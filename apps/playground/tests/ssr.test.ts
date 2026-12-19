@@ -8,11 +8,15 @@ import { describe, expect, it } from 'vitest'
 import { PlatformUI } from '@brewflocktechnologies-ui/ui-kit'
 import App from '../src/App.vue'
 import AtomsPage from '../src/pages/AtomsPage.vue'
+import ThemeReviewPage from '../src/pages/ThemeReviewPage.vue'
 
 async function render(path: string) {
   const router = createRouter({
     history: createMemoryHistory(),
-    routes: [{ path: '/atoms', component: AtomsPage, meta: { layer: 'atom' } }],
+    routes: [
+      { path: '/atoms', component: AtomsPage, meta: { layer: 'atom' } },
+      { path: '/theme-review', component: ThemeReviewPage, meta: { layer: 'review' } },
+    ],
   })
   const app = createSSRApp({ render: () => h(UApp, null, { default: () => h(App) }) })
   app.use(router).use(ui).use(PlatformUI)
@@ -38,5 +42,17 @@ describe('server rendering a plain Vue app', () => {
     // The demo's messages are dated from "now", so the time stamps are the only thing that may differ.
     const clock = (html: string) => html.replace(/datetime="[^"]+"/g, 'datetime=""')
     expect(clock(await render('/atoms'))).toBe(clock(await render('/atoms')))
+  })
+
+  it('renders the theme review screen: the report first, then the suggestions, the preview and the decision bar', async () => {
+    const html = await render('/theme-review')
+    const at = (text: string) => html.indexOf(text)
+    expect(at('Validation report')).toBeGreaterThan(0)
+    expect(at('Validation report')).toBeLessThan(at('Suggested mappings'))
+    expect(at('Suggested mappings')).toBeLessThan(at('>Preview<'))
+    expect(html).toContain('Approve candidate')
+    expect(html).toContain('data-theme-scope="review-candidate-dark"')
+    expect(html).toContain('Needs a person')
+    expect(html).not.toMatch(/\bundefined\b/)
   })
 })

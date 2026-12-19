@@ -7,6 +7,8 @@
   "files": [
     "dist",
     "schemas",
+    "prompts",
+    "ai-eval",
     "bin"
   ],
   "bin": {
@@ -24,6 +26,9 @@
     "./schemas/theme-package.schema.json": "./schemas/theme-package.schema.json",
     "./schemas/theme-artifact.schema.json": "./schemas/theme-artifact.schema.json",
     "./schemas/canonical-required.json": "./schemas/canonical-required.json",
+    "./schemas/mapping-suggestion.schema.json": "./schemas/mapping-suggestion.schema.json",
+    "./prompts/*": "./prompts/*",
+    "./ai-eval/*": "./ai-eval/*",
     "./node": {
       "types": "./dist/node.d.ts",
       "import": "./dist/node.js"
@@ -38,7 +43,7 @@
     "typecheck": "pnpm build:schemas && tsc --noEmit -p tsconfig.json",
     "test": "pnpm build:schemas && vitest run",
     "test:coverage": "pnpm build:schemas && vitest run --coverage",
-    "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints schemas/theme-package.schema.json schemas/theme-artifact.schema.json schemas/canonical-required.json",
+    "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints schemas/theme-package.schema.json schemas/mapping-suggestion.schema.json schemas/theme-artifact.schema.json schemas/canonical-required.json",
     "build:schemas": "node scripts/embed-schemas.mjs",
     "curves:write": "tsx scripts/build-curves.ts",
     "size": "size-limit"

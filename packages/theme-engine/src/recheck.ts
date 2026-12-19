@@ -1,5 +1,5 @@
 import type { Mode } from '@brewflocktechnologies-ui/ui-tokens/contrast'
-import { shortfalls, type Overrides } from './contrast.js'
+import { floorsFor, pairsFor, shortfalls, type Overrides } from './contrast.js'
 import { compileToCss, ROLE_VAR } from './compile.js'
 import { CSS_GZIP_LIMIT, type ThemeArtifact } from './contract.js'
 import { gzipSync } from 'fflate'
@@ -56,4 +56,38 @@ export function recheckArtifact(artifact: ThemeArtifact): RecheckProblem[] {
       message: `The stylesheet is ${(size / 1024).toFixed(1)} KB after gzip and may be ${CSS_GZIP_LIMIT / 1024} KB.`,
     })
   return problems
+}
+
+export interface ContrastRow {
+  id: string
+  /** What the pair is, in words: "Primary text on the page". */
+  use: string
+  mode: Mode
+  ratio: number
+  /** The floor this pair must reach. */
+  needed: number
+  pass: boolean
+}
+
+/**
+ * Every checked pair of an artefact in both modes, for a person to read: the same pairs and floors as
+ * `recheckArtifact`, passing ones included. Neutral colours are left out, as there.
+ */
+export function contrastRows(artifact: ThemeArtifact): ContrastRow[] {
+  const rows: ContrastRow[] = []
+  for (const mode of ['light', 'dark'] as const) {
+    const floor = floorsFor(mode)
+    for (const pair of pairsFor(mode, overridesFromArtifact(artifact, mode))) {
+      const needed = floor.get(pair.id) as number
+      rows.push({
+        id: pair.id,
+        use: pair.use.charAt(0).toUpperCase() + pair.use.slice(1),
+        mode,
+        ratio: Math.round(pair.ratio * 100) / 100,
+        needed,
+        pass: pair.ratio >= needed,
+      })
+    }
+  }
+  return rows
 }

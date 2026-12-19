@@ -4,12 +4,15 @@
     "types": ["vite/client", "node"],
     "allowImportingTsExtensions": false,
     "paths": {
-      "@brewflocktechnologies-ui/ui-kit": ["../../packages/ui-kit/src/index.ts"]
+      "@brewflocktechnologies-ui/ui-kit": ["../../packages/ui-kit/src/index.ts"],
+      "@brewflocktechnologies-ui/theme-engine": ["../../packages/theme-engine/src/index.ts"],
+      "@brewflocktechnologies-ui/theme-engine/ai-eval/*": ["../../packages/theme-engine/ai-eval/*"]
     }
   },
   "include": [
     "src/**/*.ts",
     "src/**/*.vue",
+    "../playground/src/pages/ThemeReviewPage.vue",
     ".storybook/**/*.ts",
     "tests/**/*.ts",
     "playwright.config.ts",
