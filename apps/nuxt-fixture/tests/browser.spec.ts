@@ -234,3 +234,66 @@ test('the tenant logo loads from its own hashed address', async ({ page }) => {
   const logo = artifact.assets.find((a) => a.kind === 'logo')!
   expect(await img.getAttribute('src')).toBe(`/_theme/northstar/${artifact.revision}/${logo.path}`)
 })
+
+test('web vitals: a themed page reports LCP and CLS with a hashed tenant and no tenant text', async ({
+  browser,
+}) => {
+  const context = await browser.newContext()
+  const page = await context.newPage()
+  await page.goto(`${origin('northstar', port)}/?q=secret`, { waitUntil: 'networkidle' })
+  await page.getByTestId('send').click()
+  // Leaving the page makes the browser report the metrics that wait for it.
+  await page.goto('about:blank')
+  const { hashTenant } = await import('@brewflocktechnologies-ui/theme-engine')
+  const mine = hashTenant('northstar', 'fixture-salt')
+  await expect
+    .poll(() => run.vitals().some((v) => v.tenant === mine && v.metric === 'LCP'), {
+      timeout: 15_000,
+    })
+    .toBe(true)
+  // Earlier tests in this file also leave pages (other tenants, other routes), so every report is checked.
+  for (const r of run.vitals()) {
+    expect(Object.keys(r).sort()).toEqual(
+      expect.arrayContaining([
+        'device',
+        'metric',
+        'rating',
+        'revision',
+        'route',
+        'tenant',
+        'value',
+      ]),
+    )
+    expect(r.tenant).toMatch(/^[0-9a-f]{12}$/)
+    expect(['/', '/form']).toContain(r.route)
+    if (r.tenant === mine)
+      expect(r.revision).toBe(currentArtifact(run.themesDir, 'northstar').revision)
+    const text = JSON.stringify(r)
+    for (const forbidden of [
+      'northstar',
+      'trailhead',
+      'bloom',
+      'localhost',
+      'http',
+      '#',
+      '@',
+      '?',
+      'secret',
+    ])
+      expect(text).not.toContain(forbidden)
+  }
+  await context.close()
+})
+
+test('web vitals: the baseline page has no tenant, so nothing is reported for it', async ({
+  browser,
+}) => {
+  const before = run.vitals().length
+  const context = await browser.newContext()
+  const page = await context.newPage()
+  await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle' })
+  await page.goto('about:blank')
+  await page.waitForTimeout(1500)
+  expect(run.vitals().length).toBe(before)
+  await context.close()
+})

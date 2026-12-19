@@ -1,20 +1,74 @@
 [
-  { "gate": "Lint, guardrail rules and exception budget", "job": "lint", "contains": "pnpm lint" },
-  { "gate": "Formatting", "job": "lint", "contains": "pnpm format:check" },
-  { "gate": "Exceptions stay under 10", "job": "lint", "contains": "pnpm ds:exceptions" },
-  { "gate": "Types", "job": "typecheck", "contains": "pnpm typecheck" },
-  { "gate": "Unit and component tests", "job": "test", "contains": "pnpm test" },
+  {
+    "gate": "Lint, guardrail rules and exception budget",
+    "job": "lint",
+    "contains": "pnpm lint"
+  },
+  {
+    "gate": "Formatting",
+    "job": "lint",
+    "contains": "pnpm format:check"
+  },
+  {
+    "gate": "Exceptions stay under 10",
+    "job": "lint",
+    "contains": "pnpm ds:exceptions"
+  },
+  {
+    "gate": "Types",
+    "job": "typecheck",
+    "contains": "pnpm typecheck"
+  },
+  {
+    "gate": "Unit and component tests",
+    "job": "test",
+    "contains": "pnpm test"
+  },
   {
     "gate": "Code coverage does not fall below the recorded baseline",
     "job": "test",
     "contains": "pnpm test:coverage"
   },
-  { "gate": "Build", "job": "build", "contains": "pnpm build" },
-  { "gate": "Tokens validate, build and match Tailwind", "job": "tokens", "contains": "validate" },
-  { "gate": "Every story renders", "job": "stories", "contains": "stories-render" },
-  { "gate": "Accessibility (axe) on every story", "job": "a11y", "contains": "a11y" },
-  { "gate": "Pixel parity with Nuxt UI", "job": "parity", "contains": "parity" },
-  { "gate": "Visual regression", "job": "visual", "contains": "visual" },
+  {
+    "gate": "Coverage floors have not been lowered",
+    "job": "test",
+    "contains": "coverage-check"
+  },
+  {
+    "gate": "Theme engine: hostile corpus, fixed outputs, 90% coverage",
+    "job": "theme-engine",
+    "contains": "theme-engine"
+  },
+  {
+    "gate": "Build",
+    "job": "build",
+    "contains": "pnpm build"
+  },
+  {
+    "gate": "Tokens validate, build and match Tailwind",
+    "job": "tokens",
+    "contains": "validate"
+  },
+  {
+    "gate": "Every story renders",
+    "job": "stories",
+    "contains": "stories-render"
+  },
+  {
+    "gate": "Accessibility (axe) on every story",
+    "job": "a11y",
+    "contains": "a11y"
+  },
+  {
+    "gate": "Pixel parity with Nuxt UI",
+    "job": "parity",
+    "contains": "parity"
+  },
+  {
+    "gate": "Visual regression",
+    "job": "visual",
+    "contains": "visual"
+  },
   {
     "gate": "Target size, principles, performance, theme, docs pages",
     "job": "browser-checks",
@@ -25,7 +79,16 @@
     "job": "browser-checks",
     "contains": "tenant-matrix"
   },
-  { "gate": "Tenant palettes meet contrast", "job": "contrast", "contains": "contrast" },
+  {
+    "gate": "Theme switch under 100 ms at the 95th percentile (200 switches)",
+    "job": "browser-checks",
+    "contains": "theme-switch"
+  },
+  {
+    "gate": "Tenant palettes meet contrast",
+    "job": "contrast",
+    "contains": "contrast"
+  },
   {
     "gate": "Contrast measured in the rendered page",
     "job": "contrast-rendered",
@@ -36,8 +99,16 @@
     "job": "package",
     "contains": "check:packages"
   },
-  { "gate": "Bundle size budget", "job": "bundle-size", "contains": "size" },
-  { "gate": "Public API changes are reviewed", "job": "api-report", "contains": "api:check" },
+  {
+    "gate": "Bundle size budget",
+    "job": "bundle-size",
+    "contains": "size"
+  },
+  {
+    "gate": "Public API changes are reviewed",
+    "job": "api-report",
+    "contains": "api:check"
+  },
   {
     "gate": "Installs and runs in a clean app (Nuxt UI minimum and latest)",
     "job": "pack-playground",
@@ -54,6 +125,16 @@
     "contains": "test:browser"
   },
   {
+    "gate": "Theme events: one per outcome, a pseudonym for the tenant, no colours, addresses or personal data",
+    "job": "nuxt-isolation",
+    "contains": "test:isolation"
+  },
+  {
+    "gate": "Lighthouse regression guard on the fixture app (three tenants, mobile, median of five)",
+    "job": "lighthouse",
+    "contains": "test:lighthouse"
+  },
+  {
     "gate": "Documentation, lifecycle and parity story per component",
     "job": "docs",
     "contains": "docs:gate"
@@ -63,5 +144,39 @@
     "job": "docs",
     "contains": "ds:report"
   },
-  { "gate": "Every gate above traces to a job", "job": "docs", "contains": "check:gates" }
+  {
+    "gate": "No high or critical advisory reaches a published package",
+    "job": "vulnerabilities",
+    "contains": "audit-check"
+  },
+  {
+    "gate": "OSV scan of the lockfile",
+    "job": "vulnerabilities",
+    "contains": "osv-check"
+  },
+  {
+    "gate": "Every production dependency has an allowed licence",
+    "job": "licences",
+    "contains": "licence-check"
+  },
+  {
+    "gate": "An SBOM can be made for each published package",
+    "job": "sbom",
+    "contains": "sbom.mjs"
+  },
+  {
+    "gate": "No secrets in the commits",
+    "job": "secrets",
+    "contains": "gitleaks"
+  },
+  {
+    "gate": "Code scanning (CodeQL, security-extended)",
+    "job": "codeql",
+    "contains": "codeql-action/analyze"
+  },
+  {
+    "gate": "Every gate above traces to a job",
+    "job": "docs",
+    "contains": "check:gates"
+  }
 ]

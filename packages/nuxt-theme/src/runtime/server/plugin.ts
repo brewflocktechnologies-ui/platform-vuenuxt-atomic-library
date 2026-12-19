@@ -3,6 +3,7 @@ import { defineNitroPlugin, useRuntimeConfig } from 'nitropack/runtime'
 import hooks from '#platform-theme-hooks'
 import { addNonce, makeNonce, policyFor, VARY } from '../../core/headers.js'
 import { pickMode, readCookie } from '../../core/mode.js'
+import { emitResolveEvents, tenantHash } from '../../core/events.js'
 import { resolveTheme } from '../../core/resolve.js'
 import type { ThemeRuntimeConfig } from '../../types.js'
 
@@ -35,9 +36,15 @@ export default defineNitroPlugin((nitroApp) => {
       readCookie(getRequestHeader(event, 'cookie'), config.modeCookie),
       getRequestHeader(event, 'sec-ch-prefers-color-scheme'),
     )
+    const started = performance.now()
     const theme = await resolveTheme(hooks, event, mode)
+    emitResolveEvents(hooks, config, theme, performance.now() - started)
     const nonce = config.cspNonce || config.csp.includes('{nonce}') ? makeNonce() : undefined
-    event.context.platformTheme = { ...theme, nonce }
+    event.context.platformTheme = {
+      ...theme,
+      nonce,
+      ...(config.vitals && theme.tenantId && { tenantHash: tenantHash(config, theme.tenantId) }),
+    }
 
     setResponseHeader(event, 'x-theme-key', theme.themeKey)
     appendResponseHeader(event, 'vary', VARY)

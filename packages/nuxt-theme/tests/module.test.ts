@@ -8,18 +8,20 @@ const kit = vi.hoisted(() => ({
   addServerHandler: vi.fn(),
   addServerPlugin: vi.fn(),
   warn: vi.fn(),
+  resolvePath: vi.fn(async () => '/nonexistent/dist/index.js'),
 }))
 vi.mock('@nuxt/kit', () => ({
   addImports: kit.addImports,
   addPlugin: kit.addPlugin,
   addServerHandler: kit.addServerHandler,
   addServerPlugin: kit.addServerPlugin,
+  resolvePath: kit.resolvePath,
   useLogger: () => ({ warn: kit.warn }),
   createResolver: () => ({ resolve: (p: string) => `/pkg/${p.replace('./', '')}` }),
   defineNuxtModule: (def: {
     meta: unknown
     defaults: unknown
-    setup: (o: unknown, n: unknown) => void
+    setup: (o: unknown, n: unknown) => unknown
   }) => ({
     getMeta: async () => def.meta,
     getOptions: async () => def.defaults,
@@ -43,8 +45,8 @@ function fakeNuxt(options: Record<string, unknown> = {}) {
     },
   }
 }
-const run = (options: Partial<typeof DEFAULTS> & { hooks?: string }, nuxt: unknown) =>
-  (themeModule as unknown as { setup: (o: unknown, n: unknown) => void }).setup(
+const run = async (options: Partial<typeof DEFAULTS> & { hooks?: string }, nuxt: unknown) =>
+  (themeModule as unknown as { setup: (o: unknown, n: unknown) => Promise<void> }).setup(
     { ...DEFAULTS, ...options },
     nuxt,
   )
@@ -66,6 +68,8 @@ describe('nuxt theme module', () => {
       assetsBase: '/_theme',
       cspNonce: false,
       csp: '',
+      eventSalt: '',
+      vitals: { endpoint: '' },
     })
   })
 
@@ -79,9 +83,9 @@ describe('nuxt theme module', () => {
 })
 
 describe('setup', () => {
-  it('registers the server plugin, the files handler, the app plugin and the composables', () => {
+  it('registers the server plugin, the files handler, the app plugin and the composables', async () => {
     const { nuxt } = fakeNuxt()
-    run({}, nuxt)
+    await run({}, nuxt)
     expect(kit.addServerPlugin).toHaveBeenCalledWith('/pkg/runtime/server/plugin')
     expect(kit.addServerHandler).toHaveBeenCalledWith({
       route: '/_theme/**',
@@ -94,9 +98,9 @@ describe('setup', () => {
     ])
   })
 
-  it('puts the colour mode in the cookie, without the transition style that a strict policy blocks', () => {
+  it('puts the colour mode in the cookie, without the transition style that a strict policy blocks', async () => {
     const { nuxt } = fakeNuxt()
-    run({ modeCookie: 'my-mode' }, nuxt)
+    await run({ modeCookie: 'my-mode' }, nuxt)
     expect((nuxt.options as Record<string, unknown>).colorMode).toEqual({
       storage: 'cookie',
       storageKey: 'my-mode',
@@ -104,38 +108,38 @@ describe('setup', () => {
     })
   })
 
-  it("keeps the app's own colour mode choices", () => {
+  it("keeps the app's own colour mode choices", async () => {
     const { nuxt } = fakeNuxt({ colorMode: { storage: 'localStorage', disableTransition: true } })
-    run({}, nuxt)
+    await run({}, nuxt)
     expect((nuxt.options as Record<string, unknown>).colorMode).toMatchObject({
       storage: 'localStorage',
       disableTransition: true,
     })
   })
 
-  it('gives the runtime its settings, and turns the nonce on when the policy has a placeholder', () => {
+  it('gives the runtime its settings, and turns the nonce on when the policy has a placeholder', async () => {
     const a = fakeNuxt()
-    run({}, a.nuxt)
+    await run({}, a.nuxt)
     expect(a.nuxt.options.runtimeConfig).toMatchObject({
       platformTheme: { modeCookie: 'p-mode', assetsBase: '/_theme', cspNonce: false, csp: '' },
     })
     const b = fakeNuxt()
-    run({ csp: "script-src 'nonce-{nonce}'" }, b.nuxt)
+    await run({ csp: "script-src 'nonce-{nonce}'" }, b.nuxt)
     expect(b.nuxt.options.runtimeConfig).toMatchObject({ platformTheme: { cspNonce: true } })
     const c = fakeNuxt()
-    run({ cspNonce: true }, c.nuxt)
+    await run({ cspNonce: true }, c.nuxt)
     expect(c.nuxt.options.runtimeConfig).toMatchObject({ platformTheme: { cspNonce: true } })
   })
 
-  it('points the hooks alias at the app file, or at the baseline-only stub', () => {
+  it('points the hooks alias at the app file, or at the baseline-only stub', async () => {
     const withHooks = fakeNuxt()
-    run({ hooks: '~~/server/theme-hooks' }, withHooks.nuxt)
+    await run({ hooks: '~~/server/theme-hooks' }, withHooks.nuxt)
     const nitro: { alias?: Record<string, string> } = { alias: { other: 'x' } }
     withHooks.hooks['nitro:config']!(nitro)
     expect(nitro.alias).toEqual({ other: 'x', '#platform-theme-hooks': '~~/server/theme-hooks' })
 
     const without = fakeNuxt()
-    run({}, without.nuxt)
+    await run({}, without.nuxt)
     const bare: { alias?: Record<string, string> } = {}
     without.hooks['nitro:config']!(bare)
     expect(bare.alias).toEqual({ '#platform-theme-hooks': '/pkg/runtime/server/no-hooks' })
@@ -143,26 +147,61 @@ describe('setup', () => {
 
   it.each(['themes', '/a//b', '/a/../b', '/a b', '/_theme/', ''])(
     'refuses the assets path %j',
-    (assetsBase) => {
-      expect(() => run({ assetsBase }, fakeNuxt().nuxt)).toThrow(/assetsBase/)
+    async (assetsBase) => {
+      await expect(run({ assetsBase }, fakeNuxt().nuxt)).rejects.toThrow(/assetsBase/)
     },
   )
 
-  it.each(['', 'a;b', 'a b', 'x'.repeat(41), 'a=b'])('refuses the cookie name %j', (modeCookie) => {
-    expect(() => run({ modeCookie }, fakeNuxt().nuxt)).toThrow(/modeCookie/)
-  })
+  it.each(['', 'a;b', 'a b', 'x'.repeat(41), 'a=b'])(
+    'refuses the cookie name %j',
+    async (modeCookie) => {
+      await expect(run({ modeCookie }, fakeNuxt().nuxt)).rejects.toThrow(/modeCookie/)
+    },
+  )
 
-  it('warns when another module has taken the colour mode away from the cookie', () => {
+  it('warns when another module has taken the colour mode away from the cookie', async () => {
     const ok = fakeNuxt()
-    run({}, ok.nuxt)
+    await run({}, ok.nuxt)
     ok.hooks['modules:done']!()
     expect(kit.warn).not.toHaveBeenCalled()
 
     const bad = fakeNuxt()
-    run({}, bad.nuxt)
+    await run({}, bad.nuxt)
     ;(bad.nuxt.options as Record<string, unknown>).colorMode = { storage: 'localStorage' }
     bad.hooks['modules:done']!()
     expect(kit.warn).toHaveBeenCalledOnce()
     expect(kit.warn.mock.calls[0]![0]).toContain('before @nuxt/ui')
+  })
+
+  describe('web-vitals helper', () => {
+    const pluginSources = () => kit.addPlugin.mock.calls.map((c) => (c[0] as { src: string }).src)
+
+    it('is off by default: no plugin, nothing in the public settings', async () => {
+      const f = fakeNuxt()
+      await run({}, f.nuxt)
+      expect(pluginSources().some((s) => s.includes('vitals'))).toBe(false)
+      expect((f.nuxt.options.runtimeConfig as Record<string, unknown>).public).toBeUndefined()
+    })
+
+    it('is added, with the address, when the app gives one', async () => {
+      const f = fakeNuxt()
+      await run({ vitals: { endpoint: '/api/vitals' } }, f.nuxt)
+      expect(pluginSources().some((s) => s.includes('vitals'))).toBe(true)
+      const rc = f.nuxt.options.runtimeConfig as {
+        public: { platformThemeVitals: { endpoint: string } }
+        platformTheme: { vitals: boolean }
+      }
+      expect(rc.public.platformThemeVitals.endpoint).toBe('/api/vitals')
+      expect(rc.platformTheme.vitals).toBe(true)
+    })
+
+    it.each(['javascript:alert(1)', 'http://x.test/v', '//evil.test/v', 'vitals'])(
+      'refuses the address %s',
+      async (endpoint) => {
+        await expect(run({ vitals: { endpoint } }, fakeNuxt().nuxt)).rejects.toThrow(
+          /vitals\.endpoint/,
+        )
+      },
+    )
   })
 })

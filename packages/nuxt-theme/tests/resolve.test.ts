@@ -86,10 +86,12 @@ describe('the fallback chain', () => {
     expect(r.origin).toBe('last-known-good')
     expect(r.artifact).toBe(previous)
     expect(r.degradedReason).toContain('was not found')
+    expect(r.degradedCode).toBe('not-found')
     expect(onDegraded).toHaveBeenCalledWith({
       tenantId: 'northstar',
       servedWith: 'last-known-good',
       reason: r.degradedReason,
+      code: 'not-found',
     })
   })
 
@@ -105,6 +107,7 @@ describe('the fallback chain', () => {
     )
     const r = await resolveTheme(hooksFor('northstar', source), {}, 'light')
     expect(r.origin).toBe('last-known-good')
+    expect(r.degradedCode).toBe('invalid')
   })
 
   it("does not serve another tenant's artefact", async () => {
@@ -127,7 +130,10 @@ describe('the fallback chain', () => {
     )
     expect(r).toMatchObject({ origin: 'baseline', tenantId: 'northstar' })
     expect(r.degradedReason).toContain('no revision is set')
-    expect(onDegraded).toHaveBeenCalledWith(expect.objectContaining({ servedWith: 'baseline' }))
+    expect(r.degradedCode).toBe('no-revision')
+    expect(onDegraded).toHaveBeenCalledWith(
+      expect.objectContaining({ servedWith: 'baseline', code: 'no-revision' }),
+    )
   })
 
   it('is the baseline when both revisions fail, with both reasons', async () => {
@@ -153,6 +159,7 @@ describe('the fallback chain', () => {
     const r = await resolveTheme(hooksFor('northstar', source), {}, 'light')
     expect(r.origin).toBe('baseline')
     expect(r.degradedReason).toContain('the store failed (connection reset)')
+    expect(r.degradedCode).toBe('store-failed')
   })
 
   it('treats a pointer that is not a revision as missing', async () => {

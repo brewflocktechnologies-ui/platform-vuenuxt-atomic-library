@@ -28,3 +28,6 @@ apps/nuxt-fixture/*.log
 
 # Compiled demo tenants for the Storybook toolbar.
 apps/storybook/src/generated
+
+# Software bills of materials are made on release
+sbom/

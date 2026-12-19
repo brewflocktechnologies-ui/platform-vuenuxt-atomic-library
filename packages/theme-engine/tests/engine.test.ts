@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { primaryPaletteVerdicts } from '@brewflocktechnologies-ui/ui-tokens/theme'
 import { compile, compileToCss, assertSafeVars } from '../src/compile'
 import { APPROVED_FONT_FAMILIES } from '../src/assets/fonts'
+import { CSS_GZIP_LIMIT } from '../src/contract'
 import { presetNames, presetPackage } from '../src/preset'
 import { validate } from '../src/validate'
 import {
@@ -485,5 +486,31 @@ describe('CSS', () => {
         vars: { shared: { '--ui-radius': '@import x' }, light: {}, dark: {} },
       }),
     ).toThrow(/Unsafe/)
+  })
+})
+
+describe('the stylesheet weighs little', () => {
+  it('reports its size after gzip in the artefact, within the limit, and the schema allows it', () => {
+    for (const name of goodTenants) {
+      const result = compile(loadFixture(name))
+      if (!result.ok) throw new Error(`${name} does not compile`)
+      const bytes = result.artifact.report.cssGzipBytes
+      expect(bytes, name).toBeGreaterThan(20)
+      expect(bytes, name).toBeLessThan(CSS_GZIP_LIMIT)
+      expect(artifactSchema(result.artifact), name).toBe(true)
+    }
+  })
+
+  it('refuses a stylesheet over the limit, and says how big it is', () => {
+    const result = compile(loadFixture('bloom'), { cssGzipLimit: 100 })
+    expect(result.ok).toBe(false)
+    if (result.ok) return
+    expect(result.errors).toHaveLength(1)
+    expect(result.errors[0]).toMatchObject({ code: 'css-too-large', severity: 'error' })
+    expect(result.errors[0]!.message).toMatch(/is \d+\.\d KB compressed, over the limit of 0\.1 KB/)
+  })
+
+  it('is 12 KB by default', () => {
+    expect(CSS_GZIP_LIMIT).toBe(12288)
   })
 })

@@ -3,6 +3,7 @@ import { createError, defineEventHandler, getRequestURL, setResponseHeader } fro
 import { useRuntimeConfig } from 'nitropack/runtime'
 import hooks from '#platform-theme-hooks'
 import { cachedCss } from '../../core/css.js'
+import { emitThemeEvent } from '../../core/events.js'
 import type { ThemeRuntimeConfig } from '../../types.js'
 
 const TENANT = /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/
@@ -55,7 +56,11 @@ export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'x-content-type-options', 'nosniff')
   if (css) {
     setResponseHeader(event, 'content-type', 'text/css; charset=utf-8')
-    return cachedCss(artifact, config.assetsBase).text
+    return cachedCss(artifact, config.assetsBase, (hit) =>
+      emitThemeEvent(hooks, config, hit ? 'theme.cache_hit' : 'theme.cache_miss', tenantId, {
+        revision,
+      }),
+    ).text
   }
 
   const listed = artifact.assets.find((a: { path: string }) => a.path === file)

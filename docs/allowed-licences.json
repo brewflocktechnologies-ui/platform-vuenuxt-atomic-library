@@ -1,0 +1,29 @@
+{
+  "comment": "Licences the production dependency tree may use. An 'A OR B' expression passes when one side is allowed. Anything else fails `pnpm licences:check` until it is added here with a reason, or listed under exceptions.",
+  "allowed": [
+    "MIT",
+    "ISC",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "0BSD",
+    "BlueOak-1.0.0",
+    "CC0-1.0",
+    "Python-2.0",
+    "CC-BY-4.0",
+    "MPL-2.0"
+  ],
+  "notes": {
+    "CC-BY-4.0": "caniuse-lite is browser-support data, not code. It needs attribution, which its package carries.",
+    "MPL-2.0": "lightningcss is used unmodified as a build tool (through Tailwind). MPL-2.0 applies to its own files only.",
+    "Python-2.0": "argparse, a build-time dependency."
+  },
+  "exceptions": [
+    {
+      "name": "vaul-vue",
+      "licence": "Unknown",
+      "reason": "A dependency of @nuxt/ui (the drawer). The package declares no licence and ships no licence file. Its repository is public. Needs a decision from whoever owns legal review: ask the maintainers to add a licence, or stop using the drawer.",
+      "reviewedBy": null
+    }
+  ]
+}

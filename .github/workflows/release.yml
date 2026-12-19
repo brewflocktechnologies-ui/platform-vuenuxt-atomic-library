@@ -23,7 +23,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     outputs:
-      published: ${{ steps.changesets.outputs.published }}
+      published: ${{ steps.changesets.outputs.published == 'true' || steps.detect.outputs.published == 'true' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,13 +50,46 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # npm provenance only works against npmjs.com for public repos. For GitHub Packages, the build
           # is attested below instead.
-      - name: Attest the published build
-        if: steps.changesets.outputs.published == 'true'
+      # The changesets action reports `published` from the text `changeset publish` prints, which did not match
+      # after 0.1.0 and 0.2.0, so the steps below were skipped. A publish also tags the commit with each
+      # package's name and version, so the tags on this commit say what was published, whatever the action
+      # reported.
+      - name: Find what was published (the tags on this commit)
+        id: detect
+        run: |
+          TAGS=$(git tag --points-at HEAD | grep '^@brewflocktechnologies-ui/' || true)
+          echo "tags<<EOF" >> "$GITHUB_OUTPUT"
+          echo "$TAGS" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+          if [ -n "$TAGS" ]; then echo "published=true" >> "$GITHUB_OUTPUT"; else echo "published=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Make a software bill of materials for each published package
+        if: steps.detect.outputs.published == 'true'
+        run: node scripts/sbom.mjs --out sbom
+      - name: Attest the published build and the bills of materials
+        if: steps.detect.outputs.published == 'true'
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: |
             packages/tokens/dist/**
             packages/ui-kit/dist/**
+            packages/theme-engine/dist/**
+            packages/nuxt-theme/dist/**
+            sbom/*.cdx.json
+      - name: Attach each bill of materials to its release
+        if: steps.detect.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAGS: ${{ steps.detect.outputs.tags }}
+        run: |
+          for tag in $TAGS; do
+            file="sbom/$(echo "${tag#@}" | sed 's#/#-#; s#@#-#').cdx.json"
+            if [ -f "$file" ]; then gh release upload "$tag" "$file" --clobber; else echo "No bill of materials for $tag"; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: steps.detect.outputs.published == 'true'
+        with:
+          name: sbom
+          path: sbom
 
   storybook:
     needs: release

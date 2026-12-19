@@ -1,0 +1,54 @@
+name: Security nightly
+
+# New advisories appear without any code change, so the advisory checks that run on each pull request also run
+# every night. A failure opens (or updates) an issue.
+on:
+  schedule:
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+  issues: write
+
+env:
+  GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  advisories:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: pnpm audit, judged by who ships the package
+        id: audit
+        run: node scripts/audit-check.mjs --summary
+        continue-on-error: true
+      - name: OSV scan of the lockfile
+        id: osv
+        run: |
+          docker run --rm -v "$PWD:/src:ro" ghcr.io/google/osv-scanner:v2.8.0 scan source --lockfile=/src/pnpm-lock.yaml --format json > osv.json || test -s osv.json
+          node scripts/osv-check.mjs osv.json --summary
+        continue-on-error: true
+      - name: Open an issue when either check failed
+        if: steps.audit.outcome == 'failure' || steps.osv.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = 'Security nightly: a dependency advisory blocks'
+            const body = `The nightly advisory checks failed: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\nSee the job summary for the advisory and the package. Fix by updating the dependency, or accept it for a short time in docs/audit-exceptions.json or docs/osv-exceptions.json with a reason and a name.`
+            const { data: open } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: 'security-nightly' })
+            if (open.length) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: open[0].number, body })
+            } else {
+              await github.rest.issues.create({ ...context.repo, title, body, labels: ['security-nightly'] })
+            }
+      - name: Fail the run when a check failed
+        if: steps.audit.outcome == 'failure' || steps.osv.outcome == 'failure'
+        run: exit 1

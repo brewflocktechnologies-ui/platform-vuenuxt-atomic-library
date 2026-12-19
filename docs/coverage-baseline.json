@@ -1,0 +1,16 @@
+{
+  "note": "The lowest thresholds each package's vitest config may have. A threshold goes up, never down: raise a number here when you raise it in the config. `pnpm coverage:check` fails if a config is below this file.",
+  "packages": {
+    "packages/tokens": { "statements": 81, "branches": 81 },
+    "packages/ui-kit": { "statements": 94, "branches": 88 },
+    "packages/eslint-plugin": { "statements": 97, "branches": 87 },
+    "packages/theme-engine": { "statements": 90, "branches": 90 },
+    "packages/nuxt-theme": { "statements": 90, "branches": 90 }
+  },
+  "folders": {
+    "packages/tokens": {
+      "src/contrast/**": { "statements": 90, "branches": 90 },
+      "src/theme/**": { "statements": 90, "branches": 90 }
+    }
+  }
+}

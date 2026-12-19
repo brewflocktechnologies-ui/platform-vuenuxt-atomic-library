@@ -1,4 +1,8 @@
-import type { ThemeArtifact } from '@brewflocktechnologies-ui/theme-engine'
+import type {
+  ThemeArtifact,
+  ThemeEvent,
+  ThemeReasonCode,
+} from '@brewflocktechnologies-ui/theme-engine'
 
 /** The revision a tenant currently uses. */
 export interface ThemePointer {
@@ -25,6 +29,8 @@ export interface DegradedInfo {
   servedWith: 'last-known-good' | 'baseline'
   /** In plain words, for a log line. */
   reason: string
+  /** The same reason as a code, which is safe to put in telemetry. */
+  code: ThemeReasonCode
 }
 
 /** What an app gives the module: who the tenant is, where its themes are, and what to do when one fails. */
@@ -37,6 +43,12 @@ export interface ThemeHooks {
   themeSource: ThemeSource
   /** Called once for each request that was served from the fallback chain. */
   onDegraded?(info: DegradedInfo): void
+  /**
+   * Receives the theme events (see `docs/observability.md`): a salted hash for the tenant, the revision, the outcome
+   * and a duration, and nothing else. Send them to your logs or metrics. An error thrown here is ignored, so telemetry
+   * can never break a page.
+   */
+  onThemeEvent?(event: ThemeEvent): void
 }
 
 export type ThemeMode = 'light' | 'dark'
@@ -51,6 +63,8 @@ export interface RequestTheme {
   origin: ThemeOrigin
   /** Why the current revision was not used, when `origin` is not `current` for a tenant. */
   degradedReason?: string
+  /** The reason as a code, for telemetry. */
+  degradedCode?: ThemeReasonCode
   mode: ThemeMode
   density: 'comfortable' | 'compact'
   /** `<tenantId>.<revision>.<mode>.<assetVersion>`: what a shared cache must key on. */
@@ -86,4 +100,9 @@ export interface ThemeRuntimeConfig {
   assetsBase: string
   cspNonce: boolean
   csp: string
+  /** Secret that makes the tenant hash in telemetry events. Empty means a new random one for each process. */
+  eventSalt: string
+  kitVersion?: string
+  /** The web-vitals helper is on: the server then makes the tenant hash the browser sends along. */
+  vitals?: boolean
 }

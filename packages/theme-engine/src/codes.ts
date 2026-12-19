@@ -40,6 +40,7 @@ export const ERROR_CODES = [
   'font-metadata-mismatch',
   'svg-cleaned',
   'asset-limit',
+  'css-too-large',
   'icon-collection-unknown',
   'icon-slot-unknown',
 ] as const

@@ -25,6 +25,12 @@ describe('cachedCss', () => {
   it('returns the same object for the same tenant and revision', () => {
     expect(cachedCss(northstar, '/_theme')).toBe(cachedCss(northstar, '/_theme'))
   })
+  it('says whether it was a hit', () => {
+    const seen: boolean[] = []
+    cachedCss(northstar, '/z', (hit) => seen.push(hit))
+    cachedCss(northstar, '/z', (hit) => seen.push(hit))
+    expect(seen).toEqual([false, true])
+  })
   it('keys on the assets base, so two bases do not share', () => {
     expect(cachedCss(northstar, '/a')).not.toBe(cachedCss(northstar, '/b'))
   })

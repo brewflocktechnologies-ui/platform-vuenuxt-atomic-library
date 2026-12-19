@@ -12,7 +12,10 @@ declare module '#imports' {
   export const useHead: (input: Record<string, unknown>) => void
   export const useRequestEvent: () => { context: Record<string, unknown> } | undefined
   export const useState: <T>(key: string, init?: () => T) => { value: T }
-  export const useRuntimeConfig: () => Record<string, unknown>
+  export const useRuntimeConfig: () => Record<string, unknown> & {
+    public: Record<string, unknown>
+  }
+  export const useRoute: () => { path: string; matched: Array<{ path: string }> }
 }
 declare module '#platform-theme-hooks' {
   const hooks: import('../types.js').ThemeHooks

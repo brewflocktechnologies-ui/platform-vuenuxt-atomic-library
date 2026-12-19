@@ -1,0 +1,4 @@
+{
+  "comment": "An advisory that reaches a published package may be accepted here until a date, with a reason and a name. Empty is the goal.",
+  "exceptions": []
+}

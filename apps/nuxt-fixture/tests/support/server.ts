@@ -26,6 +26,10 @@ export interface Running {
   ports: number[]
   /** A copy of the themes folder that this run owns and may change. */
   themesDir: string
+  /** The theme events the servers have logged so far (one JSON line each, `{ "themeEvent": … }`). */
+  events(): Array<Record<string, unknown>>
+  /** The web-vitals reports the servers have received (one JSON line each, `{ "vital": � }`). */
+  vitals(): Array<Record<string, unknown>>
   stop(): Promise<void>
 }
 
@@ -55,9 +59,12 @@ export async function startServers(
   cpSync(join(appDir, 'themes-data'), themesDir, { recursive: true })
   const children: ChildProcess[] = []
   const ports: number[] = []
+  const outputs: string[] = []
   for (let i = 0; i < (options.count ?? 1); i++) {
     const port = await freePort()
     let output = ''
+    outputs.push('')
+    const slot = outputs.length - 1
     const child = spawn(process.execPath, ['.output/server/index.mjs'], {
       cwd: appDir,
       env: {
@@ -71,7 +78,10 @@ export async function startServers(
       },
       stdio: ['ignore', 'pipe', 'pipe'],
     })
-    child.stdout?.on('data', (d) => (output += d))
+    child.stdout?.on('data', (d) => {
+      output += d
+      outputs[slot] += d
+    })
     child.stderr?.on('data', (d) => (output += d))
     children.push(child)
     ports.push(port)
@@ -80,6 +90,18 @@ export async function startServers(
   return {
     ports,
     themesDir,
+    events: () =>
+      outputs
+        .join('\n')
+        .split('\n')
+        .filter((l) => l.startsWith('{"themeEvent"'))
+        .map((l) => (JSON.parse(l) as { themeEvent: Record<string, unknown> }).themeEvent),
+    vitals: () =>
+      outputs
+        .join('\n')
+        .split('\n')
+        .filter((l) => l.startsWith('{"vital"'))
+        .map((l) => (JSON.parse(l) as { vital: Record<string, unknown> }).vital),
     async stop() {
       for (const c of children) c.kill()
       await Promise.all(

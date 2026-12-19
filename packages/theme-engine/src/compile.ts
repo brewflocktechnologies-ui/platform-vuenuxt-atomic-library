@@ -1,5 +1,7 @@
 import { fontFamilyToCss } from '@brewflocktechnologies-ui/ui-tokens/dtcg'
-import { CONTRACT, type ArtifactFont, type ThemeArtifact } from './contract.js'
+import { gzipSync } from 'fflate'
+import { CONTRACT, CSS_GZIP_LIMIT, type ArtifactFont, type ThemeArtifact } from './contract.js'
+import { problem } from './messages.js'
 import type { Normalized, ScaleName } from './normalize.js'
 import { SHADES } from './palette.js'
 import { sha256Hex } from './sha256.js'
@@ -101,7 +103,10 @@ export type ArtifactVars = ThemeArtifact['vars']
  * Validates and compiles a package. Same input, same artefact: keys are sorted, nothing in the hashed part
  * depends on the time or the machine, and `revision` is a hash of the output.
  */
-export function compile(files: PackageFiles, options: ValidateOptions = {}): CompileResult {
+export function compile(
+  files: PackageFiles,
+  options: ValidateOptions & { cssGzipLimit?: number } = {},
+): CompileResult {
   const result = validate(files, options)
   if (!result.ok || !result.theme || !result.normalized)
     return { ok: false, errors: result.errors, warnings: result.warnings }
@@ -135,6 +140,23 @@ export function compile(files: PackageFiles, options: ValidateOptions = {}): Com
     ...(icons.length ? { icons } : {}),
     report: result.report,
   }
+  // The stylesheet is what every page of the tenant loads, so its weight is limited.
+  const cssGzipBytes = gzipSync(new TextEncoder().encode(compileToCss(artifact)), {
+    level: 9,
+  }).length
+  const limit = options.cssGzipLimit ?? CSS_GZIP_LIMIT
+  if (cssGzipBytes > limit)
+    return {
+      ok: false,
+      errors: [
+        problem('css-too-large', {
+          size: (cssGzipBytes / 1024).toFixed(1),
+          max: Math.round((limit / 1024) * 10) / 10,
+        }),
+      ],
+      warnings: result.warnings,
+    }
+  artifact.report = { ...artifact.report, cssGzipBytes }
   return { ok: true, artifact, warnings: result.warnings, outputs: found?.outputs ?? {} }
 }
 

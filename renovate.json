@@ -1,12 +1,25 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
   "packageRules": [
     {
       "description": "A Nuxt UI release needs the parity and visual tests before the kit takes it.",
       "matchPackageNames": ["@nuxt/ui"],
       "labels": ["nuxt-ui-upgrade"],
       "groupName": "Nuxt UI"
+    },
+    {
+      "description": "Actions are pinned by digest, so a moved tag cannot change what runs. Updates arrive as one weekly pull request.",
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions",
+      "schedule": ["before 6am on monday"],
+      "pinDigests": true
+    },
+    {
+      "description": "Scanner images are pinned by version in the workflows.",
+      "matchPackageNames": ["ghcr.io/google/osv-scanner", "ghcr.io/gitleaks/gitleaks"],
+      "labels": ["security-tooling"]
     }
-  ]
+  ],
+  "vulnerabilityAlerts": { "labels": ["security"], "schedule": ["at any time"] }
 }

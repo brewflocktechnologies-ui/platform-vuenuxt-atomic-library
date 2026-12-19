@@ -28,6 +28,7 @@ const sample = {
   names: 'info',
   degrees: 10,
   family: 'Comic Sans',
+  size: '13.2',
   name: 'logo.svg',
   slot: 'brand',
   slots: 'assistant, brand',

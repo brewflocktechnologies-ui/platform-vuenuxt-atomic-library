@@ -117,7 +117,12 @@ export interface ThemeReport {
   /** Tenant tokens with no place in the canonical model. Kept under $extensions, never applied. */
   unknown: string[]
   warnings: ReportProblem[]
+  /** Size of the tenant's stylesheet (variables only) after gzip, in bytes. Held under `CSS_GZIP_LIMIT`. */
+  cssGzipBytes?: number
 }
+
+/** The most a tenant's stylesheet may weigh after gzip. Every page of the tenant loads it. */
+export const CSS_GZIP_LIMIT = 12 * 1024
 
 /** The immutable result of compiling a tenant package. */
 export interface ThemeArtifact {

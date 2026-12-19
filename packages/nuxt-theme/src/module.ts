@@ -4,9 +4,12 @@ import {
   addServerHandler,
   addServerPlugin,
   createResolver,
+  resolvePath,
   defineNuxtModule,
   useLogger,
 } from '@nuxt/kit'
+import { existsSync, readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 import type { NuxtModule } from '@nuxt/schema'
 import type { ThemeRuntimeConfig } from './types.js'
 
@@ -27,6 +30,16 @@ export interface ThemeModuleOptions {
    * choose a policy for you. Leave it empty to set the header yourself.
    */
   csp: string
+  /**
+   * A secret for the tenant hash in telemetry events. Set one (the same on every server) to follow a tenant over
+   * time. Empty means each process makes its own, so hashes differ between processes.
+   */
+  eventSalt: string
+  /**
+   * Report LCP, INP and CLS from real readers. Give the address that receives them (a POST of one small JSON
+   * body per metric). Empty means off: nothing is measured and nothing is sent.
+   */
+  vitals: { endpoint: string }
 }
 
 export const MODULE_NAME = '@brewflocktechnologies-ui/nuxt-theme'
@@ -36,6 +49,25 @@ export const DEFAULTS: ThemeModuleOptions = {
   assetsBase: '/_theme',
   cspNonce: false,
   csp: '',
+  eventSalt: '',
+  vitals: { endpoint: '' },
+}
+
+/** The kit's version, for telemetry. Left out when it cannot be found: it is only a label. */
+async function readKitVersion(): Promise<string | undefined> {
+  try {
+    const entry = await resolvePath('@brewflocktechnologies-ui/ui-kit')
+    const dir = dirname(entry)
+    for (const up of ['..', '../..']) {
+      const file = join(dir, up, 'package.json')
+      if (!existsSync(file)) continue
+      const pkg = JSON.parse(readFileSync(file, 'utf8')) as { name?: string; version?: string }
+      if (pkg.name === '@brewflocktechnologies-ui/ui-kit') return pkg.version
+    }
+  } catch {
+    /* not installed under that name */
+  }
+  return undefined
 }
 
 const ASSETS_BASE = /^\/[A-Za-z0-9._~/-]*[A-Za-z0-9._~-]$/
@@ -51,7 +83,7 @@ const themeModule: NuxtModule<ThemeModuleOptions> = defineNuxtModule<ThemeModule
     compatibility: { nuxt: '^4.0.0' },
   },
   defaults: DEFAULTS,
-  setup(options, nuxt) {
+  async setup(options, nuxt) {
     const logger = useLogger('platform-theme')
     const { resolve } = createResolver(import.meta.url)
 
@@ -80,14 +112,29 @@ const themeModule: NuxtModule<ThemeModuleOptions> = defineNuxtModule<ThemeModule
       ...colorMode,
     }
 
+    const vitalsEndpoint = options.vitals?.endpoint ?? ''
+    if (vitalsEndpoint && !/^(\/(?!\/)[^\s]*|https:\/\/[^\s]+)$/.test(vitalsEndpoint))
+      throw new Error(
+        `[platform-theme] vitals.endpoint must be a path on this site or an https address. Got "${vitalsEndpoint}".`,
+      )
+    const vitalsOn = vitalsEndpoint !== ''
+    const kitVersion = await readKitVersion()
     const config: ThemeRuntimeConfig = {
       modeCookie: options.modeCookie,
       assetsBase: options.assetsBase,
       cspNonce: options.cspNonce || options.csp.includes('{nonce}'),
       csp: options.csp,
+      eventSalt: options.eventSalt,
+      ...(kitVersion && { kitVersion }),
+      ...(vitalsOn && { vitals: true }),
     }
     const runtime = nuxt.options.runtimeConfig as unknown as Record<string, unknown>
     runtime.platformTheme = config
+    if (vitalsOn) {
+      const pub = (runtime.public ?? {}) as Record<string, unknown>
+      pub.platformThemeVitals = { endpoint: vitalsEndpoint, ...(kitVersion && { kitVersion }) }
+      runtime.public = pub
+    }
 
     nuxt.hook('nitro:config', (nitro) => {
       const target = nitro as { alias?: Record<string, string> }
@@ -102,6 +149,7 @@ const themeModule: NuxtModule<ThemeModuleOptions> = defineNuxtModule<ThemeModule
       handler: resolve('./runtime/server/files'),
     })
     addPlugin({ src: resolve('./runtime/plugin'), mode: 'all' })
+    if (vitalsOn) addPlugin({ src: resolve('./runtime/vitals'), mode: 'all' })
     addImports([
       { name: 'useThemeAssets', from: resolve('./runtime/composables') },
       { name: 'useRenderedTheme', from: resolve('./runtime/composables') },

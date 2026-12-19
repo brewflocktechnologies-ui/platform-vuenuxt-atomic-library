@@ -1,0 +1,11 @@
+{
+  "comment": "A package accepted for the OSV check until a date. `pnpm audit:check` must show that no published package ships it. Remove the entry as soon as the upstream fix lands.",
+  "exceptions": [
+    {
+      "package": "tar",
+      "until": "2027-03-31",
+      "reason": "Reached only through the Nuxt fixture app's build tooling (nitropack > @vercel/nft > @mapbox/node-pre-gyp > tar). No published package depends on it. The fix is a new major of tar that the upstream chain has not taken yet.",
+      "owner": null
+    }
+  ]
+}

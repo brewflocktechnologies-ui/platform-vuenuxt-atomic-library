@@ -44,4 +44,6 @@ export default defineThemeHooks({
     return directory[host] ?? null
   },
   themeSource: source,
+  // The events are logged as JSON lines, as a log shipper would take them. The harness reads them back.
+  onThemeEvent: (event) => console.log(JSON.stringify({ themeEvent: event })),
 })

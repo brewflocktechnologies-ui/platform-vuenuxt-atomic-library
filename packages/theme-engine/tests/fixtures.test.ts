@@ -26,6 +26,8 @@ const BUILT_IN_TESTS: Record<string, string> = {
   'font-metadata-mismatch': 'Step 03: fonts.test.ts, a declared weight that the file does not have',
   'svg-cleaned': 'Step 03: svg.test.ts, harmless extras removed from a logo (a warning)',
   'asset-limit': 'Step 03: fonts.test.ts, more than four weights or six font files',
+  'css-too-large':
+    'Step 07: engine.test.ts, a stylesheet over the size limit (built with a small limit)',
   'font-licence-missing':
     'Step 03: the manifest names a font with no licence confirmation (the schema also stops this earlier)',
 }

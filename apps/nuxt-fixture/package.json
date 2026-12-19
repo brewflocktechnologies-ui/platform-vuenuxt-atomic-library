@@ -10,7 +10,8 @@
     "typecheck": "nuxt prepare && vue-tsc --noEmit",
     "test:e2e": "playwright test",
     "test:isolation": "playwright test tests/isolation.spec.ts",
-    "test:browser": "playwright test tests/browser.spec.ts tests/security.spec.ts"
+    "test:browser": "playwright test tests/browser.spec.ts tests/security.spec.ts",
+    "test:lighthouse": "node tests/lighthouse.mjs"
   },
   "dependencies": {
     "@brewflocktechnologies-ui/nuxt-theme": "workspace:*",
@@ -25,6 +26,8 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^13.9.1",
     "typescript": "~5.9.0",
     "vue-tsc": "^3.0.0"
   }

@@ -42,9 +42,14 @@ export const cssPath = (assetsBase: string, tenantId: string, revision: string):
 const cache = new Map<string, RenderedCss>()
 const CACHE_LIMIT = 500
 
-export function cachedCss(artifact: ThemeArtifact, assetsBase: string): RenderedCss {
+export function cachedCss(
+  artifact: ThemeArtifact,
+  assetsBase: string,
+  onLookup?: (hit: boolean) => void,
+): RenderedCss {
   const key = `${assetsBase}|${artifact.tenantId}|${artifact.revision}`
   const hit = cache.get(key)
+  onLookup?.(hit !== undefined)
   if (hit) return hit
   const made = renderThemeCss(artifact, assetsBase)
   if (cache.size >= CACHE_LIMIT) cache.delete(cache.keys().next().value as string)

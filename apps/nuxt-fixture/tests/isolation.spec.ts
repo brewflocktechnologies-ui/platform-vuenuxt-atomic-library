@@ -315,6 +315,9 @@ for (const processes of [1, 4]) {
       })
       expect(before.slice(0, 5), `${before.length} mismatches before the change`).toEqual([])
 
+      const degradedBefore = run.events().filter((e) => e.name === 'theme.degraded').length
+      expect(degradedBefore, 'no fallback before anything is broken').toBe(0)
+
       // 1. northstar: its artefact and its last known good file cannot be read at all.
       rmSync(join(dir, 'northstar', 'revisions', `${current.northstar.revision}.json`))
       rmSync(join(dir, 'northstar', 'last-known-good.json'))
@@ -338,6 +341,37 @@ for (const processes of [1, 4]) {
       })
       expect(after.slice(0, 5), `${after.length} mismatches after the change`).toEqual([])
 
+      // The fallbacks were reported, and the reports hold no tenant name, colour or address.
+      const events = run.events()
+      const degraded = events.filter((e) => e.name === 'theme.degraded')
+      expect(degraded.length).toBeGreaterThan(0)
+      expect(new Set(degraded.map((e) => e.outcome))).toEqual(
+        new Set(['baseline', 'last-known-good']),
+      )
+      expect(new Set(degraded.map((e) => e.tenant)).size).toBe(2)
+      expect(degraded.find((e) => e.outcome === 'last-known-good')).toMatchObject({
+        reason: 'invalid',
+      })
+      expect(events.some((e) => e.name === 'theme.error')).toBe(true)
+      const text = JSON.stringify(events)
+      for (const forbidden of [
+        'northstar',
+        'bloom',
+        'trailhead',
+        'fontco',
+        '#',
+        'oklch',
+        'http',
+        '@',
+        '?',
+      ])
+        expect(text, `an event contains "${forbidden}"`).not.toContain(forbidden)
+      expect(
+        events.every(
+          (e) => typeof e.tenant === 'string' && /^[0-9a-f]{12}$/.test(e.tenant as string),
+        ),
+      ).toBe(true)
+
       // The broken revision's stylesheet is not served; the one bloom falls back to is.
       const port = run.ports[0]!
       expect(
@@ -346,6 +380,18 @@ for (const processes of [1, 4]) {
       expect(
         (await get(port, 'bloom.localhost', `/_theme/bloom/${previous.bloom.revision}.css`)).status,
       ).toBe(200)
+      // The cache is reported: the first look at a stylesheet is a miss, the next one a hit.
+      for (let n = 0; n < 2; n++)
+        await get(
+          port,
+          'trailhead.localhost',
+          `/_theme/trailhead/${current.trailhead.revision}.css`,
+        )
+      await get(port, 'northstar.localhost', `/_theme/northstar/${previous.northstar.revision}.css`)
+      const cache = run.events().map((e) => e.name)
+      expect(cache).toContain('theme.cache_hit')
+      expect(cache).toContain('theme.cache_miss')
+
       // Another tenant's files are still there.
       expect(
         (

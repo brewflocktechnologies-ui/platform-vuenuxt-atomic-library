@@ -26,6 +26,7 @@
       "typography.family.sans"
     ],
     "unknown": [],
-    "warnings": []
+    "warnings": [],
+    "cssGzipBytes": 58
   }
 }

@@ -58,6 +58,7 @@
     ],
     "defaulted": [],
     "unknown": [],
-    "warnings": []
+    "warnings": [],
+    "cssGzipBytes": 305
   }
 }

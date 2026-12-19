@@ -79,7 +79,7 @@
       "name": "whole kit, bundled and gzipped (Vue, Nuxt UI, VueUse, the virtual list and the tokens are not counted)",
       "path": "dist/index.js",
       "gzip": true,
-      "limit": "60 kB",
+      "limit": "45 kB",
       "ignore": [
         "vue",
         "vue-router",

@@ -30,12 +30,14 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "check:package": "publint && attw --pack . --profile esm-only"
+    "check:package": "publint && attw --pack . --profile esm-only",
+    "size": "size-limit"
   },
   "dependencies": {
     "@nuxt/kit": "^4.7.1",
     "@nuxt/schema": "^4.7.1",
-    "h3": "^1.15.11"
+    "h3": "^1.15.11",
+    "web-vitals": "^6.2.3"
   },
   "peerDependencies": {
     "@brewflocktechnologies-ui/theme-engine": "workspace:^",
@@ -46,11 +48,14 @@
   "devDependencies": {
     "@brewflocktechnologies-ui/theme-engine": "workspace:*",
     "@brewflocktechnologies-ui/ui-kit": "workspace:*",
+    "@size-limit/esbuild": "^14.3.0",
+    "@size-limit/file": "^14.3.0",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "5.1.2",
+    "nitropack": "^2.14.0",
+    "size-limit": "^14.3.0",
     "typescript": "~5.9.0",
     "vitest": "^5.1.2",
-    "nitropack": "^2.14.0",
     "vue": "^3.5.0"
   }
 }

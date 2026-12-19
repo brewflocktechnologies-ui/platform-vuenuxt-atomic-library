@@ -40,7 +40,8 @@
     "test:coverage": "pnpm build:schemas && vitest run --coverage",
     "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints schemas/theme-package.schema.json schemas/theme-artifact.schema.json schemas/canonical-required.json",
     "build:schemas": "node scripts/embed-schemas.mjs",
-    "curves:write": "tsx scripts/build-curves.ts"
+    "curves:write": "tsx scripts/build-curves.ts",
+    "size": "size-limit"
   },
   "dependencies": {
     "@brewflocktechnologies-ui/ui-tokens": "workspace:^",
@@ -51,13 +52,32 @@
     "htmlparser2": "^12.0.0"
   },
   "devDependencies": {
+    "@size-limit/esbuild": "^14.3.0",
+    "@size-limit/file": "^14.3.0",
     "@types/culori": "^4.0.1",
     "@types/fontkit": "^2.0.9",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "5.1.2",
     "fast-check": "^4.0.0",
+    "size-limit": "^14.3.0",
     "tsx": "^4.23.15",
     "typescript": "~5.9.0",
     "vitest": "^5.1.2"
-  }
+  },
+  "size-limit": [
+    {
+      "name": "in a browser: check an artefact (verifyArtifact and the hashing it needs)",
+      "path": "dist/index.js",
+      "import": "{ verifyArtifact }",
+      "gzip": true,
+      "limit": "8 kB"
+    },
+    {
+      "name": "in a browser: build the event for the telemetry (makeThemeEvent)",
+      "path": "dist/index.js",
+      "import": "{ makeThemeEvent }",
+      "gzip": true,
+      "limit": "2 kB"
+    }
+  ]
 }

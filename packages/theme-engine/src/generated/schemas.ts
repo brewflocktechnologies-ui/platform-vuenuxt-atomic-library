@@ -292,6 +292,11 @@ export const artifactSchema = {
         "warnings"
       ],
       "properties": {
+        "cssGzipBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12288
+        },
         "mapped": {
           "type": "array",
           "items": {

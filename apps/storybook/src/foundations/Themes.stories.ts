@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Use the toolbar: Mode, Density, Direction and Tenant. Tenant colours apply from Step 05.',
+          'Use the toolbar: Mode, Density, Direction and Tenant. The Tenant menu applies a compiled demo tenant.',
       },
     },
   },

@@ -62,6 +62,8 @@ const TEXT: Partial<Record<ErrorCode, Text>> = {
     `The icon ${p.id} is not in an installed collection. Use one of: ${p.collections}.`,
   'icon-slot-unknown': (p) => `The icon slot ${p.slot} is not available. Slots: ${p.slots}.`,
   'asset-limit': (p) => `The package has more ${p.what} than the limit of ${p.max}.`,
+  'css-too-large': (p) =>
+    `The theme's stylesheet is ${p.size} KB compressed, over the limit of ${p.max} KB. Remove tokens the theme does not need.`,
 }
 
 /** Codes that are worth knowing but do not stop a theme. */
