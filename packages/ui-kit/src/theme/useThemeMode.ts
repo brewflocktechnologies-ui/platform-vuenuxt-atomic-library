@@ -13,6 +13,9 @@ export type ThemeModePreference = 'light' | 'dark' | 'auto'
  */
 export function useThemeMode() {
   const state = inject(themeStateKey, null)
+  // A host that owns the mode (the Nuxt module, with its cookie) is the one source of truth.
+  if (state?.modeBinding)
+    return { preference: state.modeBinding.preference, resolved: state.modeBinding.resolved }
   const mode = useColorMode<'light' | 'dark'>({
     attribute: 'class',
     modes: { light: 'light', dark: 'dark' },

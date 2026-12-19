@@ -88,11 +88,11 @@ Type-check with `vue-tsc`, as Nuxt UI itself requires.
 
 There are three ways to give a tenant its theme. Pick by what your app is.
 
-| Your app                                          | Use                                                               |
-| ------------------------------------------------- | ----------------------------------------------------------------- |
-| A single-page app with one tenant per browser tab | `applyTenantTheme` with a seed (deprecated, see below)            |
-| A page that shows several tenants, or a preview   | `<PThemeProvider>` with an artefact                               |
-| A server-rendered Nuxt app                        | The Nuxt module (`@brewflocktechnologies-ui/nuxt-theme`, Step 05) |
+| Your app                                          | Use                                                      |
+| ------------------------------------------------- | -------------------------------------------------------- |
+| A single-page app with one tenant per browser tab | `applyTenantTheme` with a seed (deprecated, see below)   |
+| A page that shows several tenants, or a preview   | `<PThemeProvider>` with an artefact                      |
+| A server-rendered Nuxt app                        | The Nuxt module (`@brewflocktechnologies-ui/nuxt-theme`) |
 
 ### A scoped theme
 
@@ -105,6 +105,47 @@ An artefact is what `theme-engine compile` writes. `<PThemeProvider>` shows its 
 ```
 
 Dialogs, popovers and toasts opened inside it are drawn inside it, so they follow its theme and mode. See its usage page in Storybook for the limits.
+
+### The Nuxt module
+
+For a Nuxt 4 app that serves many tenants, the module picks the tenant on every request, checks the tenant's theme, and writes its colours, density and mode into the server HTML, so the first paint is already right and there is no flash.
+
+```ts
+// nuxt.config.ts: list the module BEFORE @nuxt/ui
+export default defineNuxtConfig({
+  modules: ['@brewflocktechnologies-ui/nuxt-theme', '@nuxt/ui'],
+  platformTheme: { hooks: '~~/server/theme-hooks' },
+})
+```
+
+```ts
+// server/theme-hooks.ts
+import { defineThemeHooks } from '@brewflocktechnologies-ui/nuxt-theme/hooks'
+
+export default defineThemeHooks({
+  // From a trusted place only: the host name through your own directory, or a signed-in session.
+  // Never a query string, and never a header the browser can set.
+  resolveTenant: (event) => tenantForHost(getRequestHost(event)),
+  themeSource: {
+    getPointer: (tenantId) => store.pointer(tenantId), // { revision }
+    getArtifact: (tenantId, revision) => store.artifact(tenantId, revision),
+    getLastKnownGood: (tenantId) => store.lastKnownGood(tenantId), // optional
+    getAsset: (tenantId, revision, file) => store.file(tenantId, revision, file), // logo, favicon, fonts
+  },
+  onDegraded: (info) => log.warn(info), // optional: a request fell back
+})
+```
+
+What it does, and what it needs from you:
+
+- **One tenant for each request.** Nothing is kept between requests, except stylesheets cached by their content hash. A theme that fails its checks (shape, safe values, revision hash, same tenant) is never used: the last known good revision is tried, then the baseline. The response header `x-theme-source` says which.
+- **The mode is in a cookie** (`p-mode` by default), so the server knows it. The module sets this for Nuxt UI's colour mode. If you set `colorMode` yourself, keep `storage: 'cookie'` and the same `storageKey`; the module warns when they differ. It also turns off the colour mode's transition style (`disableTransition: false`), because that style has no nonce.
+- **Shared caches.** Every themed response sends `Vary: Cookie, Host, Sec-CH-Prefers-Color-Scheme`, and `x-theme-key` names the tenant, revision, mode and file version.
+- **Files** come from `/_theme/<tenant>/<revision>.css` and `/_theme/<tenant>/<revision>/<file>`, checked against the artefact's hashes, cached for ever, and sent with a sandbox policy. Change the base path with `assetsBase`.
+- **A strict Content-Security-Policy** works. Set `csp` (with `{nonce}` where the response's nonce goes) or `cspNonce: true` and send your own header. The module adds the nonce to every inline script and style it can see. Two things in a Nuxt UI app add their own inline style and need a setting: use `icon: { mode: 'svg' }` (the default mode adds a style element when an icon is first drawn), and keep `colorMode.disableTransition: false`.
+- **In pages**, use the kit as usual. `useRenderedTheme()` gives the tenant's name, logo, favicon and origin (`current`, `last-known-good` or `baseline`). A tenant's name is text from a tenant: render it with `{{ }}`, never `v-html`.
+
+The module and the kit share one theme state. `PThemeToggle` and `useThemeMode()` follow Nuxt's colour mode in a Nuxt app, with no second source of truth.
 
 ### State is per app
 

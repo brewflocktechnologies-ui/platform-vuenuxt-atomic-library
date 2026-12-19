@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { createApp, h, nextTick } from 'vue'
+import { createApp, h, nextTick, ref } from 'vue'
 import { PlatformUI } from '../src/plugin'
 import {
   FAVICON_LIMITS,
@@ -10,6 +10,7 @@ import {
   applyTenantTheme,
   clearTenantTheme,
   createThemeState,
+  themeStateKey,
   readCachedTheme,
   themeBootstrapScript,
   useDensity,
@@ -217,6 +218,15 @@ describe('composables use the state of their own app', () => {
     expect(out.density.value).toBe('comfortable')
   })
 
+  it('PlatformUI keeps a theme state that the host already provided', () => {
+    const state = createThemeState({ mode: 'dark' })
+    const app = createApp({ render: () => h('div') })
+    app.provide(themeStateKey, state)
+    app.use(PlatformUI, { theme: { mode: 'light' } })
+    expect(app.runWithContext(() => useTheme())).toBe(state)
+    expect(state.mode.value).toBe('dark')
+  })
+
   it('useDensity says what to do when PlatformUI is missing', () => {
     expect(() => useDensity()).toThrow(/Install PlatformUI first/)
   })
@@ -230,6 +240,26 @@ describe('composables use the state of their own app', () => {
     await nextTick()
     expect(out.state.mode.value).toBe('light')
     app.unmount()
+  })
+
+  it('useThemeMode defers to a host that owns the colour mode', () => {
+    const preference = ref<'light' | 'dark' | 'auto'>('dark')
+    const resolved = ref<'light' | 'dark'>('dark')
+    const state = createThemeState()
+    state.modeBinding = { preference, resolved }
+    let seen: ReturnType<typeof useThemeMode> | undefined
+    const app = createApp({
+      setup() {
+        seen = useThemeMode()
+        return () => h('div')
+      },
+    })
+    app.provide(themeStateKey, state)
+    app.mount(document.createElement('div'))
+    expect(seen!.preference).toBe(preference)
+    expect(seen!.resolved).toBe(resolved)
+    seen!.preference.value = 'light'
+    expect(preference.value).toBe('light')
   })
 
   it('useTenantTheme reads the cache into its own ref and keeps it per app', () => {

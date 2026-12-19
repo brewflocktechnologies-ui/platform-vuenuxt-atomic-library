@@ -1,0 +1,31 @@
+{
+  "name": "nuxt-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:app": "node scripts/make-themes.mjs && nuxt build",
+    "dev": "nuxt dev",
+    "start": "node .output/server/index.mjs",
+    "typecheck": "nuxt prepare && vue-tsc --noEmit",
+    "test:e2e": "playwright test",
+    "test:isolation": "playwright test tests/isolation.spec.ts",
+    "test:browser": "playwright test tests/browser.spec.ts tests/security.spec.ts"
+  },
+  "dependencies": {
+    "@brewflocktechnologies-ui/nuxt-theme": "workspace:*",
+    "@brewflocktechnologies-ui/theme-engine": "workspace:*",
+    "@brewflocktechnologies-ui/ui-kit": "workspace:*",
+    "@iconify-json/lucide": "^1.2.165",
+    "@nuxt/ui": "4.13.3",
+    "nuxt": "4.7.1",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.0",
+    "vue-router": "^5.7.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "typescript": "~5.9.0",
+    "vue-tsc": "^3.0.0"
+  }
+}

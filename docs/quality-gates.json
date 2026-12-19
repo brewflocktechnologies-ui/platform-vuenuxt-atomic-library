@@ -39,6 +39,16 @@
     "contains": "pack-consumer"
   },
   {
+    "gate": "Each request gets one tenant's theme, in one process and in four, under load and under failure",
+    "job": "nuxt-isolation",
+    "contains": "test:isolation"
+  },
+  {
+    "gate": "Server-rendered theme: no flash, no hydration warning, overlays, fonts and a strict Content-Security-Policy",
+    "job": "nuxt-browser",
+    "contains": "test:browser"
+  },
+  {
     "gate": "Documentation, lifecycle and parity story per component",
     "job": "docs",
     "contains": "docs:gate"

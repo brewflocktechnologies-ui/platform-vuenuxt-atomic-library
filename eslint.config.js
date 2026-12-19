@@ -16,6 +16,8 @@ export default tseslint.config(
       '**/storybook-static/**',
       '**/.artifacts/**',
       '**/coverage/**',
+      // The fixture app's build output and the files its tests make.
+      'apps/nuxt-fixture/{.nuxt,.output,.data,themes-data,test-results}/**',
       'packages/tokens/src/generated/**',
       '**/auto-imports.d.ts',
       '**/components.d.ts',
@@ -56,7 +58,20 @@ export default tseslint.config(
   ]),
   ...scope(ds.configs.app, [
     'apps/playground/src/**/*.{vue,ts}',
+    'apps/nuxt-fixture/app/**/*.{vue,ts}',
     'scripts/consumer-app/src/**/*.{vue,ts}',
   ]),
+  // The fixture is a Nuxt app: Nuxt auto-imports its own composables and the module's.
+  {
+    files: ['apps/nuxt-fixture/app/**/*.{vue,ts}'],
+    languageOptions: {
+      globals: {
+        useAsyncData: 'readonly',
+        useThemeAssets: 'readonly',
+        useRenderedTheme: 'readonly',
+        defineNuxtPlugin: 'readonly',
+      },
+    },
+  },
   prettier,
 )

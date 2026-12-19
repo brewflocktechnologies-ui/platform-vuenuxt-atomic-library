@@ -57,6 +57,13 @@ describe('derivePalette', () => {
     )
   })
 
+  it.each(['#0c00ea', '#0100dc', '#009e9f', '#af00f6', '#32fc00', '#dc00b2'])(
+    'keeps a brand colour on the edge of sRGB inside it after rounding: %s',
+    (color) => {
+      expect(checkScale(derivePalette(color).scale).outsideSrgb).toEqual([])
+    },
+  )
+
   it('pins the brand colour exactly (within half a ΔE)', () => {
     fc.assert(
       fc.property(hex, (color) => {

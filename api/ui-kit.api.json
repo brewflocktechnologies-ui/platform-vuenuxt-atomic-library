@@ -147,6 +147,7 @@
       "ThemeArtifactLike": "type ThemeArtifactLike",
       "themeBootstrapScript": "string",
       "ThemeMode": "type ThemeMode",
+      "ThemeModeBinding": "type ThemeModeBinding",
       "ThemeModePreference": "type ThemeModePreference",
       "ThemeScope": "type ThemeScope",
       "themeScopeKey": "InjectionKey<ThemeScope>",
@@ -162,7 +163,7 @@
       "useShortcuts": "(definitions: ShortcutDefinition[]) => () => void",
       "useTenantTheme": "() => { primary: Ref<string, string>; apply(seed: TenantSeed): SeedResult; clear(): void; }",
       "useTheme": "() => ThemeState",
-      "useThemeMode": "() => { preference: Ref<BasicColorSchema, BasicColorSchema>; resolved: ComputedRef<BasicColorMode>; }",
+      "useThemeMode": "() => { preference: Ref<\"light\" | \"dark\" | \"auto\", \"light\" | \"dark\" | \"auto\">; resolved: Readonly<Ref<ThemeMode, ThemeMode>>; }",
       "useThemeScope": "() => ThemeScope",
       "validateBrandingFile": "(file: { type: string; size: number; }, limits: { formats: readonly string[]; maxBytes: number; }, label?: string) => BrandingCheck",
       "validateTenantSeed": "(input: unknown) => SeedResult"

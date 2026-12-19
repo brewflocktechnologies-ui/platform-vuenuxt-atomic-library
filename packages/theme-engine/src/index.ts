@@ -33,4 +33,5 @@ export { validate, overridesFor, type ValidationResult, type ValidateOptions } f
 export { compile, compileToCss, buildVars, type CompileResult, type CssOptions } from './compile.js'
 export { presetPackage, presetNames } from './preset.js'
 export { renderReport, diffVars } from './report.js'
-export { sha256Integrity } from './sha256.js'
+export { sha256Hex, sha256Integrity } from './sha256.js'
+export { verifyArtifact, verifyAssetBytes, type VerifyResult } from './verify.js'

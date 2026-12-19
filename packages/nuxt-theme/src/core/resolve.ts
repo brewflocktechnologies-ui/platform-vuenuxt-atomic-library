@@ -1,0 +1,114 @@
+import { cacheIdentity, sha256Hex, verifyArtifact } from '@brewflocktechnologies-ui/theme-engine'
+import type { ThemeArtifact } from '@brewflocktechnologies-ui/theme-engine'
+import type { RequestTheme, ThemeHooks, ThemeMode, ThemeOrigin } from '../types.js'
+
+const TENANT = /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/
+
+/** Changes when any stored file of the tenant changes, so a cache key notices a new logo or font. */
+export const assetVersion = (a: ThemeArtifact | null): string =>
+  a && a.assets.length ? sha256Hex(JSON.stringify(a.assets)).slice(0, 8) : 'none'
+
+export const themeKeyFor = (a: ThemeArtifact | null, mode: ThemeMode): string =>
+  cacheIdentity(
+    { tenantId: a?.tenantId ?? 'baseline', revision: a?.revision ?? 'baseline' },
+    mode,
+    assetVersion(a),
+  )
+
+type Attempt = { ok: true; artifact: ThemeArtifact } | { ok: false; reason: string }
+
+async function attempt(
+  hooks: ThemeHooks,
+  tenantId: string,
+  pointer: () => Promise<{ revision: string } | null>,
+  label: string,
+): Promise<Attempt> {
+  try {
+    const p = await pointer()
+    if (!p || typeof p.revision !== 'string')
+      return { ok: false, reason: `${label}: no revision is set` }
+    const raw = await hooks.themeSource.getArtifact(tenantId, p.revision)
+    if (raw == null) return { ok: false, reason: `${label}: revision ${p.revision} was not found` }
+    const v = verifyArtifact(raw, { tenantId, revision: p.revision })
+    return v.ok
+      ? { ok: true, artifact: v.artifact }
+      : { ok: false, reason: `${label}: ${v.reason}` }
+  } catch (error) {
+    return { ok: false, reason: `${label}: the store failed (${(error as Error).message})` }
+  }
+}
+
+/**
+ * Chooses the theme for one request. The tenant comes from the app's own hook. The artefact is fetched by the
+ * revision its pointer names, and verified (shape, safe values, revision hash, same tenant) before use. If that
+ * fails the last known good revision is tried, then the baseline. A partly trusted artefact is never used.
+ * Nothing is kept between calls.
+ */
+export async function resolveTheme(
+  hooks: ThemeHooks,
+  event: unknown,
+  mode: ThemeMode,
+): Promise<Omit<RequestTheme, 'nonce'>> {
+  let tenantId: string | null = null
+  try {
+    const t = await hooks.resolveTenant(event)
+    tenantId = typeof t === 'string' && TENANT.test(t) ? t : null
+  } catch {
+    tenantId = null
+  }
+  const baseline = (reason?: string): Omit<RequestTheme, 'nonce'> => ({
+    tenantId,
+    artifact: null,
+    origin: 'baseline',
+    ...(reason ? { degradedReason: reason } : {}),
+    mode,
+    density: 'comfortable',
+    themeKey: themeKeyFor(null, mode),
+  })
+  if (!tenantId) return baseline()
+
+  const current = await attempt(
+    hooks,
+    tenantId,
+    () => hooks.themeSource.getPointer(tenantId),
+    'current',
+  )
+  if (current.ok) return serve(current.artifact, 'current', mode)
+
+  const lkgPointer = hooks.themeSource.getLastKnownGood
+  if (lkgPointer) {
+    const lkg = await attempt(
+      hooks,
+      tenantId,
+      () => lkgPointer.call(hooks.themeSource, tenantId),
+      'last known good',
+    )
+    if (lkg.ok) {
+      hooks.onDegraded?.({ tenantId, servedWith: 'last-known-good', reason: current.reason })
+      return { ...serve(lkg.artifact, 'last-known-good', mode), degradedReason: current.reason }
+    }
+    hooks.onDegraded?.({
+      tenantId,
+      servedWith: 'baseline',
+      reason: `${current.reason}; ${lkg.reason}`,
+    })
+    return baseline(`${current.reason}; ${lkg.reason}`)
+  }
+  hooks.onDegraded?.({ tenantId, servedWith: 'baseline', reason: current.reason })
+  return baseline(current.reason)
+}
+
+function serve(
+  artifact: ThemeArtifact,
+  origin: ThemeOrigin,
+  mode: ThemeMode,
+): Omit<RequestTheme, 'nonce'> {
+  return {
+    tenantId: artifact.tenantId,
+    artifact,
+    origin,
+    mode,
+    density: artifact.density,
+    themeKey: themeKeyFor(artifact, mode),
+  }
+}

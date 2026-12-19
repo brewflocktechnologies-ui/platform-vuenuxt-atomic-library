@@ -53,6 +53,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # The playground's server rendering test uses the kit as an app does, from its built files.
+      - run: pnpm tokens:build && pnpm --filter "./packages/**" build
       - run: pnpm test:coverage
 
   build:
@@ -318,6 +320,74 @@ jobs:
       - run: pnpm build
       - name: Install the packed packages in a clean app, build it and run it in a browser
         run: node scripts/pack-consumer.mjs --nuxt-ui ${{ matrix.nuxt-ui }}
+
+  nuxt-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm tokens:build && pnpm --filter "./packages/**" build
+      - name: Build the Nuxt fixture app (themes are compiled first)
+        run: pnpm --filter nuxt-fixture build:app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nuxt-fixture
+          path: |
+            apps/nuxt-fixture/.output
+            apps/nuxt-fixture/themes-data
+
+  nuxt-isolation:
+    needs: nuxt-build
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: nuxt-fixture
+          path: apps/nuxt-fixture
+      - name: One tenant per request, in one process and in four, under load and under failure
+        run: pnpm --filter nuxt-fixture test:isolation
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: nuxt-isolation-report
+          path: apps/nuxt-fixture/test-results
+
+  nuxt-browser:
+    needs: nuxt-build
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: nuxt-fixture
+          path: apps/nuxt-fixture
+      - name: No flash, no hydration warning, overlays, fonts, and a strict Content-Security-Policy
+        run: pnpm --filter nuxt-fixture test:browser
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: nuxt-browser-report
+          path: apps/nuxt-fixture/test-results
 
   # Gate jobs added in later steps keep these names so branch protection is set once.
   tokens:

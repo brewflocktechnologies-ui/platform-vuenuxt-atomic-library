@@ -47,7 +47,7 @@ for (const g of gates) {
 // Every job in the workflow is accounted for, so a new job cannot be added without a gate.
 const named = new Set(gates.map((g) => g.job))
 for (const job of Object.keys(found)) {
-  if (!named.has(job) && job !== 'storybook-build')
+  if (!named.has(job) && !['storybook-build', 'nuxt-build'].includes(job))
     problems.push(`job "${job}" in pr.yml has no entry in docs/quality-gates.json`)
 }
 

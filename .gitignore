@@ -17,3 +17,11 @@ packages/tokens/src/generated
 packages/ui-kit/auto-imports.d.ts
 packages/ui-kit/components.d.ts
 apps/storybook/storybook-static
+
+# Nuxt fixture
+apps/nuxt-fixture/.nuxt
+apps/nuxt-fixture/.output
+apps/nuxt-fixture/.data
+apps/nuxt-fixture/themes-data
+apps/nuxt-fixture/test-results
+apps/nuxt-fixture/*.log

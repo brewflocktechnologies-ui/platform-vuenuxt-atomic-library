@@ -13,7 +13,7 @@
     "lint": "pnpm tokens:build && eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "pnpm tokens:build && pnpm --filter @brewflocktechnologies-ui/ui-kit build && pnpm -r --if-present typecheck",
+    "typecheck": "pnpm tokens:build && pnpm --filter \"./packages/**\" build && pnpm -r --if-present typecheck",
     "test": "pnpm tokens:build && pnpm -r --if-present test && node --test scripts/api-compat.test.mjs",
     "test:coverage": "pnpm tokens:build && pnpm -r --if-present test:coverage && node --test scripts/api-compat.test.mjs",
     "tokens:build": "pnpm --filter @brewflocktechnologies-ui/ui-tokens build",

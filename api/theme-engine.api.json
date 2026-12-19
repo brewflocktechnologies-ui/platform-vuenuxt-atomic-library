@@ -88,6 +88,7 @@
       "ScaleName": "type ScaleName",
       "ScaleUse": "type ScaleUse",
       "Severity": "type Severity",
+      "sha256Hex": "(text: string) => string",
       "sha256Integrity": "(data: string | Uint8Array<ArrayBuffer>) => string",
       "Shade": "type 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950",
       "SHADES": "readonly [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]",
@@ -102,7 +103,10 @@
       "ThemeReport": "type ThemeReport",
       "validate": "(files: PackageFiles, options?: ValidateOptions) => ValidationResult",
       "ValidateOptions": "type ValidateOptions",
-      "ValidationResult": "type ValidationResult"
+      "ValidationResult": "type ValidationResult",
+      "verifyArtifact": "(input: unknown, expected?: { tenantId?: string; revision?: string; }) => VerifyResult",
+      "verifyAssetBytes": "(asset: ArtifactAsset, bytes: Uint8Array<ArrayBuffer>) => boolean",
+      "VerifyResult": "type VerifyResult"
     },
     "./assets": {
       "APPROVED_FONT_FAMILIES": "readonly string[]",

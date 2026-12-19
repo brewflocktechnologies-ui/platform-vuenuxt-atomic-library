@@ -11,6 +11,14 @@
     ".": {
       "types": "./dist/module.d.ts",
       "import": "./dist/module.js"
+    },
+    "./hooks": {
+      "types": "./dist/hooks.d.ts",
+      "import": "./dist/hooks.js"
+    },
+    "./runtime/composables": {
+      "types": "./dist/runtime/composables.d.ts",
+      "import": "./dist/runtime/composables.js"
     }
   },
   "publishConfig": {
@@ -26,12 +34,14 @@
   },
   "dependencies": {
     "@nuxt/kit": "^4.7.1",
-    "@nuxt/schema": "^4.7.1"
+    "@nuxt/schema": "^4.7.1",
+    "h3": "^1.15.11"
   },
   "peerDependencies": {
     "@brewflocktechnologies-ui/theme-engine": "workspace:^",
     "@brewflocktechnologies-ui/ui-kit": "workspace:^",
-    "@nuxt/ui": "^4.13.0"
+    "@nuxt/ui": "^4.13.0",
+    "vue": "^3.5.0"
   },
   "devDependencies": {
     "@brewflocktechnologies-ui/theme-engine": "workspace:*",
@@ -39,6 +49,8 @@
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "5.1.2",
     "typescript": "~5.9.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "nitropack": "^2.14.0",
+    "vue": "^3.5.0"
   }
 }

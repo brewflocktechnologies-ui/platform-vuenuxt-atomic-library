@@ -12,6 +12,7 @@ export {
   type Density,
   type ThemeArtifactLike,
   type ThemeMode,
+  type ThemeModeBinding,
   type ThemeState,
   type ThemeStateInit,
 } from './context'

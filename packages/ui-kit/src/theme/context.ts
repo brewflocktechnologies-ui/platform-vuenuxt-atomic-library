@@ -18,6 +18,17 @@ export interface ThemeArtifactLike {
   }
 }
 
+/**
+ * A host that owns the colour mode (the Nuxt module does, through a cookie) gives the kit this, and
+ * `useThemeMode` defers to it instead of using the browser's own storage.
+ */
+export interface ThemeModeBinding {
+  /** The reader's choice: light, dark or auto (follow the system). */
+  preference: Ref<'light' | 'dark' | 'auto'>
+  /** What is shown. */
+  resolved: Readonly<Ref<ThemeMode>>
+}
+
 /** One per app, so on a server one per request. Nothing here is shared between apps. */
 export interface ThemeState {
   /** The tenant's artefact, or null when Nuxt UI's default theme is in use. */
@@ -27,6 +38,8 @@ export interface ThemeState {
   density: Ref<Density>
   /** The primary palette name of the seed-based API (`useTenantTheme`), or null. */
   primary: Ref<string | null>
+  /** Set by a host that owns the colour mode. Null in a plain Vue app. */
+  modeBinding: ThemeModeBinding | null
 }
 
 export interface ThemeStateInit {
@@ -49,6 +62,7 @@ export function createThemeState(init: ThemeStateInit = {}): ThemeState {
     mode: ref(init.mode ?? null),
     density: ref(init.density ?? init.artifact?.density ?? densityOnPage()),
     primary: ref(null),
+    modeBinding: null,
   }
 }
 

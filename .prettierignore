@@ -19,3 +19,9 @@ docs/contrast-audit.md
 packages/theme-engine/fixtures/broken
 packages/theme-engine/tests/__golden__
 packages/theme-engine/src/generated
+# The fixture app's build output and generated themes.
+apps/nuxt-fixture/.nuxt
+apps/nuxt-fixture/.output
+apps/nuxt-fixture/.data
+apps/nuxt-fixture/themes-data
+apps/nuxt-fixture/test-results

@@ -35,8 +35,21 @@ const n3 = (n: number) => String(Math.round(n * 1000) / 1000)
 /** The literal CSS form of a colour. Tailwind does not emit unused palette variables, so a reference could be empty. */
 export const formatOklch = (c: Oklch): string => `oklch(${n3(c.l)} ${n3(c.c)} ${n3(c.h)})`
 
-/** Like formatOklch, but rounds chroma down so a colour that fits in sRGB still fits after rounding. */
-const formatInGamut = (c: Oklch): string => formatOklch({ ...c, c: Math.floor(c.c * 1000) / 1000 })
+/**
+ * Like formatOklch, but the literal that comes out is inside sRGB. Chroma is rounded down, and then lowered a step
+ * at a time while the literal (with lightness and hue rounded too) is still outside, so what is written is what
+ * is checked. A brand colour on the edge of the gamut (such as #0c00ea) needs this: rounding alone can leave one
+ * channel just below zero.
+ */
+function formatInGamut(c: Oklch): string {
+  let chroma = Math.floor(c.c * 1000) / 1000
+  let out = formatOklch({ ...c, c: chroma })
+  while (chroma > 0 && !fits(toRgb(parse(out)!))) {
+    chroma = Math.max(0, Math.round((chroma - 0.001) * 1000) / 1000)
+    out = formatOklch({ ...c, c: chroma })
+  }
+  return out
+}
 
 /** Hex form (sRGB, clamped), used for contrast maths and for messages. */
 export const toHex = (css: string): string => {
@@ -85,14 +98,12 @@ export function derivePalette(color: string): DerivedPalette {
       c: (curves.c[i] as number) * chromaScale,
       h: brand.h,
     }
-    // clampChroma stops a little short of exact, so step down until the rounded colour really fits.
-    let chroma = clampChroma(wanted, 'oklch').c ?? 0
-    while (
-      chroma > 0 &&
-      !fits(toRgb({ mode: 'oklch', l: wanted.l, c: Math.floor(chroma * 1000) / 1000, h: brand.h }))
-    )
-      chroma -= 0.001
-    scale[shade] = formatInGamut({ l: wanted.l, c: Math.max(chroma, 0), h: brand.h })
+    // clampChroma stops a little short of exact, and formatInGamut steps down until the written colour really fits.
+    scale[shade] = formatInGamut({
+      l: wanted.l,
+      c: clampChroma(wanted, 'oklch').c ?? 0,
+      h: brand.h,
+    })
   })
   return { scale, pinned: SHADES[pinnedIndex] as Shade }
 }

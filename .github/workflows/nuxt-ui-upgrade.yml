@@ -29,3 +29,21 @@ jobs:
       - run: pnpm --filter @brewflocktechnologies-ui/ui-kit test
       - run: pnpm --filter storybook build
       - run: pnpm --filter storybook exec playwright test tests/parity.spec.ts tests/visual.spec.ts
+
+  nuxt-latest:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Take the newest Nuxt UI in the Nuxt fixture
+        run: pnpm --filter nuxt-fixture update @nuxt/ui@latest
+      - run: pnpm tokens:build && pnpm --filter "./packages/**" build
+      - run: pnpm --filter nuxt-fixture build:app
+      - name: The server-rendered theme still works on the newest Nuxt UI
+        run: pnpm --filter nuxt-fixture test:isolation && pnpm --filter nuxt-fixture test:browser

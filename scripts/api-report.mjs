@@ -57,7 +57,11 @@ const packages = [
     name: '@brewflocktechnologies-ui/nuxt-theme',
     file: 'nuxt-theme.api.json',
     dir: join(root, 'packages/nuxt-theme'),
-    entries: { '.': 'dist/module.d.ts' },
+    entries: {
+      '.': 'dist/module.d.ts',
+      './hooks': 'dist/hooks.d.ts',
+      './runtime/composables': 'dist/runtime/composables.d.ts',
+    },
   },
 ]
 
