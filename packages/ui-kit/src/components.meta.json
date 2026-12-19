@@ -471,6 +471,13 @@
     "description": "A multi-line text input. Same props, slots and events as Nuxt UI's UTextarea."
   },
   {
+    "name": "PThemeProvider",
+    "layer": "organism",
+    "lifecycle": "alpha",
+    "description": "Shows its content in one tenant's theme and colour mode, so several tenants can sit on one page. For previews and the admin.",
+    "builtFrom": ["UApp"]
+  },
+  {
     "name": "PThemeToggle",
     "layer": "molecule",
     "lifecycle": "alpha",

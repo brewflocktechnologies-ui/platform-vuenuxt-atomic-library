@@ -4,7 +4,18 @@ export {
   readCachedTheme,
   useTenantTheme,
 } from './useTenantTheme'
-export { applyDensity, useDensity, type Density } from './useDensity'
+export { applyDensity, useDensity } from './useDensity'
+export {
+  createThemeState,
+  themeStateKey,
+  useTheme,
+  type Density,
+  type ThemeArtifactLike,
+  type ThemeMode,
+  type ThemeState,
+  type ThemeStateInit,
+} from './context'
+export { themeScopeKey, useThemeScope, type ThemeScope } from './scope'
 export { useThemeMode, type ThemeModePreference } from './useThemeMode'
 export {
   FAVICON_LIMITS,

@@ -37,10 +37,11 @@
   "scripts": {
     "build": "vite build && vue-tsc -p tsconfig.build.json && tsx scripts/build-components-json.ts",
     "typecheck": "vue-tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run && vitest run -c vitest.ssr.config.ts",
     "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints style.css tokens.css --ignore-rules internal-resolution-error",
     "size": "size-limit",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "test:ssr": "vitest run -c vitest.ssr.config.ts"
   },
   "peerDependencies": {
     "@nuxt/ui": "^4.13.0",

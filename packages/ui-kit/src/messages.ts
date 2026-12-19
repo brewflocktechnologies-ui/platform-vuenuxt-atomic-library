@@ -89,6 +89,7 @@ export const defaultMessages = {
   'presence-toggle.label': 'Your status: {name}. Change',
   'theme.switch': 'Switch theme',
   'theme.hint': 'Switch between light and dark',
+  'theme.invalid': 'This theme cannot be shown: {reason}.',
   'sidenav.sidebar': 'Sidebar',
   'sidenav.toggle': 'Toggle sidebar',
   'sidenav.toggle-hint': 'Collapse or expand the sidebar',

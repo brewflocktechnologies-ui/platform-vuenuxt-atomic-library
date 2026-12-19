@@ -7,6 +7,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     include: ['tests/**/*.test.ts', 'src/**/*.test.ts'],
+    exclude: ['tests/ssr/**', '**/node_modules/**'],
     setupFiles: ['tests/setup.ts'],
     server: { deps: { inline: [/@nuxt\/ui/] } },
     coverage: {

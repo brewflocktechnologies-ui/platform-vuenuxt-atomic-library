@@ -80,6 +80,7 @@ export const componentNames = [
   'PTable',
   'PTabs',
   'PTextarea',
+  'PThemeProvider',
   'PThemeToggle',
   'PThreePaneLayout',
   'PTimestamp',

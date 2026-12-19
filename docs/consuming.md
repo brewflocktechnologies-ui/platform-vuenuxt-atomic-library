@@ -84,7 +84,41 @@ ui({
 
 Type-check with `vue-tsc`, as Nuxt UI itself requires.
 
-## 4. Apply the tenant's brand after sign-in
+## 4. Themes
+
+There are three ways to give a tenant its theme. Pick by what your app is.
+
+| Your app                                          | Use                                                               |
+| ------------------------------------------------- | ----------------------------------------------------------------- |
+| A single-page app with one tenant per browser tab | `applyTenantTheme` with a seed (deprecated, see below)            |
+| A page that shows several tenants, or a preview   | `<PThemeProvider>` with an artefact                               |
+| A server-rendered Nuxt app                        | The Nuxt module (`@brewflocktechnologies-ui/nuxt-theme`, Step 05) |
+
+### A scoped theme
+
+An artefact is what `theme-engine compile` writes. `<PThemeProvider>` shows its content in that theme and mode, and writes nothing outside its own element, so it works while rendering on a server and several can sit on one page.
+
+```vue
+<PThemeProvider id="acme-preview" :artifact="artifact" mode="dark">
+  <PButton label="Send reply" />
+</PThemeProvider>
+```
+
+Dialogs, popovers and toasts opened inside it are drawn inside it, so they follow its theme and mode. See its usage page in Storybook for the limits.
+
+### State is per app
+
+`PlatformUI` creates one theme state for each app, and `useTheme()`, `useDensity()` and `useThemeMode()` read it. On a server each request has its own app, so nothing is shared between users. Pass the starting theme (for example from a cookie) as an option:
+
+```ts
+app.use(PlatformUI, { theme: { artifact, mode: 'dark', density: 'compact' } })
+```
+
+`useTheme()` throws "Install PlatformUI first" when the plugin is missing. It never falls back to a shared object.
+
+### The seed-based functions (deprecated)
+
+`applyTenantTheme`, `clearTenantTheme` and `useTenantTheme` still work in the browser and read the same cache. They log one warning in development. They will be removed in the next major version.
 
 ```ts
 import { applyTenantTheme } from '@brewflocktechnologies-ui/ui-kit'
