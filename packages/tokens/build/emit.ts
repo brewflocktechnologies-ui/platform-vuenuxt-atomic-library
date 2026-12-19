@@ -106,6 +106,10 @@ export function buildTokensCss(tokens: Token[]): string {
     }
   }
 
+  // A loading Nuxt UI control spins with Tailwind's `animate-spin`, which builds on this variable. Under reduced
+  // motion it is switched off here, so no Nuxt UI component has to be touched. It is not a --p-* token.
+  reduced.push(['--animate-spin', 'none'])
+
   return (
     HEADER +
     '/* Light is the base theme. Nuxt UI owns the look; --p-* tokens alias --ui-* variables and never override them. */\n' +

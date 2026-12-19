@@ -40,7 +40,7 @@ What is built and tested in this repository:
 - [ ] **Contrast waivers: 27 recorded, 0 approved** (`approvedBy: null` in `packages/tokens/src/a11y-waivers.json`, counted again on 2026-12-19). The owner and the design lead need to review `docs/contrast-audit.md`
 - [ ] A screen-reader pass for the release (`docs/accessibility-release-checklist.md`). Manual, not done
 - [ ] Presence and connection colour mapping signed off by the design lead
-- [ ] **The loading spinner of `PButton` and reduced motion.** A loading `PButton` keeps spinning with reduced motion on, because its icon is Nuxt UI's own `animate-spin`. `PSpinner` does stop. `AGENTS.md` says every animation stops, and the kit's wrappers must also behave like Nuxt UI. The owner decides: accept it for a progress indicator, or add a fix in the kit
+- [x] **The loading spinner of `PButton` and reduced motion.** Fixed: `tokens.css` sets Tailwind's `--animate-spin` to `none` under `prefers-reduced-motion: reduce`, so a loading `PButton` (and any other Nuxt UI loading icon) stands still, and the label still says what is happening. No Nuxt UI component is touched. A browser test holds it (`apps/storybook/tests/reduced-motion.spec.ts`)
 - [ ] Two more limits that Nuxt UI has and the baseline shares, so the tenant rule is "no worse than the baseline": the solid green button on hover is 2.2:1 (one of the waivers), and an input's boundary is a shadow that forced colours removes
 
 ## Process
@@ -65,4 +65,4 @@ What is built and tested in this repository:
 
 ## Decisions still open
 
-Name of the design system owner and the design lead (C3), approval of the theme contract, the spinner and reduced motion, the 27 contrast waivers, design tool confirmation (C2), the AI disclosure wording, and the chat widget timing. The platform's own agents and CI for the AI-assisted mapping are also not set up: the repository holds the checker, the permissions and the evaluation, and no agent runs against a real service yet.
+Name of the design system owner and the design lead (C3), approval of the theme contract, the 27 contrast waivers, design tool confirmation (C2), the AI disclosure wording, and the chat widget timing. The platform's own agents and CI for the AI-assisted mapping are also not set up: the repository holds the checker, the permissions and the evaluation, and no agent runs against a real service yet.

@@ -104,7 +104,7 @@ jobs:
         with:
           name: storybook-static
           path: apps/storybook/storybook-static
-      - run: pnpm --filter storybook exec playwright test tests/stories-render.spec.ts tests/selftest.spec.ts tests/theme-review.spec.ts
+      - run: pnpm --filter storybook exec playwright test tests/stories-render.spec.ts tests/selftest.spec.ts tests/theme-review.spec.ts tests/reduced-motion.spec.ts
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
