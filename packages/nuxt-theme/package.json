@@ -1,6 +1,6 @@
 {
   "name": "@brewflocktechnologies-ui/nuxt-theme",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Optional Nuxt module: resolves the tenant on each request, writes the tenant's theme into the server HTML, and keeps tenants apart",
   "type": "module",
   "sideEffects": false,

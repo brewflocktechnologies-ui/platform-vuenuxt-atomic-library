@@ -1,0 +1,27 @@
+# @brewflocktechnologies-ui/nuxt-theme
+
+## 0.1.0
+
+### Minor Changes
+
+- [#5](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/pull/5) [`43754df`](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/commit/43754df28a61cc9bc1278fd925454d4f8980b7dd) Thanks [@brewflocktechnologies-ui](https://github.com/brewflocktechnologies-ui)! - Add the Nuxt module. It picks the tenant from the app's own hook on every request, checks the theme before using it, writes the tenant's colours, density and mode into the server HTML so there is no flash, and falls back to the last known good theme and then the baseline. Themes are served from content-hashed addresses, and a strict Content-Security-Policy with a nonce for each response is supported. The engine exports `verifyArtifact` and `verifyAssetBytes`. `PlatformUI` keeps a theme state that a host already provided, and the theme state can hand the colour mode to the host (`modeBinding`).
+  
+  The engine also fixes a rare case where a brand colour on the edge of sRGB (such as `#0c00ea`) gave a shade that rounded to just outside it.
+
+- [#5](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/pull/5) [`b059e52`](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/commit/b059e52ad6b51ec972f67fff267c6b00a878c358) Thanks [@brewflocktechnologies-ui](https://github.com/brewflocktechnologies-ui)! - Add publishing, rollback and operations to the theme engine, and a store-backed theme source and a read timeout to the Nuxt module.
+  
+  - theme-engine: the lifecycle as a pure function (`next`), the role matrix (`authorize`, `roles.json`), the audit event (`makeAuditEvent`), the `ThemeStore` contract with a conformance suite (`storeConformance`) and a file store (`FileThemeStore`, from `/node`), `publishTheme`, `rollbackTheme`, `checkHealth` and `publishAndVerify`, canary selection (`pickRevision`), and the commands `put`, `publish`, `rollback`, `check` and `audit`.
+  - nuxt-theme: `themeSourceFromStore` turns any `ThemeStore` into a theme source. A read from the store that takes longer than `readTimeoutMs` (default 2000) counts as a failure and the request uses the last known good revision, or the baseline.
+
+- [#5](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/pull/5) [`f320f8b`](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/commit/f320f8b7c0da3b7db792a53b700a39c8659ca605) Thanks [@brewflocktechnologies-ui](https://github.com/brewflocktechnologies-ui)! - Add theme events and a size limit for a tenant's stylesheet.
+  
+  - theme-engine: `makeThemeEvent`, `hashTenant`, `privacyProblem` and the event and reason code lists. An event carries a salted tenant hash, the revision, the outcome and a duration, and is refused if it holds a colour, an address with a query string or an email. `compile` reports the gzipped size of a tenant's stylesheet as `report.cssGzipBytes` and fails with `css-too-large` above 12 KB.
+  - nuxt-theme: the `onThemeEvent` hook and the `eventSalt` option send one event per outcome. An optional `vitals: { endpoint }` option reports LCP, INP and CLS from real readers, with a hashed tenant, the revision, the route pattern and a device class. It is off unless an address is given.
+
+- [#5](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/pull/5) [`a07c658`](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/commit/a07c658e3d836fc5b38be9f8578f17e9e78c9bc9) Thanks [@brewflocktechnologies-ui](https://github.com/brewflocktechnologies-ui)! - Add the theme contract package (schemas, fixtures, error codes), an empty Nuxt module package, and two lint rules: `ds/no-utheme` and `ds/no-module-reactive-state`.
+
+### Patch Changes
+
+- Updated dependencies [[`69230b6`](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/commit/69230b698c3eea0dcbc9a7a35bec8e11343c49b1), [`211cfa4`](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/commit/211cfa4cd71f0f4c61e87d811ed81bdd74d9fa36), [`43754df`](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/commit/43754df28a61cc9bc1278fd925454d4f8980b7dd), [`a07c658`](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/commit/a07c658e3d836fc5b38be9f8578f17e9e78c9bc9), [`b059e52`](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/commit/b059e52ad6b51ec972f67fff267c6b00a878c358), [`f320f8b`](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/commit/f320f8b7c0da3b7db792a53b700a39c8659ca605), [`1a5e731`](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/commit/1a5e73172d900c6a455f1600b6a3d68c615bfdf4), [`739957b`](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/commit/739957b1eaefafaeae3693405170a6da78bf7a31), [`a07c658`](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/commit/a07c658e3d836fc5b38be9f8578f17e9e78c9bc9), [`49e1f54`](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/commit/49e1f54d38da9b344bcdc68404db6b14126599be), [`bcd09f9`](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/commit/bcd09f9023b00db8804c1f87e8c5f7b5b778d9be)]:
+  - @brewflocktechnologies-ui/theme-engine@0.1.0
+  - @brewflocktechnologies-ui/ui-kit@0.3.0
