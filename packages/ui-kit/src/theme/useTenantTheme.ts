@@ -87,12 +87,12 @@ export function useTenantTheme() {
   return {
     /** The applied primary palette, or null when Nuxt UI's default is in use. */
     primary,
-    apply(seed: TenantSeed): SeedResult {
+    apply: (seed: TenantSeed): SeedResult => {
       const result = applyTenantTheme(seed)
       if (result.ok) primary.value = readCachedTheme()?.primary ?? null
       return result
     },
-    clear() {
+    clear: () => {
       clearTenantTheme()
       primary.value = null
     },

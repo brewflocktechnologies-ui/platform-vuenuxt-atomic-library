@@ -119,6 +119,15 @@ function report(pkg) {
   return `${JSON.stringify(api, null, 2)}\n`
 }
 
+/**
+ * Exports that hold generated policy data, not a signature. Their printed type spells out every value, so a
+ * documented policy change (a palette the hue guard now allows) changes the type without breaking anyone's code.
+ * Their values may change in a minor release; removing one is still breaking.
+ */
+const GENERATED_DATA = new Set([
+  '@brewflocktechnologies-ui/ui-tokens ./theme primaryPaletteVerdicts',
+])
+
 const args = process.argv.slice(2)
 const check = args.includes('--check')
 const breakingIdx = args.indexOf('--breaking')
@@ -151,7 +160,8 @@ if (breakingIdx >= 0) {
       for (const [name, sig] of Object.entries(names)) {
         const now = after.exports[entry]?.[name]
         if (now === undefined) problems.push(`removed export ${entry} ${name}`)
-        else if (!isAdditive(sig, now)) problems.push(`changed export ${entry} ${name}`)
+        else if (!isAdditive(sig, now) && !GENERATED_DATA.has(`${pkg.name} ${entry} ${name}`))
+          problems.push(`changed export ${entry} ${name}`)
       }
     }
     for (const v of before.cssVariables ?? [])

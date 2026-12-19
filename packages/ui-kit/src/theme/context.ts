@@ -1,4 +1,4 @@
-import { inject, ref, type InjectionKey, type Ref } from 'vue'
+import { inject, ref, type ComputedRef, type InjectionKey, type Ref } from 'vue'
 
 export type Density = 'comfortable' | 'compact'
 export type ThemeMode = 'light' | 'dark'
@@ -26,7 +26,7 @@ export interface ThemeModeBinding {
   /** The reader's choice: light, dark or auto (follow the system). */
   preference: Ref<'light' | 'dark' | 'auto'>
   /** What is shown. */
-  resolved: Readonly<Ref<ThemeMode>>
+  resolved: ComputedRef<ThemeMode>
 }
 
 /** One per app, so on a server one per request. Nothing here is shared between apps. */

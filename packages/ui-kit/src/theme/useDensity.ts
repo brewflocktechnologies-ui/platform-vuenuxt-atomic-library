@@ -19,7 +19,7 @@ export function useDensity() {
   const state = useTheme()
   return {
     density: state.density,
-    set(value: Density, target?: HTMLElement) {
+    set: (value: Density, target?: HTMLElement) => {
       applyDensity(value, target)
       if (!target) state.density.value = value
     },

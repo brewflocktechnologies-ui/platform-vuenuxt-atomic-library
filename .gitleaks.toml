@@ -10,4 +10,6 @@ paths = [
   '''pnpm-lock\.yaml''',
   '''.*/__screenshots__/.*''',
   '''.*/__golden__/.*''',
+  # Evaluation and injection cases for the AI-assisted mapping. Token names such as Brand.Primary.950 look like keys.
+  '''packages/theme-engine/ai-eval/.*''',
 ]

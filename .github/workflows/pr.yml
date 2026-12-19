@@ -339,6 +339,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: nuxt-fixture
+          # .output starts with a dot, and upload-artifact leaves such folders out unless it is told not to.
+          include-hidden-files: true
           path: |
             apps/nuxt-fixture/.output
             apps/nuxt-fixture/themes-data
@@ -355,6 +357,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # The rollback test runs the engine from its built files.
+      - run: pnpm tokens:build && pnpm --filter "./packages/**" build
       - uses: actions/download-artifact@v4
         with:
           name: nuxt-fixture
@@ -401,6 +405,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm tokens:build
       - name: Theme engine, with the hostile corpus, the agent checks, fixed outputs and its own coverage floor (90%)
         run: pnpm --filter @brewflocktechnologies-ui/theme-engine test:coverage
 

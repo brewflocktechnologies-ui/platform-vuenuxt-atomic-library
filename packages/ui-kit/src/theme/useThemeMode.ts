@@ -1,5 +1,5 @@
-import { inject, watch } from 'vue'
-import { useColorMode } from '@vueuse/core'
+import { inject, watch, type ComputedRef, type Ref } from 'vue'
+import { useColorMode, type BasicColorMode, type BasicColorSchema } from '@vueuse/core'
 import { themeStateKey } from './context'
 import { STORAGE_KEYS } from './storage'
 
@@ -11,7 +11,10 @@ export type ThemeModePreference = 'light' | 'dark' | 'auto'
  * Save the preference per agent on the server and pass it to `preference.value` after sign-in.
  * When the app has a theme state, the mode the server chose is the first value, and later changes are copied back.
  */
-export function useThemeMode() {
+export function useThemeMode(): {
+  preference: Ref<BasicColorSchema>
+  resolved: ComputedRef<BasicColorMode>
+} {
   const state = inject(themeStateKey, null)
   // A host that owns the mode (the Nuxt module, with its cookie) is the one source of truth.
   if (state?.modeBinding)
