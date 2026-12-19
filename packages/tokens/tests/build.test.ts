@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { buildOutputs } from '../build/emit.ts'
-import { colorToCss, colorToHex, valueToCss } from '../build/format.ts'
+import { colorToCss, colorToHex, valueToCss } from '../src/dtcg/index.ts'
 import { realTokens } from './helpers.ts'
 
 const out = buildOutputs(realTokens())

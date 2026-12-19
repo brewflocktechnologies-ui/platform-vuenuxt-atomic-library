@@ -9,9 +9,12 @@ export const ERROR_CODES = [
   'file-too-large',
   'json-invalid',
   'dtcg-version-unsupported',
+  'nesting-too-deep',
   // Tokens
   'token-type-unknown',
   'token-value-invalid',
+  'color-hex-string',
+  'token-unused',
   'alias-missing',
   'alias-cycle',
   // Canonical model and policy

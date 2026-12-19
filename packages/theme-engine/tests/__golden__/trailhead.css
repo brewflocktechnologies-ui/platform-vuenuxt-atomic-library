@@ -1,0 +1,26 @@
+/* theme trailhead c7599f374ab605aa */
+:root {
+  --font-mono: ui-monospace, monospace;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --ui-color-primary-100: oklch(0.956 0.023 46.761);
+  --ui-color-primary-200: oklch(0.912 0.049 46.761);
+  --ui-color-primary-300: oklch(0.851 0.088 46.761);
+  --ui-color-primary-400: oklch(0.74 0.126 46.761);
+  --ui-color-primary-50: oklch(0.98 0.01 46.761);
+  --ui-color-primary-500: oklch(0.639 0.144 46.761);
+  --ui-color-primary-600: oklch(0.556 0.142 46.761);
+  --ui-color-primary-700: oklch(0.466 0.126 46.761);
+  --ui-color-primary-800: oklch(0.386 0.103 46.761);
+  --ui-color-primary-900: oklch(0.332 0.083 46.761);
+  --ui-color-primary-950: oklch(0.231 0.059 46.761);
+  --ui-radius: 0.25rem;
+}
+
+:root, .light {
+  --ui-primary: var(--ui-color-primary-600);
+}
+
+.dark {
+  --ui-primary: var(--ui-color-primary-400);
+}
+

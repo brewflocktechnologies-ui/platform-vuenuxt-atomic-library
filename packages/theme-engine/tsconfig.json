@@ -1,5 +1,14 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "allowImportingTsExtensions": true, "types": ["node"] },
-  "include": ["src/**/*.ts", "tests/**/*.ts"]
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "types": ["node"],
+    "paths": {
+      "@brewflocktechnologies-ui/ui-tokens": ["../tokens/src/index.ts"],
+      "@brewflocktechnologies-ui/ui-tokens/theme": ["../tokens/src/theme/index.ts"],
+      "@brewflocktechnologies-ui/ui-tokens/contrast": ["../tokens/src/contrast/index.ts"],
+      "@brewflocktechnologies-ui/ui-tokens/dtcg": ["../tokens/src/dtcg/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts", "scripts/**/*.ts"]
 }

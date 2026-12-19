@@ -38,14 +38,14 @@ A change to this list is a new canonical version with a written migration. Old a
 
 ### Theme artefact
 
-A JSON document with: `schema`, `tenantId`, `name`, `revision`, `contract` (the canonical version), `stage`, `source.hash`, `density`, `vars` (CSS custom properties: `shared`, `light`, `dark`), `assets` (kind, path, `sha256-` hash, bytes) and `report` (mapped, defaulted, unknown, warnings). It contains no component code and no free-form CSS. A runtime turns `vars` into a stylesheet, and nothing else.
+A JSON document that holds only what the tenant changes: a path filled from the Nuxt UI default writes no variable, so an empty theme compiles to empty `vars`. It has: `schema`, `tenantId`, `name`, `revision`, `contract` (the canonical version), `stage`, `source.hash`, `density`, `vars` (CSS custom properties: `shared`, `light`, `dark`), `assets` (kind, path, `sha256-` hash, bytes) and `report` (mapped, defaulted, unknown, warnings). It contains no component code and no free-form CSS. A runtime turns `vars` into a stylesheet, and nothing else.
 
 ## Rules
 
 1. **Versions are separate.** The package format, the canonical model, the artefact format and the kit each have their own version. A change in one does not force a change in the others unless it says so.
 2. **Revision is a content hash.** Two compiles of the same input give the same `revision` (16 hex characters). Any change gives a new one. Nothing is edited in place, so a published revision can always be rolled back to.
 3. **Cache identity** is `tenantId.revision.mode.assetVersion` (`cacheIdentity()` in the package). A shared cache or a log line uses it. `assetVersion` is part of the artefact, so it is covered by the revision.
-4. **Unknown tokens are kept, never dropped and never applied.** They are stored under `$extensions` in the compiled output and listed in `report.unknown`, so a tenant can see what was ignored.
+4. **Unknown tokens are never dropped silently and never applied.** They are listed in `report.unknown`, each with a `token-unused` warning, and they count towards the source hash, so a tenant can see what was ignored. `$extensions` entries are kept on the token while parsing.
 5. **Lifecycle:** `draft`, `parsed`, `mapped`, `policy-checked`, `previewed`, `approved`, `published`, `monitored`, `deprecated`. Only the platform service moves a theme between states, and `approved` needs a person. This repository defines the states and the checks, not the service.
 6. **Policy stages.** The stage is chosen by the platform for each tenant (it is not in the manifest, because a tenant must not choose its own limits).
    - **Stage A**, allowed now: the primary colour scale, radius (0 to 16 px), font family from the approved list or an uploaded woff2 file with a licence, logo, icons from an allowed list, density.
@@ -65,3 +65,10 @@ How a tenant hex colour becomes a full scale (Step 02), asset safety checks (Ste
 ## Test fixtures
 
 `packages/theme-engine/fixtures/` has three demo tenants (`northstar`, `trailhead`, `bloom`), an empty `baseline` that must compile to the Nuxt UI default, and one `broken/*` folder for each failure the engine has to catch. Each broken fixture names the code it must produce and the step that builds the check.
+
+## Decisions made while building the engine (Step 02)
+
+- **Primary shades.** A brand colour given as one colour is pinned to the shade closest in lightness, not forced to 500. `--ui-primary` points at that shade in light mode. In dark mode it points at the nearest lighter shade that keeps the contrast floors. A full scale a tenant supplies keeps Nuxt UI's 500 and 400.
+- **Contrast floor.** Each pair must reach the kit default's ratio rounded down, capped at the WCAG need. Focus indicators are held to the smaller of 1.4 and the default's ratio, because Nuxt UI's own is under 3:1.
+- **Hue guard.** A primary within 10 degrees of success, info, warning or error is refused. This refuses the PRD demo blue (#2548b8, 266 degrees, info is 260). The fixtures use #3b43b8.
+- **No size tokens yet.** Nothing a tenant may set at stage A or B changes a control size, so `target-size` is reserved and not checked.

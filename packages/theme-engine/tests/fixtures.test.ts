@@ -12,7 +12,12 @@ const BUILT_IN_TESTS: Record<string, string> = {
   'dtcg-version-unsupported': 'Step 02: a token file that declares another format version',
   'file-too-large': 'Step 02: a token file over the size limit',
   'palette-out-of-gamut': 'Step 02: a supplied scale with a colour outside sRGB',
-  'target-size': 'Step 02: a size token that would shrink a target under 24 px',
+  'target-size':
+    'Reserved: no path a tenant may set (stage A or B) changes a control size, so there is nothing to check yet',
+  'nesting-too-deep': 'Step 02: parse.test.ts, tokens nested past the limit',
+  'color-hex-string':
+    'Step 02: parse.test.ts, a hex string where a colour object is expected (a warning)',
+  'token-unused': 'Step 02: engine.test.ts, a token that is not part of the contract (a warning)',
   'archive-too-large': 'Step 03: a generated archive over the limits',
   'archive-unsafe-path': 'Step 03: entries with .. segments, absolute paths and symlinks',
   'archive-ratio': 'Step 03: a generated zip bomb',

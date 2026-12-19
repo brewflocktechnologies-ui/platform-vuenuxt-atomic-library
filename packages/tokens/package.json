@@ -24,7 +24,15 @@
       "types": "./dist/theme/index.d.ts",
       "import": "./dist/theme/index.js"
     },
-    "./allowed-primary-palettes.json": "./dist/allowed-primary-palettes.json"
+    "./allowed-primary-palettes.json": "./dist/allowed-primary-palettes.json",
+    "./contrast": {
+      "types": "./dist/contrast/index.d.ts",
+      "import": "./dist/contrast/index.js"
+    },
+    "./dtcg": {
+      "types": "./dist/dtcg/index.d.ts",
+      "import": "./dist/dtcg/index.js"
+    }
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
@@ -44,12 +52,14 @@
     "drift": "tsx scripts/drift.ts",
     "test:coverage": "vitest run --coverage"
   },
+  "dependencies": {
+    "culori": "^4.0.2"
+  },
   "devDependencies": {
     "@nuxt/ui": "^4.13.3",
     "@types/culori": "^4.0.1",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "5.1.2",
-    "culori": "^4.0.2",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "~5.9.0",

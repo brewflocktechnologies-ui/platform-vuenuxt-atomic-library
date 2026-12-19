@@ -17,3 +17,5 @@ apps/storybook/tests/__screenshots__
 docs/contrast-audit.md
 # Deliberately broken test inputs (one has invalid JSON on purpose).
 packages/theme-engine/fixtures/broken
+packages/theme-engine/tests/__golden__
+packages/theme-engine/src/generated

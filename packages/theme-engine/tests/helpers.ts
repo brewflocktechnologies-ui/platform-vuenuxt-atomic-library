@@ -24,3 +24,40 @@ export const brokenNames = (): string[] =>
 
 export const expectedOf = (name: string) =>
   readJson(join(fixturesDir, 'broken', name, 'expected.json')) as { code: string; step: number }
+
+import { readPackageDir } from '../src/node'
+import type { PackageFiles } from '../src/types'
+
+export const loadFixture = (name: string, broken = false): PackageFiles =>
+  readPackageDir(join(fixturesDir, broken ? 'broken' : '', name))
+
+/** A small package built in memory: a manifest and one token file. */
+export function pack(
+  tokens: unknown,
+  manifest: Record<string, unknown> = {},
+  extra: PackageFiles = {},
+): PackageFiles {
+  return {
+    'manifest.json': JSON.stringify({
+      schema: 'theme-package/1',
+      tenantId: 'test-tenant',
+      name: 'Test tenant',
+      dtcg: '2025.10',
+      tokens: { base: 'tokens/base.tokens.json' },
+      ...manifest,
+    }),
+    'tokens/base.tokens.json': JSON.stringify(tokens),
+    ...extra,
+  }
+}
+
+export const srgb = (hex: string) => ({
+  colorSpace: 'srgb',
+  components: [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255),
+  alpha: 1,
+  hex,
+})
+
+export const primary = (value: unknown) => ({
+  color: { $type: 'color', action: { primary: { $value: value } } },
+})

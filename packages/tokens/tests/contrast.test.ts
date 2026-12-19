@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { blend, ratio, themePairs } from '../build/contrast.ts'
+import { blend, ratio, themePairs } from '../src/contrast/index.ts'
 import { makeColorOf } from '../build/theme.ts'
 import { Resolver } from '../build/model.ts'
 import { realTokens, srcDir } from './helpers.ts'

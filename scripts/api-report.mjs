@@ -35,14 +35,23 @@ const packages = [
     name: '@brewflocktechnologies-ui/ui-tokens',
     file: 'ui-tokens.api.json',
     dir: join(root, 'packages/tokens'),
-    entries: { '.': 'dist/index.d.ts', './theme': 'dist/theme/index.d.ts' },
+    entries: {
+      '.': 'dist/index.d.ts',
+      './theme': 'dist/theme/index.d.ts',
+      './contrast': 'dist/contrast/index.d.ts',
+      './dtcg': 'dist/dtcg/index.d.ts',
+    },
     tokens: true,
   },
   {
     name: '@brewflocktechnologies-ui/theme-engine',
     file: 'theme-engine.api.json',
     dir: join(root, 'packages/theme-engine'),
-    entries: { '.': 'dist/index.d.ts', './assets': 'dist/assets/index.d.ts' },
+    entries: {
+      '.': 'dist/index.d.ts',
+      './assets': 'dist/assets/index.d.ts',
+      './node': 'dist/node.d.ts',
+    },
   },
   {
     name: '@brewflocktechnologies-ui/nuxt-theme',

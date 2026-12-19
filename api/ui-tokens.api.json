@@ -23,6 +23,37 @@
       "TenantSeed": "type TenantSeed",
       "TenantTheme": "type TenantTheme",
       "validateTenantSeed": "(input: unknown) => SeedResult"
+    },
+    "./contrast": {
+      "BASE_PRIMARY": "\"green\"",
+      "blend": "(fg: string, alpha: number, bg: string) => string",
+      "closeMeaningColors": "(color: { h: number; c: number; }, meaning: readonly { name: string; h: number; }[]) => string[]",
+      "ColorOf": "type ColorOf",
+      "floor2": "(n: number) => number",
+      "GREY_CHROMA": "0.06",
+      "HUE_GUARD_DEGREES": "10",
+      "hueAndChroma": "(color: string) => { h: number; c: number; }",
+      "hueDistance": "(a: number, b: number) => number",
+      "isPrimaryPair": "(id: string) => boolean",
+      "Mode": "type Mode",
+      "Pair": "type Pair",
+      "PRIMARY_SHADE": "{ readonly light: 500; readonly dark: 400; }",
+      "ratio": "(a: string, b: string) => number",
+      "TENANT_FOCUS_MIN": "1.4",
+      "themePairs": "(c: ColorOf) => Pair[]"
+    },
+    "./dtcg": {
+      "collectRefs": "(value: unknown, into?: string[]) => string[]",
+      "colorToCss": "(c: ColorValue) => string",
+      "colorToHex": "(c: ColorValue) => string",
+      "ColorValue": "type ColorValue",
+      "fontFamilyToCss": "(v: unknown) => string",
+      "isColorValue": "(v: unknown) => v is ColorValue",
+      "refPath": "(value: unknown) => string",
+      "TYPOGRAPHY_CSS_SUFFIX": "Record<(typeof TYPOGRAPHY_FIELDS)[number], string>",
+      "TYPOGRAPHY_FIELD_TYPE": "Record<(typeof TYPOGRAPHY_FIELDS)[number], string>",
+      "TYPOGRAPHY_FIELDS": "readonly [\"fontFamily\", \"fontSize\", \"fontWeight\", \"lineHeight\", \"letterSpacing\"]",
+      "valueToCss": "(type: string, value: unknown) => string"
     }
   },
   "cssVariables": [

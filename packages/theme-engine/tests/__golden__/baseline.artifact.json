@@ -1,0 +1,31 @@
+{
+  "schema": "theme-artifact/1",
+  "tenantId": "baseline",
+  "name": "Nuxt UI baseline",
+  "revision": "cb5f6e6267faa986",
+  "contract": "1",
+  "stage": "a",
+  "source": {
+    "hash": "sha256-si37Y34VNfaeGXlYBCh6ov3+Hc+TvWSRks0C17sW24A=",
+    "dtcg": "2025.10"
+  },
+  "density": "comfortable",
+  "vars": {
+    "shared": {},
+    "light": {},
+    "dark": {}
+  },
+  "assets": [],
+  "report": {
+    "mapped": [],
+    "defaulted": [
+      "color.action.primary",
+      "density.default",
+      "shape.radius.md",
+      "typography.family.mono",
+      "typography.family.sans"
+    ],
+    "unknown": [],
+    "warnings": []
+  }
+}
