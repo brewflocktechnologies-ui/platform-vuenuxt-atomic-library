@@ -383,6 +383,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # The web vitals test reads the engine from its built files.
+      - run: pnpm tokens:build && pnpm --filter "./packages/**" build
       - uses: actions/download-artifact@v4
         with:
           name: nuxt-fixture
