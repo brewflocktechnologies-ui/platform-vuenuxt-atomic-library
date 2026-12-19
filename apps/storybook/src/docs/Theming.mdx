@@ -1,0 +1,50 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Foundations/Theming" />
+
+# Theming
+
+Each tenant can have its own look: primary colour, corner radius, fonts, logo and density. Nothing else changes. Components look the same as Nuxt UI, and a tenant moves them only through the tokens below.
+
+## How a theme gets to a page
+
+1. The tenant sends a package (a manifest, token files in the DTCG 2025.10 format, and assets).
+2. The theme engine checks it and compiles it into one **theme artefact**: CSS variables for light and dark, the assets with their hashes, and a report. The same package always gives the same artefact and the same revision.
+3. A person reviews the report and approves it. Then the artefact is published: a pointer moves to its revision. A bad theme is undone by moving the pointer back.
+4. On a page, the artefact reaches the components in one of two ways:
+   - **Nuxt:** the module `@brewflocktechnologies-ui/nuxt-theme` finds the tenant for each request, writes the theme into the server HTML and keeps tenants apart.
+   - **Plain Vue:** `<PThemeProvider>` scopes an artefact to part of a page, with its own mode and density.
+
+## What a tenant may change
+
+The first release (stage A) allows the primary colour (a full scale is made from one brand colour), the corner radius, the font families, the density, the logo, the favicon and a few icons. Neutral colours, text and surface colours, borders and the feedback colours (success, warning, error, info) stay as they are. Stage B is built and tested, and off by policy.
+
+A colour has to keep the contrast of the default theme in both modes, and its hue has to stay at least 10 degrees away from the colours that mean something (success, warning, error and info). A theme that fails is refused, with the pair, the ratio and, where possible, a colour that passes.
+
+## Tenant matrix
+
+Four components that the PRD names (button, badge, text field and card) are shown for every demo tenant in light and dark. Use the **Tenant** menu in the toolbar to see any story in a tenant, and the **Mode** menu for light and dark.
+
+| Tenant    | What it shows                                             |
+| --------- | --------------------------------------------------------- |
+| baseline  | No tenant: Nuxt UI's own look                             |
+| northstar | An indigo brand colour, an 8 px radius, Inter, a logo     |
+| trailhead | A burnt orange brand colour, a 4 px radius, Arial, a logo |
+| bloom     | A purple brand colour, a 16 px radius, Georgia, a logo    |
+
+The pictures for these 32 combinations (4 components, 4 tenants, 2 modes) are checked on every pull request. The design lead approves a change to them.
+
+## Rules for apps
+
+- Never write theme variables yourself. Use `<PThemeProvider>` or the Nuxt module.
+- Never use `UTheme` or the `ui` prop. A tenant's look comes from tokens, and the lint rules `ds/no-utheme` and `ds/no-ui-prop` say so.
+- Do not put a tenant id, a colour or a stylesheet address together from user input. The tenant comes from a trusted place on the server.
+- `applyTenantTheme`, `clearTenantTheme` and `useTenantTheme` still work and are deprecated. They are removed in the next major version. See `docs/migration-theme-v2.md`.
+
+## Where to read more
+
+- `docs/tenant-onboarding.md`: what a tenant's designer sends and what happens next.
+- `docs/theming-nuxt.md` and `docs/theming-vue.md`: how an app uses a theme.
+- `docs/theme-operations.md`: publishing, rolling back and the audit trail.
+- `docs/ai-operations.md`: how AI helps with mapping, and why people decide.
+- Patterns / Theme review: the review screen, in a story.

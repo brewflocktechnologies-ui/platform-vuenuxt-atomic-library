@@ -1,6 +1,6 @@
 # Release process
 
-Releases use Changesets. Nothing is published until a registry token exists (see "First release" below).
+Releases use Changesets and publish to GitHub Packages with the workflow's own token (see "First release" below).
 
 ## Versioning
 
@@ -11,13 +11,27 @@ Releases use Changesets. Nothing is published until a registry token exists (see
 | A fix, or a visual tweak inside the existing design                                         | patch |
 | A Nuxt UI upgrade (after the parity and visual tests pass against it)                       | minor |
 
-`ui-kit` and `ui-tokens` are versioned together by the changesets that name them. Every pull request that changes a published package has a changeset (`pnpm changeset`). The `api-report` job fails when the public API changes without the API reports being updated, so a change cannot slip in unseen.
+Five packages are published: `ui-tokens`, `ui-kit`, `eslint-plugin-ds`, `theme-engine` and `nuxt-theme`. Each is versioned by the changesets that name it. Every pull request that changes a published package has a changeset (`pnpm changeset`). The `api-report` job fails when the public API changes without the API reports being updated, so a change cannot slip in unseen.
+
+## The packages
+
+| Package                                      | What it is                                                                         | Built and attested            | Bill of materials |
+| -------------------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------- | ----------------- |
+| `@brewflocktechnologies-ui/ui-tokens`        | Design tokens and their outputs                                                    | yes                           | yes               |
+| `@brewflocktechnologies-ui/ui-kit`           | The components, composables and the theme runtime                                  | yes                           | yes               |
+| `@brewflocktechnologies-ui/eslint-plugin-ds` | The guardrail rules                                                                | no (not in the attested list) | yes               |
+| `@brewflocktechnologies-ui/theme-engine`     | Validate, compile, publish and roll back tenant themes; the `theme-engine` command | yes                           | yes               |
+| `@brewflocktechnologies-ui/nuxt-theme`       | The Nuxt module that serves a tenant's theme                                       | yes                           | yes               |
+
+`pnpm check:packages` runs `publint` and `attw` on each package. `theme-engine` and `nuxt-theme` are new and are at `0.0.0` until their first release. `docs/theming-release.md` is the record of that release: versions, what is deprecated, and when the theming capability may be called 1.0.
+
+The apps `playground`, `storybook` and `nuxt-fixture` are never published (`.changeset/config.json` ignores them).
 
 ## Deprecation
 
 1. Set `lifecycle` to `deprecated` and `replacedBy` in `components.meta.json`. Update the stories tag, the usage page and its `Lifecycle` line (the docs gate checks them).
 2. In the component, call `deprecate('PName', 'PReplacement')`. It warns once in development only.
-3. The ESLint rule `ds/deprecated` now flags every use in an app, with the replacement (it reads `components.json` from the kit).
+3. The ESLint rule `ds/deprecated` now flags every use in an app, with the replacement (it reads `components.json` from the kit). A deprecated function (not a component) is added to the list in `packages/eslint-plugin/src/rules/deprecated.js`. The seed-based theme functions were deprecated this way (`docs/migration-theme-v2.md`).
 4. Write the migration in `docs/migration.md`, and in the release notes.
 5. Keep it for at least one minor release and 30 days. Remove it only in the next major.
 
@@ -44,12 +58,28 @@ Steps, or "Nothing".
 ## Cutting a release
 
 1. Merge pull requests with their changesets. The release workflow opens "Version packages".
-2. The accessibility champion completes `docs/accessibility-release-checklist.md` (the screen-reader pass) and records it on the pull request.
-3. Merge "Version packages". The workflow publishes to GitHub Packages (`https://npm.pkg.github.com`) and attests the build.
-4. Renovate opens one pull request per release in each app. The app's end-to-end and visual tests run before merge.
+2. The accessibility champion completes `docs/accessibility-release-checklist.md` (the screen-reader pass, the Theme review tab and the tenant matrix) and records it on the pull request.
+3. If the release changes any visual baseline in `apps/storybook/tests/__screenshots__`, the design lead approves the changed images in the pull request. CODEOWNERS is meant to require it for `**/__screenshots__/`, and the rule is commented out until the design lead is named (`docs/governance.md`). Until then, the approval is a person reading the pull request, and it is not enforced.
+4. Merge "Version packages". The workflow publishes to GitHub Packages (`https://npm.pkg.github.com`) and, when it published something:
+   - makes a software bill of materials for each published package (`node scripts/sbom.mjs --out sbom`, CycloneDX);
+   - attests the built files of `ui-tokens`, `ui-kit`, `theme-engine` and `nuxt-theme` and the bills of materials (`actions/attest-build-provenance`);
+   - attaches each bill of materials to its release.
+5. Renovate opens one pull request per release in each app. The app's end-to-end and visual tests run before merge.
+
+### Checks that belong to a release
+
+- **Rollback drill, each quarter.** `node scripts/rollback-drill.mjs --write`, and commit the record in `docs/drills/`. It must pass in under 5 minutes. Run it also after a change to the store or the pointer code. The last record is `docs/drills/rollback-2026-12-19.md`. It is on the monthly review list (`docs/monthly-review.md`).
+- **Evaluation on every prompt change.** A change to a prompt in `packages/theme-engine/prompts/`, or to the model or the tools an agent uses, re-runs the evaluation of AI-assisted mapping (`docs/ai-eval.md`) and writes the result in that file. The repository checks the reference agent in its tests. The platform's own agent is evaluated on the platform, and that is not set up.
+- **Coverage and size.** The theme engine keeps its coverage threshold (90%). `pnpm size` keeps each package within its limit. Neither limit is raised to make a release pass.
+- **Supply chain.** The `vulnerabilities`, `licences`, `sbom` and `secrets` jobs are green. The open licence items are in `docs/supply-chain.md`.
 
 Canary builds: label a pull request `canary` and `canary.yml` publishes `x.y.z-canary.<sha>` under the `canary` tag, so an app can try an `alpha` component before the next release. An app must be on a published version, not a canary, before it ships.
 
 ## First release
 
-Not done yet. Needed: the repository's package settings allowing the workflow to publish to GitHub Packages for the `@brewflocktechnologies-ui` scope (the workflows use the built-in `GITHUB_TOKEN`; apps need a token with `read:packages`, see `docs/consuming.md`), and the Linux visual baselines made once with the `update-visual` workflow. `.changeset/release-1-candidate.md` makes the first release a minor of both packages.
+`ui-kit`, `ui-tokens` and `eslint-plugin-ds` have been released (their changelogs record it). The workflows publish with the built-in `GITHUB_TOKEN`; apps need a token with `read:packages` (`docs/consuming.md`).
+
+Not done yet:
+
+- The first release of `theme-engine` and `nuxt-theme`, and the first run of the software bill of materials and attestation steps, which only run when something was published. The changesets for it are in `.changeset/`. The record is `docs/theming-release.md`.
+- The approval, by the design lead, of the 32 tenant-matrix baselines already in `apps/storybook/tests/__screenshots__`. Baselines are made on Linux (the `update-visual` workflow). No approval is recorded.

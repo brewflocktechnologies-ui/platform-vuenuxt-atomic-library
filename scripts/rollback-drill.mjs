@@ -43,7 +43,8 @@ const freePort = () =>
     })
   })
 
-const run = (args) =>
+/** Runs one `theme-engine` command. Returns { code, out, ms }. */
+export const run = (args) =>
   new Promise((res) => {
     const started = performance.now()
     execFile(
@@ -59,7 +60,8 @@ const run = (args) =>
     )
   })
 
-async function startApp(store) {
+/** Starts the built fixture app on a free port, with this store. Returns { port, stop }. */
+export async function startApp(store) {
   const port = await freePort()
   let log = ''
   const child = spawn(process.execPath, ['.output/server/index.mjs'], {

@@ -35,7 +35,7 @@ Shows its content in one tenant's theme and colour mode. Several can sit on one 
 
 **Do not use it when**
 
-- the whole app has one theme. Use the Nuxt module (a server-rendered app) or `applyTenantTheme` (a single-page app, deprecated) instead. A provider around the whole app works, but it sets the theme later than the module does;
+- the whole app has one theme. Use the Nuxt module (a server-rendered app). In a single-page app, one provider around the whole app is the way (see `docs/theming-vue.md`), but it sets the theme later than the module does;
 - you want to change one colour of one component. Use Nuxt UI's own `color` and `variant` props.
 
 **Related:** `PThemeToggle` (the agent's own light or dark choice), `PModal`.

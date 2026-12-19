@@ -62,6 +62,12 @@ export default tseslint.config(
     'apps/nuxt-fixture/app/**/*.{vue,ts}',
     'scripts/consumer-app/src/**/*.{vue,ts}',
   ]),
+  // This app exists to prove that the 0.2.x seed calls still work from the packed kit (docs/migration-theme-v2.md).
+  // Remove this block, and the calls, when they are removed in the next major version.
+  {
+    files: ['scripts/consumer-app/src/**/*.{vue,ts}'],
+    rules: { 'ds/deprecated': 'off' },
+  },
   // The fixture is a Nuxt app: Nuxt auto-imports its own composables and the module's.
   {
     files: ['apps/nuxt-fixture/app/**/*.{vue,ts}'],

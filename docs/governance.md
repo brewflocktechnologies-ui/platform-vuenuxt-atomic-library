@@ -13,15 +13,50 @@ The design system has named roles instead of a team. Until the roles are named i
 
 **Open:** the owner and the design lead are not named yet. Fill in `.github/CODEOWNERS` (the rules are written and commented out, because GitHub ignores a file with unknown owners), then turn on "Require review from Code Owners".
 
+## Owners and approval roles for tenant themes
+
+Publishing a tenant's theme changes what that tenant's users see. The theme engine enforces who may do what (`packages/theme-engine/src/roles.json`). The service that holds the people must use the same table, by importing `authorize` from the engine. This repository has the table and the checks. It does not hold the people.
+
+| Role         | May do                                                                                                      | Named |
+| ------------ | ----------------------------------------------------------------------------------------------------------- | ----- |
+| `submitter`  | Store a package (`put`), parse it, policy-check it, preview it                                              | no    |
+| `mapper`     | Store a package, confirm or reject each mapping, policy-check and preview it                                | no    |
+| `approver`   | Preview a revision, approve it, mark it deprecated, read the audit log                                      | no    |
+| `publisher`  | Publish an approved revision, monitor it, mark it deprecated, roll back, run the health check, read the log | no    |
+| `rollbacker` | Roll back, run the health check, read the audit log                                                         | no    |
+| `auditor`    | Run the health check, read the audit log                                                                    | no    |
+
+- A tenant can be marked **high risk**. For a high risk tenant the person who submitted a revision may not approve it, and the person who approved it may not publish it. Which tenants are high risk is not decided.
+- An AI agent holds no role that approves or publishes. It can write one suggestion file and read the package. `docs/ai-operations.md` has the permission table.
+- `publish` refuses a revision that was not approved as that exact revision.
+- Every put, publish, rollback and check is recorded in the audit log, refusals included.
+
+Owners of the parts. **None of these is named yet.** Until they are, the repository admin acts as owner, as above, and the gaps are real:
+
+| Area                                                               | Owner                                                                                              |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| `theme-engine` and the theme contract (`docs/rfc/`)                | Design system owner, to be named                                                                   |
+| `nuxt-theme` and `apps/nuxt-fixture`                               | Design system owner, to be named                                                                   |
+| Approval of tenant themes, and how long it may take                | To be named. No time target is set                                                                 |
+| Alerts from theme events, and the dashboard of real-reader metrics | To be named                                                                                        |
+| On call for a theme problem, and the review of the runbook         | To be named. A problem out of hours has no owner                                                   |
+| Legal review of font licences                                      | To be named                                                                                        |
+| Prompts and the evaluation set for AI-assisted mapping             | Design system owner, to be named. Every change to a prompt runs the evaluation (`docs/ai-eval.md`) |
+
+The theme contract (`docs/rfc/theme-contract-v1.md`) is a draft until the owner and the design lead approve it. A tenant asks for something outside it through an RFC, not a pull request with CSS.
+
 ## How things change
 
-| Change                        | Where it starts            | Who decides                          | How it lands                                                                  |
-| ----------------------------- | -------------------------- | ------------------------------------ | ----------------------------------------------------------------------------- |
-| New component                 | `component-proposal` issue | Owner, with the design lead          | Built in the kit as `alpha` (`docs/component-checklist.md`)                   |
-| New or changed token          | `token-change` issue       | Owner and design lead                | Pull request on `packages/tokens/src`. Contrast checks run                    |
-| Guardrail exception           | `ds-exception` issue       | Owner                                | A comment `ds-exception: #<issue> <reason>` in the code. 10 at most in an app |
-| Contrast waiver               | The contrast audit         | Owner and design lead (`approvedBy`) | `packages/tokens/src/a11y-waivers.json` and `docs/contrast-audit.md`          |
-| Removing a component or token | `deprecation` issue        | Owner                                | `docs/release-process.md`, deprecation first                                  |
+| Change                           | Where it starts            | Who decides                          | How it lands                                                                  |
+| -------------------------------- | -------------------------- | ------------------------------------ | ----------------------------------------------------------------------------- |
+| New component                    | `component-proposal` issue | Owner, with the design lead          | Built in the kit as `alpha` (`docs/component-checklist.md`)                   |
+| New or changed token             | `token-change` issue       | Owner and design lead                | Pull request on `packages/tokens/src`. Contrast checks run                    |
+| Guardrail exception              | `ds-exception` issue       | Owner                                | A comment `ds-exception: #<issue> <reason>` in the code. 10 at most in an app |
+| Contrast waiver                  | The contrast audit         | Owner and design lead (`approvedBy`) | `packages/tokens/src/a11y-waivers.json` and `docs/contrast-audit.md`          |
+| Removing a component or token    | `deprecation` issue        | Owner                                | `docs/release-process.md`, deprecation first                                  |
+| Change to the theme contract     | An RFC in `docs/rfc/`      | Owner and design lead                | Pull request on `packages/theme-engine`, a new contract version if it breaks  |
+| Turning on stage B theming       | An RFC                     | Owner and design lead                | A policy change, not a tenant setting                                         |
+| Changing the 10 degree hue guard | An RFC                     | Owner and design lead                | Not decided. No tenant can override it                                        |
 
 An app never styles around the kit. If a screen needs something the kit lacks, open a proposal and consume the canary build of the `alpha` component.
 

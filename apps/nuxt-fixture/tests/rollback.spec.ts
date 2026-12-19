@@ -6,6 +6,7 @@ import {
 } from '@brewflocktechnologies-ui/theme-engine'
 import { FileThemeStore, nodeFetcher } from '@brewflocktechnologies-ui/theme-engine/node'
 import { runDrill, TARGET_MS } from '../../../scripts/rollback-drill.mjs'
+import { runPilot } from '../../../scripts/pilot-run.mjs'
 import { get } from './support/http'
 import { startServers, type Running } from './support/server'
 
@@ -20,6 +21,16 @@ test("the rollback drill: publish A, publish B, lose B's font, the check fails, 
   expect(result.audit).toMatch(/publish ok .* drill-publisher/)
   expect(result.audit).toMatch(/check failed .* health-failed/)
   expect(result.audit).toMatch(/rollback ok .* drill-rollbacker/)
+})
+
+test('the pilot path: validate, report, store, publish, look at the page, roll back, publish again', async () => {
+  const result = await runPilot()
+  expect(result.stages.filter((s) => !s.ok).map((s) => s.stage)).toEqual([])
+  expect(result.pointer.revision).toBe(result.revisions.pilot)
+  expect(result.stages.map((s) => s.stage)).toContain('Publish the pilot revision again')
+  // The log has both publishes of the pilot revision, the rollback, and who did each.
+  expect(result.audit.match(/publish ok/g)).toHaveLength(3)
+  expect(result.audit).toMatch(/rollback ok .* pilot-rollbacker/)
 })
 
 test.describe('a bad theme published by mistake', () => {

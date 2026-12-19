@@ -18,3 +18,5 @@ export interface DrillResult {
 }
 export function runDrill(options?: { say?: (line: string) => void }): Promise<DrillResult>
 export function render(result: DrillResult, date: string): string
+export function run(args: string[]): Promise<{ code: number; out: string; ms: number }>
+export function startApp(store: string): Promise<{ port: number; stop: () => void }>

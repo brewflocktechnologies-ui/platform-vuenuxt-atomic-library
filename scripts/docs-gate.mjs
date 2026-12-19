@@ -118,6 +118,8 @@ for (const page of [
   'docs/Accessibility.mdx',
   'docs/VoiceAndTone.mdx',
   'docs/Microcopy.mdx',
+  'docs/Theming.mdx',
+  'patterns/ThemeReview.stories.ts',
   ...['Ownership', 'Handoff', 'AiOutput', 'NotesVsReplies', 'RealtimeStates', 'PaneStates'].flatMap(
     (p) => [`patterns/${p}.mdx`, `patterns/${p}.stories.ts`],
   ),
@@ -128,6 +130,15 @@ for (const page of [
   'foundations/Themes.stories.ts',
 ]) {
   if (!existsSync(join(site, page))) problems.push(`documentation site: missing ${page}`)
+}
+
+// The Theming page has the parts a reader looks for: how it works, what a tenant may change, the matrix and the rules.
+const theming = join(site, 'docs/Theming.mdx')
+if (existsSync(theming)) {
+  const text = readFileSync(theming, 'utf8')
+  for (const heading of ['## What a tenant may change', '## Tenant matrix', '## Rules for apps'])
+    if (!text.includes(heading))
+      problems.push(`docs/Theming.mdx: needs a "${heading.slice(3)}" section`)
 }
 
 if (problems.length) {
