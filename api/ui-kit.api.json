@@ -4,7 +4,7 @@
     ".": {
       "AccountMenuItem": "type AccountMenuItem",
       "AiDraft": "type AiDraft",
-      "allowedPrimaryPalettes": "readonly [\"green\", \"orange\", \"emerald\", \"teal\", \"cyan\", \"sky\", \"indigo\", \"violet\", \"purple\", \"fuchsia\", \"pink\", \"slate\", \"gray\", \"zinc\", \"neutral\", \"stone\", \"mauve\", \"olive\", \"mist\", \"taupe\"]",
+      "allowedPrimaryPalettes": "readonly [\"green\", \"orange\", \"emerald\", \"teal\", \"cyan\", \"sky\", \"blue\", \"indigo\", \"violet\", \"purple\", \"fuchsia\", \"pink\", \"slate\", \"gray\", \"zinc\", \"neutral\", \"stone\", \"mauve\", \"olive\", \"mist\", \"taupe\"]",
       "announce": "(text: string, politeness?: Politeness) => void",
       "applyDensity": "(value: Density, target?: HTMLElement, persist?: boolean) => void",
       "applyFavicon": "(url: string, doc?: Document) => void",

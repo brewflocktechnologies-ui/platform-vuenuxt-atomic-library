@@ -44,7 +44,7 @@ describe('tenant theme', () => {
   })
 
   it('rejects an invalid seed without touching the page', () => {
-    const r = applyTenantTheme({ primary: 'blue' })
+    const r = applyTenantTheme({ primary: 'red' })
     expect(r.ok).toBe(false)
     expect(primary500()).toBe('')
     expect(localStorage.getItem(STORAGE_KEYS.theme)).toBeNull()
@@ -273,7 +273,7 @@ describe('composables use the state of their own app', () => {
     expect(a.out.apply({ primary: 'orange' }).ok).toBe(true)
     expect(a.out.primary.value).toBe('orange')
     expect(b.out.primary.value).toBe('indigo')
-    expect(a.out.apply({ primary: 'blue' }).ok).toBe(false)
+    expect(a.out.apply({ primary: 'red' }).ok).toBe(false)
     expect(a.out.primary.value).toBe('orange')
   })
 

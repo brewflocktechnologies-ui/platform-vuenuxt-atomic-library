@@ -70,7 +70,7 @@ How a tenant hex colour becomes a full scale (Step 02), asset safety checks (Ste
 
 - **Primary shades.** A brand colour given as one colour is pinned to the shade closest in lightness, not forced to 500. `--ui-primary` points at that shade in light mode. In dark mode it points at the nearest lighter shade that keeps the contrast floors. A full scale a tenant supplies keeps Nuxt UI's 500 and 400.
 - **Contrast floor.** Each pair must reach the kit default's ratio rounded down, capped at the WCAG need. Focus indicators are held to the smaller of 1.4 and the default's ratio, because Nuxt UI's own is under 3:1.
-- **Hue guard.** A primary within 10 degrees of success, info, warning or error is refused. This refuses the PRD demo blue (#2548b8, 266 degrees, info is 260). The fixtures use #3b43b8.
+- **Hue guard.** A primary within 10 degrees of success, warning or error is refused. Info is exempt (amended after the first draft, which guarded it too and so refused the PRD demo blue #2548b8, 266 degrees, info is 260): blue is the most common brand colour, and an info message always has text and an icon. The fixtures use #3b43b8.
 - **No size tokens yet.** Nothing a tenant may set at stage A or B changes a control size, so `target-size` is reserved and not checked.
 
 ## Decisions made while building the asset checks (Step 03)

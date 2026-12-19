@@ -127,6 +127,12 @@ describe('broken packages', () => {
     )
   })
 
+  it('accepts the PRD demo blue, which sits on the info hue, and still refuses a primary on the error hue', () => {
+    expect(validate(pack(primary(srgb('#2548b8')))).errors).toEqual([])
+    const red = validate(pack(primary(srgb('#d9381e'))))
+    expect(red.errors.map((e) => e.code)).toContain('hue-too-close')
+  })
+
   it('gives a suggestion for low contrast, with a colour that passes', () => {
     const r = validate(loadFixture('low-contrast', true))
     const withHint = r.errors.find((e) => e.code === 'contrast-too-low' && e.suggestion)

@@ -105,24 +105,24 @@ You give one colour. The platform builds a scale of eleven shades (50 to 950) fr
 
 You do not choose the other shades. (If a scale of all eleven colours is supplied, the platform uses it as given: the 500 shade in light mode and the 400 shade in dark mode, as Nuxt UI does. Stage A is meant for one colour.) If your brand guide needs exact values for each shade, ask for it as a proposal (see the end of this page). Stage A does not allow it.
 
-## Why a blue brand colour can be refused
+## Hue: how close to the meaning colours
 
-The platform keeps the brand colour at least 10 degrees of hue away from the colours that mean success, info, warning and error. Otherwise a brand button and an info message would differ only in a shade, and colour alone must never be the difference.
+The platform keeps the brand colour at least 10 degrees of hue away from the colours that mean success, warning and error. Otherwise a brand button and a success, warning or error message would differ only in a shade, and colour alone must never be the difference.
 
-This means some blues are refused. For example, `#2548b8` is too close in hue to the info colour. The check says:
+The info colour is not part of this check, so blue brands are allowed. For example, `#2548b8` passes. Info messages always carry text and an icon, so a blue brand does not make a brand action and an info message read as the same thing.
+
+A brand colour close to green, amber or red can still be refused. The check says:
 
 ```
-error hue-too-close: The primary colour is too close in hue to info. Colour is the only
-difference between a brand action and info, so choose a hue at least 10 degrees away.
+error hue-too-close: The primary colour is too close in hue to error. Colour is the only
+difference between a brand action and error, so choose a hue at least 10 degrees away.
 [color.action.primary]
 ```
 
 What to do:
 
-1. Move the hue a little, towards indigo or violet, until the check passes. `#3b43b8` (the Northstar test colour) passes.
-2. If you cannot change the brand colour, ask the platform team. A change to the 10 degree rule is a decision for the design system owner, not something a tenant folder can set. The rule has not been relaxed for anyone.
-
-A blue like `#2548b8` was used in the product requirements document as a demo colour. It is refused by this rule. That is a known difference between the document and what the platform does. It is listed as an open decision in `docs/tenant-test-readiness.md`.
+1. Move the hue a little until the check passes (towards orange or pink for a red, for example).
+2. If you cannot change the brand colour, ask the platform team. A change to the 10 degree rule is a decision for the design system owner, not something a tenant folder can set.
 
 ## Contrast is checked in both modes
 

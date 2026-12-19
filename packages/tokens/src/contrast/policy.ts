@@ -5,8 +5,15 @@ const toOklch = converter('oklch')
 /** Tailwind palettes that are grey rather than a hue. They have no hue to clash with. */
 export const GREY_CHROMA = 0.06
 
-/** A tenant primary may not sit this close (degrees of OKLCH hue) to success, info, warning or error. */
+/** A tenant primary may not sit this close (degrees of OKLCH hue) to success, warning or error. */
 export const HUE_GUARD_DEGREES = 10
+
+/**
+ * Meaning colours the hue guard does not apply to. Info is exempt so that blue brands are allowed: blue is the
+ * most common brand colour and sits within a few degrees of the info colour. An info message always carries text
+ * and an icon (colour is never the only signal), so a blue brand button does not make one read as the other.
+ */
+export const HUE_GUARD_EXEMPT: readonly string[] = ['info']
 
 /** The palette Nuxt UI uses for primary by default. It is always allowed. */
 export const BASE_PRIMARY = 'green'
@@ -38,11 +45,15 @@ export function hueAndChroma(color: string): { h: number; c: number } {
   return { h: o.h ?? 0, c: o.c ?? 0 }
 }
 
-/** Names of the meaning colours that a hue is too close to. Grey colours have no hue and never clash. */
+/** Names of the meaning colours that a hue is too close to (not the exempt ones). Grey colours have no hue and never clash. */
 export function closeMeaningColors(
   color: { h: number; c: number },
   meaning: ReadonlyArray<{ name: string; h: number }>,
 ): string[] {
   if (color.c < GREY_CHROMA) return []
-  return meaning.filter((m) => hueDistance(color.h, m.h) < HUE_GUARD_DEGREES).map((m) => m.name)
+  return meaning
+    .filter(
+      (m) => !HUE_GUARD_EXEMPT.includes(m.name) && hueDistance(color.h, m.h) < HUE_GUARD_DEGREES,
+    )
+    .map((m) => m.name)
 }

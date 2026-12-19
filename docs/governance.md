@@ -56,7 +56,7 @@ The theme contract (`docs/rfc/theme-contract-v1.md`) is a draft until the owner 
 | Removing a component or token    | `deprecation` issue        | Owner                                | `docs/release-process.md`, deprecation first                                  |
 | Change to the theme contract     | An RFC in `docs/rfc/`      | Owner and design lead                | Pull request on `packages/theme-engine`, a new contract version if it breaks  |
 | Turning on stage B theming       | An RFC                     | Owner and design lead                | A policy change, not a tenant setting                                         |
-| Changing the 10 degree hue guard | An RFC                     | Owner and design lead                | Not decided. No tenant can override it                                        |
+| Changing the 10 degree hue guard | An RFC                     | Owner and design lead                | Changed once: info is exempt so blue brands pass. No tenant can override it   |
 
 An app never styles around the kit. If a screen needs something the kit lacks, open a proposal and consume the canary build of the `alpha` component.
 

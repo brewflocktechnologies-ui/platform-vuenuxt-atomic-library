@@ -18,8 +18,12 @@ describe('validateTenantSeed', () => {
     expect(validateTenantSeed({ primary: 'slate' }).ok).toBe(true)
   })
 
+  it('allows blue, which sits on the info hue', () => {
+    expect(validateTenantSeed({ primary: 'blue' }).ok).toBe(true)
+  })
+
   it('rejects palettes that clash with a meaning colour', () => {
-    for (const primary of ['blue', 'red', 'rose']) {
+    for (const primary of ['red', 'rose']) {
       const r = validateTenantSeed({ primary })
       expect(r.ok).toBe(false)
       expect(!r.ok && r.reason).toContain('hue is within')

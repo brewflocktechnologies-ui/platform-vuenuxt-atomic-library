@@ -35,6 +35,16 @@ describe('contrast policy (shared with the theme engine)', () => {
     expect(closeMeaningColors({ h: 25, c: GREY_CHROMA - 0.01 }, meaning)).toEqual([])
   })
 
+  it('lets a blue brand sit on the info hue, and still guards the others', () => {
+    const meaning = [
+      { name: 'info', h: 260 },
+      { name: 'error', h: 25 },
+    ]
+    expect(closeMeaningColors({ h: 262, c: 0.2 }, meaning)).toEqual([])
+    expect(closeMeaningColors({ h: 266, c: 0.18 }, meaning)).toEqual([])
+    expect(closeMeaningColors({ h: 20, c: 0.2 }, meaning)).toEqual(['error'])
+  })
+
   it('reads hue and chroma, and refuses what is not a colour', () => {
     const { h, c } = hueAndChroma('oklch(0.6 0.2 140)')
     expect(Math.round(h)).toBe(140)

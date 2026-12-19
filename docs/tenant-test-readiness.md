@@ -28,7 +28,7 @@ What is built and tested in this repository:
 - [ ] **A pilot with a real tenant.** Not done. It needs a tenant, and the people who approve and publish
 - [ ] **The documents tested by someone who did not build them.** Not done. If that person needs help, the documents are not finished
 - [ ] **The theme contract approved** (`docs/rfc/theme-contract-v1.md` is a draft, waiting for the design system owner and the design lead)
-- [ ] **A decision on the 10 degree hue guard.** It refuses a blue such as `#2548b8`, the demo colour in the product requirements document, because it is too close to the info colour. The rule is built as the document asked, and a tenant cannot override it. The owner and the design lead decide whether it stays
+- [x] **The 10 degree hue guard and blue brands.** Decided: the info colour is exempt, so blues such as `#2548b8` (the demo colour in the product requirements document) pass. Success, warning and error are still guarded, and a tenant cannot override that. The owner and the design lead still confirm it with the theme contract
 - [ ] **Font licences reviewed by legal.** The platform records the licence a tenant declares and does not check it
 - [ ] **Stage B** (neutrals, secondary and feedback colours) is built and tested, and switched off by policy. Turning it on is a decision for the owner
 - [ ] **`theme-engine` and `nuxt-theme` published.** They are at `0.0.0`. The release record is `docs/theming-release.md`
@@ -65,4 +65,4 @@ What is built and tested in this repository:
 
 ## Decisions still open
 
-Name of the design system owner and the design lead (C3), approval of the theme contract, the hue guard, the spinner and reduced motion, the 27 contrast waivers, design tool confirmation (C2), the AI disclosure wording, and the chat widget timing. The platform's own agents and CI for the AI-assisted mapping are also not set up: the repository holds the checker, the permissions and the evaluation, and no agent runs against a real service yet.
+Name of the design system owner and the design lead (C3), approval of the theme contract, the spinner and reduced motion, the 27 contrast waivers, design tool confirmation (C2), the AI disclosure wording, and the chat widget timing. The platform's own agents and CI for the AI-assisted mapping are also not set up: the repository holds the checker, the permissions and the evaluation, and no agent runs against a real service yet.
