@@ -2,7 +2,7 @@
   "schema": "theme-artifact/1",
   "tenantId": "northstar",
   "name": "Northstar Finance",
-  "revision": "0d2e162bac570ceb",
+  "revision": "677dcfd42a06d307",
   "contract": "1",
   "stage": "a",
   "source": {
@@ -34,7 +34,20 @@
       "--ui-primary": "var(--ui-color-primary-400)"
     }
   },
-  "assets": [],
+  "assets": [
+    {
+      "kind": "logo",
+      "path": "d6118b48666a3800.svg",
+      "hash": "sha256-1hGLSGZqOADmdBKnuSy72cxRVZgQb2e793l+EGo41WE=",
+      "bytes": 214
+    }
+  ],
+  "icons": [
+    {
+      "slot": "brand",
+      "id": "i-lucide-landmark"
+    }
+  ],
   "report": {
     "mapped": [
       "color.action.primary",

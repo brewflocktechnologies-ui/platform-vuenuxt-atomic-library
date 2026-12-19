@@ -63,7 +63,7 @@ describe('theme-engine compile', () => {
     const r = await run('compile', fixture('bloom'), '--out', out)
     expect(r.code).toBe(0)
     expect(r.text).toMatch(/Compiled bloom at revision [0-9a-f]{16}\./)
-    expect(readdirSync(out).sort()).toEqual(['bloom.artifact.json', 'bloom.css'])
+    expect(readdirSync(out).sort()).toEqual(['assets', 'bloom.artifact.json', 'bloom.css'])
     expect(JSON.parse(readFileSync(join(out, 'bloom.artifact.json'), 'utf8')).tenantId).toBe(
       'bloom',
     )

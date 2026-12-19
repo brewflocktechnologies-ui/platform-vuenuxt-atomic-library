@@ -369,8 +369,9 @@ export function normalize(theme: ParsedTheme, options: { stage: Stage }): Normal
     used.add(target)
     mapped.push(key)
     out.fonts[role] = families
+    const uploaded = new Set((theme.manifest.assets?.fonts ?? []).map((f) => f.family))
     for (const family of families)
-      if (!isApprovedFontFamily(family))
+      if (!isApprovedFontFamily(family) && !uploaded.has(family))
         problems.push(
           problem(
             'font-family-not-approved',

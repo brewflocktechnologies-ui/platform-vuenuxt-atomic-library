@@ -333,6 +333,112 @@ export const artifactSchema = {
           }
         }
       }
+    },
+    "fonts": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "family",
+          "weight",
+          "style",
+          "asset",
+          "display"
+        ],
+        "properties": {
+          "family": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9 _-]{0,40}$"
+          },
+          "weight": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 900
+          },
+          "style": {
+            "enum": [
+              "normal",
+              "italic"
+            ]
+          },
+          "asset": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{16}\\.woff2$"
+          },
+          "display": {
+            "const": "swap"
+          },
+          "fallback": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "family",
+              "local",
+              "sizeAdjust",
+              "ascentOverride",
+              "descentOverride",
+              "lineGapOverride"
+            ],
+            "properties": {
+              "family": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9 _-]{0,50}$"
+              },
+              "local": {
+                "enum": [
+                  "Arial",
+                  "Times New Roman",
+                  "Courier New"
+                ]
+              },
+              "sizeAdjust": {
+                "type": "number",
+                "minimum": 10,
+                "maximum": 400
+              },
+              "ascentOverride": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 400
+              },
+              "descentOverride": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 400
+              },
+              "lineGapOverride": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 400
+              }
+            }
+          }
+        }
+      }
+    },
+    "icons": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "slot",
+          "id"
+        ],
+        "properties": {
+          "slot": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^i-[a-z0-9-]+-[a-z0-9-]+$"
+          }
+        }
+      }
     }
   },
   "$defs": {

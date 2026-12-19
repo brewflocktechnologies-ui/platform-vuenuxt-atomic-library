@@ -43,6 +43,25 @@ const TEXT: Partial<Record<ErrorCode, Text>> = {
     `The primary colour is too close in hue to ${p.names}. Colour is the only difference between a brand action and ${p.names}, so choose a hue at least ${p.degrees} degrees away.`,
   'font-family-not-approved': (p) =>
     `The font family "${p.family}" at ${p.path} is not on the approved list. Upload the font file with its licence, or choose an approved family.`,
+  'archive-too-large': (p) => `The archive is not accepted: ${p.reason}.`,
+  'archive-unsafe-path': (p) => `The archive entry ${p.name} is not accepted: ${p.reason}.`,
+  'archive-ratio': (p) =>
+    `The archive unpacks to about ${p.ratio} times its size, and the limit is ${p.max}. It looks like a decompression bomb.`,
+  'svg-forbidden': (p) => `The SVG file is not accepted: ${p.reason}.`,
+  'svg-cleaned': (p) =>
+    `The SVG file had something that is not allowed, and it was removed: ${p.what}.`,
+  'image-type-mismatch': (p) => `The image is not accepted: ${p.reason}.`,
+  'font-not-woff2': (p) => `The font file ${p.file} is not accepted: ${p.reason}.`,
+  'font-licence-missing': (p) =>
+    `The font ${p.family} has no licence. Say whether it is owned, open licence or licensed to the tenant.`,
+  'font-embedding-restricted': (p) =>
+    `The font ${p.family} asks not to be embedded in web pages. Use a version that is licensed for the web.`,
+  'font-metadata-mismatch': (p) =>
+    `The font ${p.family} is declared as weight ${p.declared}, but the file is ${p.found}.`,
+  'icon-collection-unknown': (p) =>
+    `The icon ${p.id} is not in an installed collection. Use one of: ${p.collections}.`,
+  'icon-slot-unknown': (p) => `The icon slot ${p.slot} is not available. Slots: ${p.slots}.`,
+  'asset-limit': (p) => `The package has more ${p.what} than the limit of ${p.max}.`,
 }
 
 /** Codes that are worth knowing but do not stop a theme. */
@@ -50,6 +69,7 @@ const WARNINGS: ReadonlySet<ErrorCode> = new Set([
   'color-hex-string',
   'token-unused',
   'palette-out-of-gamut',
+  'svg-cleaned',
 ])
 
 export const severityOf = (code: ErrorCode): Severity => (WARNINGS.has(code) ? 'warning' : 'error')

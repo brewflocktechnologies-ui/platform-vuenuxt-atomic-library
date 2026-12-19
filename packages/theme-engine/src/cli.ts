@@ -1,8 +1,9 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { compileFontFaces } from './assets/font.js'
 import { compile, compileToCss } from './compile.js'
 import { CONTRACT, type ThemeArtifact } from './contract.js'
-import { readPackageDir } from './node.js'
+import { nodeFontReader, readPackageDir } from './node.js'
 import { renderReport } from './report.js'
 import type { Problem } from './types.js'
 import { validate } from './validate.js'
@@ -11,7 +12,7 @@ const USAGE = `theme-engine: turn a tenant's design tokens and assets into a the
 
 Usage:
   theme-engine validate <dir> [--stage a|b] [--json]
-  theme-engine compile <dir> --out <dir> [--stage a|b]
+  theme-engine compile <dir> --out <dir> [--stage a|b] [--base /themes]
   theme-engine report <dir> [--stage a|b] [--against <artifact.json>]
   theme-engine --help
   theme-engine --version
@@ -27,6 +28,7 @@ interface Parsed {
   json: boolean
   out?: string
   against?: string
+  base?: string
   error?: string
 }
 
@@ -42,6 +44,7 @@ function parseArgs(args: string[]): Parsed {
       else result.error = `--stage must be a or b, not "${v ?? ''}".`
     } else if (a === '--out') result.out = value()
     else if (a === '--against') result.against = value()
+    else if (a === '--base') result.base = value()
     else if (a.startsWith('--')) result.error = `Unknown option ${a}.`
     else if (result.dir === undefined) result.dir = a
     else result.error = `Unexpected argument ${a}.`
@@ -82,7 +85,7 @@ export async function main(
   }
 
   const files = readPackageDir(opts.dir)
-  const options = { stage: opts.stage }
+  const options = { stage: opts.stage, fontReader: nodeFontReader }
 
   if (opts.command === 'validate') {
     const r = validate(files, options)
@@ -119,6 +122,18 @@ export async function main(
       JSON.stringify(r.artifact, null, 2) + '\n',
     )
     writeFileSync(join(opts.out as string, `${base}.css`), compileToCss(r.artifact) + '\n')
+    if (r.artifact.fonts?.length)
+      writeFileSync(
+        join(opts.out as string, `${base}.fonts.css`),
+        compileFontFaces(
+          { ...r.artifact, fonts: r.artifact.fonts, assets: r.artifact.assets },
+          { baseUrl: opts.base },
+        ) + '\n',
+      )
+    const stored = Object.entries(r.outputs)
+    if (stored.length) mkdirSync(join(opts.out as string, 'assets'), { recursive: true })
+    for (const [name, bytes] of stored)
+      writeFileSync(join(opts.out as string, 'assets', name), bytes)
     out(`Compiled ${base} at revision ${r.artifact.revision}.`)
     return 0
   }

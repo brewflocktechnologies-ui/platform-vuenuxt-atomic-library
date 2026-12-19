@@ -10,16 +10,16 @@ import { normalize, type Normalized, type ScaleName } from './normalize.js'
 import { hueAndChromaOf } from './palette.js'
 import { parse } from './parse.js'
 import { problem } from './messages.js'
+import { checkPackagePaths } from './assets/archive.js'
+import { checkAssets, type AssetsResult } from './assets/check.js'
+import type { FontReader } from './assets/font.js'
 import type { CheckOptions, PackageFiles, ParsedTheme, Problem } from './types.js'
-
-/** What an asset check (Step 03) hands back: its own problems, and nothing else the engine needs yet. */
-export type AssetCheck = (files: PackageFiles, theme: ParsedTheme) => Problem[]
 
 export interface ValidateOptions extends CheckOptions {
   /** Set when the package was made from a Tailwind palette name. The default palette is exempt from the hue guard. */
   preset?: string
-  /** Checks fonts, logos and icons. Added in Step 03; without it only the tokens are checked. */
-  assets?: AssetCheck
+  /** Reads font names and metrics (Node only, see `@brewflocktechnologies-ui/theme-engine/node`). Without it only the font header is checked. */
+  fontReader?: FontReader
 }
 
 export interface ValidationResult {
@@ -30,6 +30,8 @@ export interface ValidationResult {
   report: ThemeReport
   theme?: ParsedTheme
   normalized?: Normalized
+  /** Cleaned and hashed logos, favicon, fonts and icons. */
+  assets?: AssetsResult
 }
 
 const COLOR_TOKEN: Record<ScaleName, string> = {
@@ -145,7 +147,12 @@ export function validate(files: PackageFiles, options: ValidateOptions = {}): Va
   problems.push(...normalizeProblems)
   problems.push(...contrastProblems(normalized))
   problems.push(...hueProblems(normalized, options.preset))
-  if (options.assets) problems.push(...options.assets(files, theme))
+  problems.push(...checkPackagePaths(Object.keys(files)))
+  const assets = checkAssets(files, theme.manifest, {
+    fontReader: options.fontReader,
+    fontStacks: normalized.fonts,
+  })
+  problems.push(...assets.problems)
 
   const report: ThemeReport = {
     mapped: [...normalized.mapped].sort(),
@@ -153,7 +160,7 @@ export function validate(files: PackageFiles, options: ValidateOptions = {}): Va
     unknown: normalized.unknown,
     warnings: [],
   }
-  return { ...finish(problems, report), theme, normalized }
+  return { ...finish(problems, report), theme, normalized, assets }
 }
 
 function finish(problems: Problem[], report: ThemeReport): ValidationResult {

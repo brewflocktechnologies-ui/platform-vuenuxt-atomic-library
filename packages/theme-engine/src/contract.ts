@@ -70,8 +70,33 @@ export interface ThemeManifest {
   }
 }
 
+/** A font file of the theme, with the fallback face that keeps the page from shifting while it loads. */
+export interface ArtifactFont {
+  family: string
+  weight: number
+  style: 'normal' | 'italic'
+  /** `path` of the font in `assets`. */
+  asset: string
+  display: 'swap'
+  fallback?: {
+    family: string
+    local: 'Arial' | 'Times New Roman' | 'Courier New'
+    sizeAdjust: number
+    ascentOverride: number
+    descentOverride: number
+    lineGapOverride: number
+  }
+}
+
+/** An icon a tenant chose for a named slot. */
+export interface ArtifactIcon {
+  slot: string
+  id: string
+}
+
 export interface ArtifactAsset {
   kind: 'logo' | 'logo-dark' | 'favicon' | 'font' | 'icon'
+  /** The stored file name: the first 16 hex characters of the hash and an extension. */
   path: string
   /** `sha256-<base64>`, also valid as a Subresource Integrity value. */
   hash: string
@@ -112,6 +137,10 @@ export interface ThemeArtifact {
     dark: Record<string, string>
   }
   assets: ArtifactAsset[]
+  /** Fonts the theme loads. Absent when the tenant uses only the approved list. */
+  fonts?: ArtifactFont[]
+  /** Icon choices. The build includes only these ids. */
+  icons?: ArtifactIcon[]
   report: ThemeReport
 }
 

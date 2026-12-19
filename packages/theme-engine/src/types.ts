@@ -16,8 +16,11 @@ export interface Problem {
   suggestion?: string
 }
 
-/** The text files of a tenant package, keyed by path relative to the package root (`manifest.json`, `tokens/...`). */
-export type PackageFiles = Record<string, string>
+/**
+ * The files of a tenant package, keyed by path relative to the package root (`manifest.json`, `tokens/...`).
+ * JSON and SVG files are text; images and fonts are bytes.
+ */
+export type PackageFiles = Record<string, string | Uint8Array>
 
 export type TokenMode = 'base' | 'light' | 'dark'
 

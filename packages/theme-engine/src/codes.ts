@@ -36,6 +36,10 @@ export const ERROR_CODES = [
   'font-not-woff2',
   'font-family-not-approved',
   'font-licence-missing',
+  'font-embedding-restricted',
+  'font-metadata-mismatch',
+  'svg-cleaned',
+  'asset-limit',
   'icon-collection-unknown',
   'icon-slot-unknown',
 ] as const

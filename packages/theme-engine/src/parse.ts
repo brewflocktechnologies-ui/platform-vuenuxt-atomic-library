@@ -59,7 +59,8 @@ function readJson(
   file: string,
   problems: Problem[],
 ): { json: unknown; text: string } | undefined {
-  const text = files[file]
+  const raw = files[file]
+  const text = raw instanceof Uint8Array ? new TextDecoder().decode(raw) : raw
   if (text === undefined) {
     problems.push(problem('file-missing', { file }, { file }))
     return undefined

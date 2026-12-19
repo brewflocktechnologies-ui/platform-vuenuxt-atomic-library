@@ -94,13 +94,7 @@ describe('the demo tenants', () => {
 
 describe('broken packages', () => {
   for (const name of brokenNames()) {
-    const { code, step } = expectedOf(name)
-    if (step > 2) {
-      it(`${name}: is left to step ${step}, and still does not crash the engine`, () => {
-        expect(() => validate(loadFixture(name, true))).not.toThrow()
-      })
-      continue
-    }
+    const { code } = expectedOf(name)
     it(`${name}: is refused with ${code}`, () => {
       const r = validate(loadFixture(name, true))
       expect(r.ok).toBe(false)

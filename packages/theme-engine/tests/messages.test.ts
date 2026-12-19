@@ -28,6 +28,12 @@ const sample = {
   names: 'info',
   degrees: 10,
   family: 'Comic Sans',
+  name: 'logo.svg',
+  slot: 'brand',
+  slots: 'assistant, brand',
+  id: 'i-lucide-star',
+  collections: 'lucide',
+  declared: 'image/png',
 }
 
 describe('messages', () => {
@@ -63,7 +69,7 @@ describe('messages', () => {
   })
 
   it('give a plain fallback for a code with no text yet, and set the severity', () => {
-    expect(say('svg-forbidden')).toBe('Problem found (svg-forbidden).')
+    expect(say('target-size')).toBe('Problem found (target-size).')
     expect(severityOf('token-unused')).toBe('warning')
     expect(problem('alias-missing', { path: 'a', target: 'b' }).severity).toBe('error')
     expect(ERROR_CODES.length).toBeGreaterThan(MESSAGE_CODES.length)

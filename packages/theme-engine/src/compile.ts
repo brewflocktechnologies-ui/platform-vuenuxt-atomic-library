@@ -1,5 +1,5 @@
 import { fontFamilyToCss } from '@brewflocktechnologies-ui/ui-tokens/dtcg'
-import { CONTRACT, type ThemeArtifact } from './contract.js'
+import { CONTRACT, type ArtifactFont, type ThemeArtifact } from './contract.js'
 import type { Normalized, ScaleName } from './normalize.js'
 import { SHADES } from './palette.js'
 import { sha256Hex } from './sha256.js'
@@ -9,7 +9,13 @@ import { validate, type ValidateOptions } from './validate.js'
 type Vars = Record<string, string>
 
 export type CompileResult =
-  | { ok: true; artifact: ThemeArtifact; warnings: Problem[] }
+  | {
+      ok: true
+      artifact: ThemeArtifact
+      warnings: Problem[]
+      /** Files to store next to the artefact, by stored name: cleaned images and fonts. */
+      outputs: Record<string, Uint8Array>
+    }
   | { ok: false; errors: Problem[]; warnings: Problem[] }
 
 const ROLE_VAR = {
@@ -46,7 +52,7 @@ const sorted = (v: Vars): Vars =>
 const rem = (px: number) => `${Math.round((px / 16) * 10000) / 10000}rem`
 
 /** CSS variables for a normalised theme. Only what the tenant changes: defaulted paths write nothing. */
-export function buildVars(n: Normalized): ArtifactVars {
+export function buildVars(n: Normalized, fonts: readonly ArtifactFont[] = []): ArtifactVars {
   const shared: Vars = {}
   const light: Vars = {}
   const dark: Vars = {}
@@ -74,8 +80,14 @@ export function buildVars(n: Normalized): ArtifactVars {
     dark[ROLE_VAR[role]] = value.dark
   }
   if (n.radiusPx !== undefined) shared['--ui-radius'] = rem(n.radiusPx)
-  if (n.fonts.sans) shared['--font-sans'] = fontFamilyToCss(n.fonts.sans)
-  if (n.fonts.mono) shared['--font-mono'] = fontFamilyToCss(n.fonts.mono)
+  // An uploaded font is followed by its adjusted fallback, so the page does not move when the font arrives.
+  const withFallbacks = (stack: string[]) =>
+    stack.flatMap((f) => {
+      const fallback = fonts.find((x) => x.family === f)?.fallback?.family
+      return fallback ? [f, fallback] : [f]
+    })
+  if (n.fonts.sans) shared['--font-sans'] = fontFamilyToCss(withFallbacks(n.fonts.sans))
+  if (n.fonts.mono) shared['--font-mono'] = fontFamilyToCss(withFallbacks(n.fonts.mono))
   const vars = { shared: sorted(shared), light: sorted(light), dark: sorted(dark) }
   assertSafeVars(vars.shared)
   assertSafeVars(vars.light)
@@ -94,14 +106,19 @@ export function compile(files: PackageFiles, options: ValidateOptions = {}): Com
   if (!result.ok || !result.theme || !result.normalized)
     return { ok: false, errors: result.errors, warnings: result.warnings }
   const { theme, normalized } = result
-  const vars = buildVars(normalized)
-  const assets: ThemeArtifact['assets'] = []
+  const found = result.assets
+  const assets = found?.assets ?? []
+  const fonts = found?.fonts ?? []
+  const icons = found?.icons ?? []
+  const vars = buildVars(normalized, fonts)
   const content = {
     contract: CONTRACT.canonical,
     stage: normalized.stage,
     density: normalized.density,
     vars,
     assets,
+    fonts,
+    icons,
   }
   const artifact: ThemeArtifact = {
     schema: CONTRACT.artifact,
@@ -114,9 +131,11 @@ export function compile(files: PackageFiles, options: ValidateOptions = {}): Com
     density: normalized.density,
     vars,
     assets,
+    ...(fonts.length ? { fonts } : {}),
+    ...(icons.length ? { icons } : {}),
     report: result.report,
   }
-  return { ok: true, artifact, warnings: result.warnings }
+  return { ok: true, artifact, warnings: result.warnings, outputs: found?.outputs ?? {} }
 }
 
 export interface CssOptions {

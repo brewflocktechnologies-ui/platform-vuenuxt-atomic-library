@@ -1,11 +1,6 @@
 export * from './contract.js'
 export * from './codes.js'
-export { ASSET_LIMITS } from './assets/index.js'
-export {
-  APPROVED_FONT_FAMILIES,
-  GENERIC_FONT_FAMILIES,
-  isApprovedFontFamily,
-} from './assets/fonts.js'
+export * from './assets/index.js'
 export type {
   Problem,
   Severity,
@@ -34,13 +29,7 @@ export {
   type Shade,
   type DerivedPalette,
 } from './palette.js'
-export {
-  validate,
-  overridesFor,
-  type ValidationResult,
-  type ValidateOptions,
-  type AssetCheck,
-} from './validate.js'
+export { validate, overridesFor, type ValidationResult, type ValidateOptions } from './validate.js'
 export { compile, compileToCss, buildVars, type CompileResult, type CssOptions } from './compile.js'
 export { presetPackage, presetNames } from './preset.js'
 export { renderReport, diffVars } from './report.js'
