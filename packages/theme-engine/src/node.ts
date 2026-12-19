@@ -1,8 +1,14 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
+import http from 'node:http'
+import https from 'node:https'
 import { join, relative, sep } from 'node:path'
 import { create } from 'fontkit'
 import type { FontInfo, FontReader } from './assets/font.js'
 import type { PackageFiles } from './types.js'
+
+import type { Fetcher } from './operations.js'
+
+export { FileThemeStore } from './file-store.js'
 
 const TEXT = /\.(json|svg)$/i
 
@@ -66,3 +72,44 @@ export const nodeFontReader: FontReader = (bytes): FontInfo => {
     embeddingRestricted: Boolean(os2?.fsType?.noEmbedding),
   }
 }
+
+/**
+ * Fetches one address with Node's own HTTP client, so the `Host` header can be chosen. The app picks the tenant
+ * from the host name, and a name such as `northstar.localhost` may not resolve on the machine that checks it.
+ * It follows no redirect, reads at most 5 MB and gives up after 10 seconds.
+ */
+export const nodeFetcher: Fetcher = (url, init) =>
+  new Promise((resolve, reject) => {
+    const target = new URL(url)
+    const client = target.protocol === 'https:' ? https : http
+    const req = client.request(
+      {
+        protocol: target.protocol,
+        hostname: target.hostname,
+        port: target.port,
+        path: `${target.pathname}${target.search}`,
+        method: 'GET',
+        headers: init?.headers,
+        timeout: 10_000,
+      },
+      (res) => {
+        const chunks: Buffer[] = []
+        let size = 0
+        res.on('data', (c: Buffer) => {
+          size += c.length
+          if (size > 5 * 1024 * 1024) req.destroy(new Error('The reply is larger than 5 MB'))
+          else chunks.push(c)
+        })
+        res.on('end', () =>
+          resolve({
+            status: res.statusCode ?? 0,
+            headers: res.headers,
+            body: new Uint8Array(Buffer.concat(chunks)),
+          }),
+        )
+      },
+    )
+    req.on('timeout', () => req.destroy(new Error('The request took longer than 10 seconds')))
+    req.on('error', reject)
+    req.end()
+  })

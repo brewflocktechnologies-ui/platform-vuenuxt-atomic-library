@@ -24,16 +24,16 @@ Without `onThemeEvent` nothing is built and nothing is sent. Without `eventSalt`
 
 ## Events
 
-| Event                       | When                                                                                              | Fields                                |
-| --------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| `theme.published`           | A revision was written to the theme store. Sent by the publisher (Plan 2, Step 08)                | tenant, revision, kitVersion          |
-| `theme.resolved`            | A request got a theme                                                                             | tenant, revision, outcome, durationMs |
-| `theme.resolve_duration_ms` | The same request, as a number for a histogram                                                     | tenant, revision, outcome, durationMs |
-| `theme.cache_hit`           | A theme file was served from the stylesheet cache                                                 | tenant, revision                      |
-| `theme.cache_miss`          | A theme file had to be built                                                                      | tenant, revision                      |
-| `theme.degraded`            | The current revision was not used                                                                 | tenant, revision, outcome, reason     |
-| `theme.error`               | The store failed or the revision was not valid                                                    | tenant, revision, outcome, reason     |
-| `theme.rollback`            | A tenant's pointer was moved back to an earlier revision. Sent by the publisher (Plan 2, Step 08) | tenant, revision                      |
+| Event                       | When                                                                              | Fields                                |
+| --------------------------- | --------------------------------------------------------------------------------- | ------------------------------------- |
+| `theme.published`           | A revision was written to the theme store. Sent by `publishTheme`                 | tenant, revision, kitVersion          |
+| `theme.resolved`            | A request got a theme                                                             | tenant, revision, outcome, durationMs |
+| `theme.resolve_duration_ms` | The same request, as a number for a histogram                                     | tenant, revision, outcome, durationMs |
+| `theme.cache_hit`           | A theme file was served from the stylesheet cache                                 | tenant, revision                      |
+| `theme.cache_miss`          | A theme file had to be built                                                      | tenant, revision                      |
+| `theme.degraded`            | The current revision was not used                                                 | tenant, revision, outcome, reason     |
+| `theme.error`               | The store failed or the revision was not valid                                    | tenant, revision, outcome, reason     |
+| `theme.rollback`            | A tenant's pointer was moved back to an earlier revision. Sent by `rollbackTheme` | tenant, revision                      |
 
 `outcome` is one of `current`, `last-known-good`, `baseline`, `error`. `reason` is a code, never text: `no-tenant`, `no-revision`, `not-found`, `invalid`, `store-failed`. `tenant` is `sha256(salt:tenantId)`, first 12 characters.
 
@@ -94,6 +94,6 @@ Check the targets after each release of the kit and after a tenant's first theme
    - `last-known-good` with `invalid` or `not-found`: the current revision is bad. Roll back, or publish a fixed revision.
    - `baseline` with `no-revision` or `not-found`: the tenant has no usable revision. Publish one.
    - `error` with `store-failed`: the theme store failed. The page still worked with the baseline. Fix the store, then check the fallback rate returns to 0.
-4. To roll back, use the rollback command from the publish and rollback runbook (Plan 2, Step 08 adds it). A rollback sends `theme.rollback`.
+4. To roll back, follow `docs/theme-operations.md` ("A tenant's brand is wrong on screen right now"). A rollback sends `theme.rollback`.
 5. Confirm: `theme.resolved` shows `current` and `theme.degraded` stops.
 6. Write down what happened in the design system issue tracker, without the tenant's colours or contact details.

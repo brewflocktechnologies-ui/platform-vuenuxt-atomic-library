@@ -12,7 +12,8 @@
       "DegradedInfo": "type DegradedInfo",
       "ThemeHooks": "type ThemeHooks",
       "ThemePointer": "type ThemePointer",
-      "ThemeSource": "type ThemeSource"
+      "ThemeSource": "type ThemeSource",
+      "themeSourceFromStore": "(store: ThemeStore) => ThemeSource"
     },
     "./runtime/composables": {
       "useRenderedTheme": "() => Pick<PublicTheme, \"tenantId\" | \"name\" | \"revision\" | \"mode\" | \"origin\">",

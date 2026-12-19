@@ -19,17 +19,30 @@ export const themeKeyFor = (a: ThemeArtifact | null, mode: ThemeMode): string =>
 type Attempt =
   { ok: true; artifact: ThemeArtifact } | { ok: false; reason: string; code: ThemeReasonCode }
 
+/** How long one read from the store may take before the request moves on to the fallback. */
+export const READ_TIMEOUT_MS = 2000
+
+/** Rejects when `work` takes longer than `ms`. The slow read is left to finish on its own. */
+function within<T>(work: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>
+  const late = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`no answer within ${ms} ms`)), ms)
+  })
+  return Promise.race([work, late]).finally(() => clearTimeout(timer))
+}
+
 async function attempt(
   hooks: ThemeHooks,
   tenantId: string,
   pointer: () => Promise<{ revision: string } | null>,
   label: string,
+  timeoutMs: number,
 ): Promise<Attempt> {
   try {
-    const p = await pointer()
+    const p = await within(pointer(), timeoutMs)
     if (!p || typeof p.revision !== 'string')
       return { ok: false, reason: `${label}: no revision is set`, code: 'no-revision' }
-    const raw = await hooks.themeSource.getArtifact(tenantId, p.revision)
+    const raw = await within(hooks.themeSource.getArtifact(tenantId, p.revision), timeoutMs)
     if (raw == null)
       return {
         ok: false,
@@ -59,7 +72,9 @@ export async function resolveTheme(
   hooks: ThemeHooks,
   event: unknown,
   mode: ThemeMode,
+  options: { timeoutMs?: number } = {},
 ): Promise<Omit<RequestTheme, 'nonce'>> {
+  const timeoutMs = options.timeoutMs ?? READ_TIMEOUT_MS
   let tenantId: string | null = null
   try {
     const t = await hooks.resolveTenant(event)
@@ -84,6 +99,7 @@ export async function resolveTheme(
     tenantId,
     () => hooks.themeSource.getPointer(tenantId),
     'current',
+    timeoutMs,
   )
   if (current.ok) return serve(current.artifact, 'current', mode)
 
@@ -94,6 +110,7 @@ export async function resolveTheme(
       tenantId,
       () => lkgPointer.call(hooks.themeSource, tenantId),
       'last known good',
+      timeoutMs,
     )
     if (lkg.ok) {
       hooks.onDegraded?.({

@@ -130,6 +130,16 @@
     "contains": "test:isolation"
   },
   {
+    "gate": "Theme lifecycle, role matrix, audit events and the store conformance suite",
+    "job": "theme-engine",
+    "contains": "theme-engine"
+  },
+  {
+    "gate": "Publish, health check and rollback against the running app, and the rollback drill under 5 minutes",
+    "job": "nuxt-isolation",
+    "contains": "test:isolation"
+  },
+  {
     "gate": "Lighthouse regression guard on the fixture app (three tenants, mobile, median of five)",
     "job": "lighthouse",
     "contains": "test:lighthouse"

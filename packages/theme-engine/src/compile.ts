@@ -20,7 +20,7 @@ export type CompileResult =
     }
   | { ok: false; errors: Problem[]; warnings: Problem[] }
 
-const ROLE_VAR = {
+export const ROLE_VAR = {
   text: '--ui-text',
   'text-muted': '--ui-text-muted',
   bg: '--ui-bg',

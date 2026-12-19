@@ -34,7 +34,7 @@ export interface ValidationResult {
   assets?: AssetsResult
 }
 
-const COLOR_TOKEN: Record<ScaleName, string> = {
+export const COLOR_TOKEN: Record<ScaleName, string> = {
   primary: 'color.feedback.primary',
   secondary: 'color.feedback.secondary',
   neutral: 'color.feedback.neutral',
@@ -44,7 +44,7 @@ const COLOR_TOKEN: Record<ScaleName, string> = {
   info: 'color.feedback.info',
 }
 
-const ROLE_TOKEN = {
+export const ROLE_TOKEN = {
   text: 'color.text.default',
   'text-muted': 'color.text.muted',
   bg: 'color.bg.default',

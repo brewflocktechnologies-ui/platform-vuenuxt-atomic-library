@@ -37,7 +37,7 @@ export default defineNitroPlugin((nitroApp) => {
       getRequestHeader(event, 'sec-ch-prefers-color-scheme'),
     )
     const started = performance.now()
-    const theme = await resolveTheme(hooks, event, mode)
+    const theme = await resolveTheme(hooks, event, mode, { timeoutMs: config.readTimeoutMs })
     emitResolveEvents(hooks, config, theme, performance.now() - started)
     const nonce = config.cspNonce || config.csp.includes('{nonce}') ? makeNonce() : undefined
     event.context.platformTheme = {

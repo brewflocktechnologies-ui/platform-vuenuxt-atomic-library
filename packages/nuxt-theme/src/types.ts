@@ -103,6 +103,8 @@ export interface ThemeRuntimeConfig {
   /** Secret that makes the tenant hash in telemetry events. Empty means a new random one for each process. */
   eventSalt: string
   kitVersion?: string
+  /** How long one read from the theme store may take, in milliseconds, before the request uses the fallback. */
+  readTimeoutMs?: number
   /** The web-vitals helper is on: the server then makes the tenant hash the browser sends along. */
   vitals?: boolean
 }

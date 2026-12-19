@@ -36,6 +36,11 @@ export interface ThemeModuleOptions {
    */
   eventSalt: string
   /**
+   * How long one read from the theme store may take, in milliseconds. A slower read counts as a failure and the
+   * request is served from the last known good revision, or the baseline.
+   */
+  readTimeoutMs: number
+  /**
    * Report LCP, INP and CLS from real readers. Give the address that receives them (a POST of one small JSON
    * body per metric). Empty means off: nothing is measured and nothing is sent.
    */
@@ -50,6 +55,7 @@ export const DEFAULTS: ThemeModuleOptions = {
   cspNonce: false,
   csp: '',
   eventSalt: '',
+  readTimeoutMs: 2000,
   vitals: { endpoint: '' },
 }
 
@@ -112,6 +118,14 @@ const themeModule: NuxtModule<ThemeModuleOptions> = defineNuxtModule<ThemeModule
       ...colorMode,
     }
 
+    if (
+      !Number.isInteger(options.readTimeoutMs) ||
+      options.readTimeoutMs < 100 ||
+      options.readTimeoutMs > 30_000
+    )
+      throw new Error(
+        `[platform-theme] readTimeoutMs must be a whole number from 100 to 30000. Got "${options.readTimeoutMs}".`,
+      )
     const vitalsEndpoint = options.vitals?.endpoint ?? ''
     if (vitalsEndpoint && !/^(\/(?!\/)[^\s]*|https:\/\/[^\s]+)$/.test(vitalsEndpoint))
       throw new Error(
@@ -125,6 +139,7 @@ const themeModule: NuxtModule<ThemeModuleOptions> = defineNuxtModule<ThemeModule
       cspNonce: options.cspNonce || options.csp.includes('{nonce}'),
       csp: options.csp,
       eventSalt: options.eventSalt,
+      readTimeoutMs: options.readTimeoutMs,
       ...(kitVersion && { kitVersion }),
       ...(vitalsOn && { vitals: true }),
     }

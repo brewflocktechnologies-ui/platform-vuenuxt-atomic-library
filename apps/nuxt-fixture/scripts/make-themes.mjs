@@ -1,16 +1,22 @@
-// Compiles the engine's three demo tenants into the folder the fixture reads its themes from.
+// Compiles the engine's demo tenants into the folder the fixture reads its themes from, using the engine's own
+// reference store (`FileThemeStore`), so the fixture reads what a real publish writes:
 //
-//   themes-data/<tenant>/pointer.json                  { "revision": "<current>" }
+//   themes-data/<tenant>/pointer.json                  { "revision": "<current>", "previous": ["<previous>"] }
 //   themes-data/<tenant>/last-known-good.json          { "revision": "<previous>" }
 //   themes-data/<tenant>/revisions/<revision>.json     the artefact
 //   themes-data/<tenant>/files/<revision>/<stored>     its stored files
 //
 // The previous revision is the same package with the other density, so the two differ and the fallback is visible.
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { rmSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { compile } from '@brewflocktechnologies-ui/theme-engine'
-import { nodeFontReader, readPackageDir } from '@brewflocktechnologies-ui/theme-engine/node'
+import {
+  FileThemeStore,
+  nodeFontReader,
+  readPackageDir,
+} from '@brewflocktechnologies-ui/theme-engine/node'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const out = resolve(here, '..', 'themes-data')
@@ -33,25 +39,22 @@ function build(tenant, density) {
   return result
 }
 
+const store = new FileThemeStore(out)
+
 for (const tenant of ['northstar', 'trailhead', 'bloom', 'fontco']) {
   const current = build(tenant)
   const other = current.artifact.density === 'compact' ? 'comfortable' : 'compact'
   const previous = build(tenant, other)
-  const dir = join(out, tenant)
-  mkdirSync(join(dir, 'revisions'), { recursive: true })
-  for (const r of [current, previous]) {
-    writeFileSync(join(dir, 'revisions', `${r.artifact.revision}.json`), JSON.stringify(r.artifact))
-    for (const [name, bytes] of Object.entries(r.outputs)) {
-      const file = join(dir, 'files', r.artifact.revision, name.replace(/^assets\//, ''))
-      mkdirSync(dirname(file), { recursive: true })
-      writeFileSync(file, bytes)
-    }
-  }
-  writeFileSync(join(dir, 'pointer.json'), JSON.stringify({ revision: current.artifact.revision }))
-  writeFileSync(
-    join(dir, 'last-known-good.json'),
-    JSON.stringify({ revision: previous.artifact.revision }),
-  )
+  const files = (r) =>
+    Object.entries(r.outputs).map(([name, bytes]) => ({
+      name: name.replace(/^assets\//, ''),
+      bytes,
+    }))
+  await store.putArtifact(tenant, previous.artifact, files(previous))
+  await store.putArtifact(tenant, current.artifact, files(current))
+  // The previous revision first, then the current one: the history is what a publish leaves.
+  await store.setPointer(tenant, previous.artifact.revision, null)
+  await store.setPointer(tenant, current.artifact.revision, previous.artifact.revision)
   console.log(
     `${tenant}: current ${current.artifact.revision}, previous ${previous.artifact.revision}`,
   )

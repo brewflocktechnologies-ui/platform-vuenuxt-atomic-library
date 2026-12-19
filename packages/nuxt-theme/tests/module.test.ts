@@ -69,6 +69,7 @@ describe('nuxt theme module', () => {
       cspNonce: false,
       csp: '',
       eventSalt: '',
+      readTimeoutMs: 2000,
       vitals: { endpoint: '' },
     })
   })
