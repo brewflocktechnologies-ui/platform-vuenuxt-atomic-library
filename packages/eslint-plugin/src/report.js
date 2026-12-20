@@ -83,7 +83,7 @@ export function report(dir) {
           file: rel,
           line: i + 1,
           issue: Number(m[1]),
-          reason: m[2].replace(/\s*(?:\*\/|-->)\s*$/, '').trim(),
+          reason: m[2].replace(/\s*(?:\*\/|--!?>)\s*$/, '').trim(),
         })
     })
   }

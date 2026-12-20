@@ -65,7 +65,7 @@ export async function verifyStored(
   try {
     raw = await store.getArtifact(tenantId, revision)
   } catch (e) {
-    return fail('artifact-invalid', `The artefact could not be read: ${(e as Error).message}`)
+    return fail('artifact-invalid', `The artefact could not be read: ${requestFailure(e)}`)
   }
   if (!raw) return fail('artifact-missing', `Revision ${revision} is not stored for this tenant.`)
   const checked = verifyArtifact(raw, { tenantId, revision })
@@ -274,7 +274,7 @@ export async function publishTheme(d: Deps, input: PublishInput): Promise<Publis
       await d.store.setCanary(tenantId, null, current.revision).catch(() => undefined)
     return fail(
       'audit-failed',
-      `The audit line could not be written, so the change was undone where possible: ${(e as Error).message}`,
+      `The audit line could not be written, so the change was undone where possible: ${requestFailure(e)}`,
     )
   }
   if (input.canaryPercent === undefined) send(d, 'theme.published', tenantId, revision)
@@ -348,7 +348,7 @@ export async function rollbackTheme(d: Deps, input: RollbackInput): Promise<Roll
   } catch (e) {
     return fail(
       'audit-failed',
-      `The pointer moved back to ${target}, but the audit line could not be written: ${(e as Error).message}`,
+      `The pointer moved back to ${target}, but the audit line could not be written: ${requestFailure(e)}`,
     )
   }
   send(d, 'theme.rollback', tenantId, target)
@@ -401,6 +401,22 @@ const attr = (tag: string, name: string): string | undefined =>
  * the artefact lists, and today's contrast rules still hold. Contrast in the rendered page is measured by the
  * browser tests, not here.
  */
+/** Says why a request failed. Node's connection errors often have an empty message, so the code is used. */
+export function requestFailure(e: unknown): string {
+  const err = e as { message?: string; code?: string; errors?: Array<{ code?: string }> }
+  const code = err.code ?? err.errors?.find((x) => x.code)?.code
+  const known: Record<string, string> = {
+    ECONNREFUSED: 'could not connect: nothing is listening at that address',
+    ENOTFOUND: 'the host name was not found',
+    EAI_AGAIN: 'the host name was not found',
+    ETIMEDOUT: 'the connection timed out',
+    ECONNRESET: 'the connection was closed by the app',
+  }
+  if (code && known[code]) return known[code]
+  if (err.message) return err.message
+  return code ? `failed (${code})` : 'no reason was given'
+}
+
 export async function checkHealth(h: HealthInput): Promise<HealthResult> {
   const { artifact, fetcher } = h
   const headers = h.host ? { host: h.host } : undefined
@@ -413,7 +429,7 @@ export async function checkHealth(h: HealthInput): Promise<HealthResult> {
   try {
     page = await get(h.path ?? '/')
   } catch (e) {
-    add('page', false, `The page could not be requested: ${(e as Error).message}`)
+    add('page', false, `The page could not be requested: ${requestFailure(e)}`)
   }
   if (page) {
     add('page', page.status === 200, `The page answered ${page.status}.`)
@@ -456,7 +472,7 @@ export async function checkHealth(h: HealthInput): Promise<HealthResult> {
               : 'The stylesheet does not match its integrity value.',
         )
       } catch (e) {
-        add('stylesheet', false, `The stylesheet could not be requested: ${(e as Error).message}`)
+        add('stylesheet', false, `The stylesheet could not be requested: ${requestFailure(e)}`)
       }
     }
   }
@@ -470,7 +486,7 @@ export async function checkHealth(h: HealthInput): Promise<HealthResult> {
       else if (!verifyAssetBytes(asset, r.body))
         bad.push(`${asset.path} has other bytes than listed`)
     } catch (e) {
-      bad.push(`${asset.path} could not be requested (${(e as Error).message})`)
+      bad.push(`${asset.path} could not be requested (${requestFailure(e)})`)
     }
   }
   add(

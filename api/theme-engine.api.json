@@ -179,6 +179,7 @@
       "referenceMappingAgent": "MappingAgent",
       "renderReport": "(result: ValidationResult, options?: { artifact?: ThemeArtifact; previous?: ThemeArtifact; }) => string",
       "ReportProblem": "type ReportProblem",
+      "requestFailure": "(e: unknown) => string",
       "ResolvedToken": "type ResolvedToken",
       "REVISION_ID": "RegExp",
       "Role": "type Role",

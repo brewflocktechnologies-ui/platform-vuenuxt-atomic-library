@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import process from 'node:process'
 import { join } from 'node:path'
 import { compileFontFaces } from './assets/font.js'
@@ -100,6 +100,17 @@ function parseArgs(args: string[]): Parsed {
 const line = (p: Problem) =>
   `${p.severity} ${p.code}: ${p.message}${p.file ? ` [${p.file}${p.line ? `:${p.line}` : ''}]` : p.path ? ` [${p.path}]` : ''}${p.suggestion ? ` ${p.suggestion}` : ''}`
 
+const isFolder = (path: string) => existsSync(path) && statSync(path).isDirectory()
+
+/** A wrong folder is a mistake in the command, not a problem in a package, so it exits with 2. */
+const notAFolder = (path: string, out: (text: string) => void) => {
+  out(`The folder "${path}" was not found. Give the folder that holds manifest.json.`)
+  return 2
+}
+
+const STAGE_B_NOTE =
+  'Note: stage B is checked as asked, but the platform has it switched off. A folder that uses stage B values is refused there.'
+
 /** Returns the process exit code. */
 export async function main(
   args: string[],
@@ -129,7 +140,9 @@ export async function main(
     out(`compile needs --out <dir>.\n\n${USAGE}`)
     return 2
   }
+  if (opts.command === 'put' && !isFolder(opts.dir)) return notAFolder(opts.dir, out)
   if (OPERATIONS.includes(opts.command)) return operate(opts, out)
+  if (!isFolder(opts.dir)) return notAFolder(opts.dir, out)
 
   const files = readPackageDir(opts.dir)
   const options = { stage: opts.stage, fontReader: nodeFontReader }
@@ -146,6 +159,7 @@ export async function main(
       )
     else {
       for (const p of [...r.errors, ...r.warnings]) out(line(p))
+      if (opts.stage === 'b') out(STAGE_B_NOTE)
       out(
         r.ok
           ? `Valid. ${r.warnings.length} warnings.`

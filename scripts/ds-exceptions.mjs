@@ -48,7 +48,7 @@ for (const root of roots) {
             file: relative('.', file).replaceAll(sep, '/'),
             line: i + 1,
             issue: Number(m[1]),
-            reason: m[2].replace(/\s*(?:\*\/|-->)\s*$/, '').trim(),
+            reason: m[2].replace(/\s*(?:\*\/|--!?>)\s*$/, '').trim(),
           })
         }
       })

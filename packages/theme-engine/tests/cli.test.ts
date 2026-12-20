@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
@@ -146,5 +146,53 @@ describe('command line mistakes', () => {
 
   it('reads a package folder without a tokens folder', () => {
     expect(readPackageDir(join(tmp, 'nothing-here'))).toEqual({})
+  })
+})
+
+describe('help for the mistakes a newcomer makes', () => {
+  it('says plainly when the folder does not exist, and exits 2', async () => {
+    for (const command of ['validate', 'report', 'put']) {
+      const r = await run(command, join(tmp, 'no-such-folder'), '--store', join(tmp, 's'))
+      expect(r.code).toBe(2)
+      expect(r.text).toContain('was not found')
+    }
+  })
+
+  it('accepts a file that starts with a byte order mark', async () => {
+    const dir = join(tmp, 'with-bom')
+    cpSync(fixture('trailhead'), dir, { recursive: true })
+    const file = join(dir, 'manifest.json')
+    writeFileSync(file, '\uFEFF' + readFileSync(file, 'utf8'))
+    const r = await run('validate', dir)
+    expect(r.code).toBe(0)
+    expect(r.text).toContain('Valid.')
+  })
+
+  it('explains a bad tenant id in a sentence', async () => {
+    const dir = join(tmp, 'bad-id')
+    cpSync(fixture('trailhead'), dir, { recursive: true })
+    const file = join(dir, 'manifest.json')
+    writeFileSync(
+      file,
+      readFileSync(file, 'utf8').replace(/"tenantId": "[^"]*"/, '"tenantId": "Bad Id"'),
+    )
+    const r = await run('validate', dir)
+    expect(r.code).toBe(1)
+    expect(r.text).toContain('tenantId must be 3 to 40 characters')
+    expect(r.text).not.toContain('^[a-z0-9]')
+  })
+
+  it('tells the reader that stage B is switched off on the platform', async () => {
+    const b = await run('validate', fixture('trailhead'), '--stage', 'b')
+    expect(b.text).toContain('stage B is checked as asked')
+    expect((await run('validate', fixture('trailhead'))).text).not.toContain('stage B')
+  })
+
+  it('lists the logo, favicon and icons in the report', async () => {
+    const r = await run('report', fixture('northstar'))
+    expect(r.text).toContain('## Files and icons used')
+    expect(r.text).toMatch(/Logo: [0-9a-f]{16}\.svg/)
+    expect(r.text).toContain('Icon for brand: i-lucide-landmark')
+    expect(r.text).toContain('| Pair | Mode | Contrast | Needs | Result |')
   })
 })

@@ -57,12 +57,29 @@ export function renderReport(
     ),
   )
   lines.push(list('Mapped from the tenant', result.report.mapped))
+  if (options.artifact) {
+    const kinds: Record<string, string> = {
+      logo: 'Logo',
+      'logo-dark': 'Dark logo',
+      favicon: 'Favicon',
+      font: 'Font file',
+      icon: 'Icon',
+    }
+    lines.push(
+      list('Files and icons used', [
+        ...options.artifact.assets.map(
+          (a) => `${kinds[a.kind] ?? a.kind}: ${a.path} (${a.bytes} bytes)`,
+        ),
+        ...(options.artifact.icons ?? []).map((i) => `Icon for ${i.slot}: ${i.id}`),
+      ]),
+    )
+  }
   lines.push(list('Filled from the Nuxt UI default', result.report.defaulted))
   lines.push(list('Ignored (not part of the contract)', result.report.unknown))
 
   if (normalized) {
     lines.push('## Contrast\n')
-    lines.push('| Pair | Mode | Contrast | Needs | |')
+    lines.push('| Pair | Mode | Contrast | Needs | Result |')
     lines.push('| --- | --- | --- | --- | --- |')
     for (const mode of ['light', 'dark'] as const) {
       const floors = floorsFor(mode)

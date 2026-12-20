@@ -35,7 +35,7 @@ assets/
   fonts/*.woff2         only if you use your own font
 ```
 
-Save every file as UTF-8 **without** a byte order mark. Windows PowerShell 5.1 `Set-Content -Encoding utf8` adds one, and the check then fails with `json-invalid` and an `Unexpected token` message at the very start of the file. Most editors (VS Code, for one) write UTF-8 without it. If you see that message, re-save the file as plain UTF-8.
+Save every file as UTF-8 **without** a byte order mark. Windows PowerShell 5.1 `Set-Content -Encoding utf8` adds one. A current `theme-engine` ignores it, but an older one fails with `json-invalid` and an `Unexpected token` message at the very start of the file. If you see that message, re-save the file as plain UTF-8.
 
 You can send it as a folder or as a zip. A zip may be at most 20 MB, expand to at most 60 MB, hold at most 200 files and nest folders at most 6 deep.
 
@@ -258,9 +258,9 @@ It prints a short report you can read and share:
 - **Ignored**: values in your files that are not part of the theme contract.
 - **Contrast**: every pair, in both modes, with the ratio, the ratio needed and pass or fail.
 
-`validate` takes `--json`, for a machine-readable result. `report` always prints text and ignores `--json`. Both take `--stage a` or `--stage b`. Leave the stage alone and use `a`: the command does not tell you that the platform would refuse stage B, because the stage is the platform's choice.
+`validate` takes `--json`, for a machine-readable result. `report` always prints text and ignores `--json`. Both take `--stage a` or `--stage b`. Leave the stage alone and use `a`. With `--stage b` the command checks stage B as asked and prints a note that the platform has stage B switched off.
 
-The **Mapped** list covers the colour, radius, fonts and density. Your logo, favicon and icons are not in it. The report states whether the package is valid, so a valid result means those files were accepted. To see exactly what the platform will serve, compile the folder:
+The **Mapped** list covers the colour, radius, fonts and density. The section **Files and icons used** lists your logo, favicon, font files and icons, with the stored name and size of each. To see exactly what the platform will serve, compile the folder:
 
 ```
 theme-engine compile ./my-theme --out ./compiled

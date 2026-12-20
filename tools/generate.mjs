@@ -199,9 +199,12 @@ ${list(usage.keyboard)}
 function kitTest({ name, uname, ufile, testCases, slot, slotTag, inApp }) {
   const slotExpr = slotTag ? `h(${json(slotTag)}, ${json(slot ?? 'Label')})` : json(slot)
   const cases = testCases?.length ? testCases : [{}]
+  // The template is written into the generated file as a JSON string, so a quote or a backslash in the slot text
+  // cannot end the string early.
+  const appTemplate = `<UApp><C v-bind="props">${slotTag ? `<${slotTag}>${slot ?? 'Label'}</${slotTag}>` : (slot ?? '')}</C></UApp>`
   const mountKit = inApp
     ? `(component: unknown, props: Record<string, unknown>) =>
-  mount({ components: { UApp, C: component as never }, setup: () => ({ props }), template: '<UApp><C v-bind="props">${slotTag ? `<${slotTag}>${slot ?? 'Label'}</${slotTag}>` : (slot ?? '')}</C></UApp>' })`
+  mount({ components: { UApp, C: component as never }, setup: () => ({ props }), template: ${json(appTemplate)} })`
     : `(component: unknown, props: Record<string, unknown>) =>
   mount(component as never, { props, slots: ${slot ? `{ default: () => ${slotExpr} }` : '{}'} } as never)`
   return `import { describe, expect, it } from 'vitest'
