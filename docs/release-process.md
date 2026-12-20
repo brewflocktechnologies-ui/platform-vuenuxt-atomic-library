@@ -81,6 +81,4 @@ Canary builds: label a pull request `canary` and `canary.yml` publishes `x.y.z-c
 
 The 32 tenant-matrix baselines in `apps/storybook/tests/__screenshots__` were approved by the design lead (Madhusudan) on 2026-12-20. Baselines are made on Linux (the `update-visual` workflow). A change to any of them needs the design lead's approval again.
 
-Not done yet:
-
-- The first release of `theme-engine` and `nuxt-theme`, and the first run of the software bill of materials and attestation steps, which only run when something was published. The changesets for it are in `.changeset/`. The record is `docs/theming-release.md`.
+`theme-engine` 0.1.0, `nuxt-theme` 0.1.0, `ui-tokens` 0.2.0, `ui-kit` 0.3.0 and `eslint-plugin-ds` 0.2.0 were published on 2026-12-20 by the Release workflow (commit `317a5b6`). The software bills of materials were made and the build was attested. The workflow's last step, which attaches the bills to a GitHub release, failed ("release not found"): `changeset publish` tags only on the runner, and nothing pushed the tags or made the releases. The five releases were made by hand with the bills attached, and the workflow now pushes the tag and makes the release itself. The record is `docs/theming-release.md`.

@@ -82,6 +82,10 @@ jobs:
           TAGS: ${{ steps.detect.outputs.tags }}
         run: |
           for tag in $TAGS; do
+            # `changeset publish` makes the tag on the runner only. Push it, and make the release when it is missing,
+            # so there is something to attach the bill of materials to.
+            git push origin "refs/tags/$tag" || echo "Tag $tag is already on the remote"
+            gh release view "$tag" > /dev/null 2>&1 || gh release create "$tag" --title "$tag" --generate-notes --verify-tag
             file="sbom/$(echo "${tag#@}" | sed 's#/#-#; s#@#-#').cdx.json"
             if [ -f "$file" ]; then gh release upload "$tag" "$file" --clobber; else echo "No bill of materials for $tag"; fi
           done
