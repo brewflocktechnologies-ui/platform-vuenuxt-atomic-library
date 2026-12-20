@@ -1,6 +1,6 @@
 # Pilot record
 
-The pilot has two parts. The first is a **dry run** with an internal tenant, which is done and recorded below. The second is a **pilot with a real tenant**, and the usability test of the documents. Both need people and are not done.
+The pilot has two parts. The first is a **dry run** with an internal tenant, which is done and recorded below. The second is a **pilot with a real tenant**, and the usability test of the documents. Both need people and are not done. The materials for them are ready: `docs/pilot-checklist.md` (the pilot), `docs/usability-test-script.md` (the usability test) and `docs/on-call-handover.md` (the on-call review).
 
 ## 1. Dry run with an internal tenant (2026-12-19)
 
@@ -37,6 +37,8 @@ These are things noticed while running the commands, not questions from a tenant
 
 ## 2. Pilot with a real tenant (not done)
 
+Run it with `docs/pilot-checklist.md`.
+
 To do, with the people named in the decisions of `docs/governance.md`:
 
 1. Pick one tenant, or an internal product that behaves like one.
@@ -57,8 +59,41 @@ To do, with the people named in the decisions of `docs/governance.md`:
 
 ## 3. Usability test of the documents (not done)
 
+Run it with `docs/usability-test-script.md`.
+
 Someone who did not build the system onboards a second tenant from `docs/tenant-onboarding.md`, `docs/theme-operations.md` and `docs/theming-nuxt.md` alone, without asking anyone. If they need help, the documents are not finished. Write down where they stopped and what they asked, and fix those places. Record the date, who did it, how long it took and what was changed.
 
 | Date | Who | Tenant | Time | Where they needed help | What was changed |
 | ---- | --- | ------ | ---- | ---------------------- | ---------------- |
 |      |     |        |      |                        |                  |
+
+### Cold read by an AI agent (2026-12-20)
+
+This is **not** the usability test above. An AI agent with no knowledge of the system, and no access to the source code, was given only `docs/tenant-onboarding.md` and `docs/theme-operations.md` and asked to onboard a made-up tenant ("Acme Outdoors"): write a package, validate it, make a deliberate mistake, compile, store, publish, check, roll back and publish again. It is a cheap way to find gaps before a person spends an hour on them. It does not replace the person, because an agent does not get tired or embarrassed, and it works faster. The box in the plan stays open.
+
+It finished steps 1 to 4 and 6. It could not finish the `check` in step 5, because the documents did not say where a running app comes from. It found these, and each was fixed in the documents:
+
+| Where it needed help                                                                       | What was changed                                                                                                                       |
+| ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `check` needs an app, and the documents never said how to get one                          | `docs/theme-operations.md` says what `--url` and `--host` are and how to start the fixture app against a store                         |
+| "Approve" had no command                                                                   | Said plainly that approval is recorded by `--approved-by` at publish time and that the approval screen is the service                  |
+| The role table named a `read-audit` command that does not exist                            | The command is `audit`; the table is corrected                                                                                         |
+| The contrast example showed one error and a suggested colour that fails                    | The example now shows the real output of a colour that fails; the suggested colour was tested; a note that a suggestion can still fail |
+| The hue advice ("towards orange or pink") sent the agent to a second failure               | The advice now says the message gives no direction, and which tries passed and failed                                                  |
+| Compiling was never described                                                              | A `compile` section: what it writes, what to send, how to see the chosen shade                                                         |
+| A byte order mark made every file fail                                                     | The page says to save as UTF-8 without a byte order mark                                                                               |
+| The DTCG shapes for the radius and fonts, and most manifest keys, were only in the fixture | The page shows them, with a full manifest reference and a complete small manifest                                                      |
+| The approved font list was in a source file                                                | The list is on the page                                                                                                                |
+| `report` ignores `--json` and does not mention logos                                       | The page says so, and says how to see the assets                                                                                       |
+| "SVG files are cleaned" hid that scripts refuse the file                                   | The page separates refused from removed                                                                                                |
+| A stray fragment in the states section                                                     | Removed                                                                                                                                |
+| Store, salt, actor and role were not explained; "high risk" is a flag, not stored          | Explained in `docs/theme-operations.md`                                                                                                |
+| Rollback: a rolled-back revision can be published again without a warning                  | Said so, with the `no-previous` and `--to` outcomes                                                                                    |
+
+Left for the people who own the code, because they are about the tool and not the documents:
+
+- `check` prints `The page could not be requested:` with an empty reason when nothing is listening. It should say it could not connect.
+- A byte order mark could be skipped by the parser, or `json-invalid` could name it.
+- `report` could list the logo, favicon and icons under "Mapped", and its contrast table has an empty last column header.
+- A bad `tenantId` shows the pattern and not a sentence, and a missing folder reports a missing manifest file instead of saying the folder was not found.
+- `validate --stage b` on a stage A package says "Valid" without saying the platform would refuse stage B.

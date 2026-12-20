@@ -33,15 +33,15 @@ Publishing a tenant's theme changes what that tenant's users see. The theme engi
 
 Owners of the parts. The design system owner is Madhusudan. **The other areas are not named yet.** Until they are, the repository admin acts as owner, as above, and the gaps are real:
 
-| Area                                                               | Owner                                                                                              |
-| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| `theme-engine` and the theme contract (`docs/rfc/`)                | Design system owner (Madhusudan)                                                                   |
-| `nuxt-theme` and `apps/nuxt-fixture`                               | Design system owner (Madhusudan)                                                                   |
-| Approval of tenant themes, and how long it may take                | To be named. No time target is set                                                                 |
-| Alerts from theme events, and the dashboard of real-reader metrics | To be named                                                                                        |
-| On call for a theme problem, and the review of the runbook         | To be named. A problem out of hours has no owner                                                   |
-| Legal review of font licences                                      | To be named                                                                                        |
-| Prompts and the evaluation set for AI-assisted mapping             | Design system owner (Madhusudan). Every change to a prompt runs the evaluation (`docs/ai-eval.md`) |
+| Area                                                               | Owner                                                                                                       |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `theme-engine` and the theme contract (`docs/rfc/`)                | Design system owner (Madhusudan)                                                                            |
+| `nuxt-theme` and `apps/nuxt-fixture`                               | Design system owner (Madhusudan)                                                                            |
+| Approval of tenant themes, and how long it may take                | To be named. No time target is set                                                                          |
+| Alerts from theme events, and the dashboard of real-reader metrics | To be named                                                                                                 |
+| On call for a theme problem, and the review of the runbook         | Madhusudan, as the interim holder (named 2026-12-20). Out of hours there is no rota yet, so no one is paged |
+| Legal review of font licences                                      | To be named                                                                                                 |
+| Prompts and the evaluation set for AI-assisted mapping             | Design system owner (Madhusudan). Every change to a prompt runs the evaluation (`docs/ai-eval.md`)          |
 
 The theme contract (`docs/rfc/theme-contract-v1.md`) was approved on 2026-12-20 by the owner and the design lead (Madhusudan). A tenant asks for something outside it through an RFC, not a pull request with CSS.
 

@@ -6,7 +6,7 @@ This repository does not run the platform's ingestion service, approval screens 
 
 ## States
 
-A revision (one compiled artefact, named by the hash of its content) goes through these states. `pnpm`-free: the rules are in `packages/theme-engine/src/lifecycle.ts` and tested in `tests/lifecycle.test.ts`.
+A revision (one compiled artefact, named by the hash of its content) goes through these states. The rules are in `packages/theme-engine/src/lifecycle.ts` and tested in `tests/lifecycle.test.ts`.
 
 ```
 draft -> parsed -> mapped -> policy-checked -> previewed -> approved -> published -> monitored -> deprecated
@@ -23,14 +23,18 @@ draft -> parsed -> mapped -> policy-checked -> previewed -> approved -> publishe
 
 The matrix is `packages/theme-engine/src/roles.json`. The service imports `authorize(role, action)` from the engine so there is one matrix. A role is not a person: a person can hold more than one, except where the high risk rule says otherwise.
 
-| Role       | Moves a theme into                        | Commands                                     |
-| ---------- | ----------------------------------------- | -------------------------------------------- |
-| submitter  | parsed, policy-checked, previewed         | `put`                                        |
-| mapper     | parsed, mapped, policy-checked, previewed | `put`                                        |
-| approver   | previewed, approved, deprecated           | `read-audit`                                 |
-| publisher  | published, monitored, deprecated          | `publish`, `rollback`, `check`, `read-audit` |
-| rollbacker | nothing                                   | `rollback`, `check`, `read-audit`            |
-| auditor    | nothing                                   | `check`, `read-audit`                        |
+| Role       | Moves a theme into                        | Commands                                |
+| ---------- | ----------------------------------------- | --------------------------------------- |
+| submitter  | parsed, policy-checked, previewed         | `put`                                   |
+| mapper     | parsed, mapped, policy-checked, previewed | `put`                                   |
+| approver   | previewed, approved, deprecated           | `audit`                                 |
+| publisher  | published, monitored, deprecated          | `publish`, `rollback`, `check`, `audit` |
+| rollbacker | nothing                                   | `rollback`, `check`, `audit`            |
+| auditor    | nothing                                   | `check`, `audit`                        |
+
+The matrix file calls the audit command `read-audit`; on the command line it is `theme-engine audit`.
+
+**Where approval is recorded.** The command line has no `approve` command, because approving is a screen in the platform's own service, which this repository does not contain. What the command line does is take the approver's id at publish time (`publish ... --approved-by <id>`) and write it to the audit log. Give it the id of a person other than the one who ran `put`, as the high risk rule needs. The command does not check that the person really approved; the service that calls it must.
 
 ## The store
 
@@ -54,6 +58,12 @@ A store that fails the suite is not a store.
 
 ## Publishing
 
+Every command that uses a store takes `--store <folder>`. **A store is just a folder.** It does not exist until `put` creates it, so for a first try, choose a new empty folder name. Three more options apply to all of them:
+
+- `--actor <id>`: who is doing this. An opaque id, not an email address or a name. It goes in the audit log.
+- `--role <role>`: act as another role. The default is the role the command needs, so most people leave it out.
+- `--salt <text>`, or the `THEME_EVENT_SALT` variable: a secret that is mixed into the tenant's hash in the audit log, so the log shows a stable code for a tenant but not its name. The platform team sets it once for the real store and keeps it secret. Without it the commands print `Note: no --salt or THEME_EVENT_SALT, so the tenant hash in the audit log is not secret.` That is fine when you are only trying things out.
+
 ```
 theme-engine put <package folder> --store <store>                       compile and store a revision (does not publish)
 theme-engine publish <tenant> <revision> --store <store> --approved-by <id> [--actor <id>] [--high-risk] [--canary 5]
@@ -69,7 +79,27 @@ theme-engine check <tenant> --store <store> --url <app url> [--host <tenant host
 5. The audit line is written with the revision, the actor, the approver, the hashes, and the hash of the validation report. If the line cannot be written the pointer is moved back.
 6. A `theme.published` event is sent.
 
-**Always follow a publish with `check`.** It asks the running app for the tenant's page and confirms: the page renders this revision, the app did not fall back, the stylesheet matches its integrity value, every stored file is served with the bytes the artefact lists, and the contrast and size rules pass. `check --rollback` rolls back when a check fails.
+**A tenant is "high risk" only for the command it is given to.** The engine does not store a high risk mark for a tenant. `--high-risk` on `publish` turns the two-person rule on for that command, and the service that calls the engine is the one that must remember which tenants are high risk and pass the flag every time. A publish without the flag is not refused, even if the approver is the person who ran `put`. Which tenants are high risk is not decided (see `docs/governance.md`).
+
+**Always follow a publish with `check`.** It asks the running app for the tenant's page and confirms: the page renders this revision, the app did not fall back, the stylesheet matches its integrity value, every stored file is served with the bytes the artefact lists, and the contrast and size rules pass. `check --rollback` rolls back when a check fails; the command acts as a publisher or rollbacker for that, so run it as one of those roles.
+
+`check` needs an app that is running and reads the same store. `--url` is the app's address, for example `https://app.example.com`. `--host` is the tenant's own host name, the one the app uses to find the tenant, for example `acme.app.example.com`; it is optional, and only matters when the app chooses the tenant by host. If nothing is listening at the address, `check` prints `FAIL page: The page could not be requested` and exits with code 1.
+
+To try `check` without a real app, use the test app in `apps/nuxt-fixture`. It reads its themes from a folder, and it knows only four tenants (`northstar`, `trailhead`, `bloom`, `fontco`), each on a host like `northstar.localhost`, so it can show you the commands but cannot serve a new tenant's theme. From the repository root:
+
+```
+pnpm install
+pnpm --filter nuxt-fixture build
+# start the app on port 3999, reading themes from ./my-store
+cd apps/nuxt-fixture
+THEMES_DIR=../../my-store PORT=3999 HOST=127.0.0.1 node .output/server/index.mjs
+# in a second terminal, from the repository root
+node packages/theme-engine/bin/theme-engine.js put apps/nuxt-fixture/tenants/northstar --store my-store --actor you
+node packages/theme-engine/bin/theme-engine.js publish northstar <revision from put> --store my-store --approved-by someone-else --actor you
+node packages/theme-engine/bin/theme-engine.js check northstar --store my-store --url http://127.0.0.1:3999 --host northstar.localhost
+```
+
+(On Windows PowerShell set the variables first: `$env:THEMES_DIR='../../my-store'; $env:PORT='3999'; $env:HOST='127.0.0.1'`.) To see the whole sequence run for you, run the drill described below.
 
 **Canary.** `--canary 5` leaves the pointer alone and records that 5% of sessions should get the new revision (1 to 50). `pickRevision(tenantId, pointer, sessionId)` chooses by a hash of the session id, so one session keeps one revision. **The Nuxt module does not read the canary yet.** An app that wants it calls `pickRevision` in its own `themeSource.getPointer`. Use a session id, never a user id.
 
@@ -80,7 +110,7 @@ theme-engine rollback <tenant> --store <store> [--to <revision>]
 theme-engine check <tenant> --store <store> --url <app url> --host <tenant host>
 ```
 
-`rollback` moves the pointer to the previous revision (or to the one named with `--to`), after checking that revision as `publish` does. The revision it leaves is **not** kept as a rollback target, so a second rollback does not return to the bad one. It writes a `theme.rollback` event and an audit line. The command takes under a second.
+`rollback` moves the pointer to the previous revision (or to the one named with `--to`), after checking that revision as `publish` does. The revision it leaves is **not** kept as a rollback target, so a second rollback does not return to the bad one: it says `no-previous` and exits with code 1. This only stops a rollback from undoing itself. The bad revision stays in the store, and `publish` can still publish it by name, with no warning, so check the revision id before you publish. `rollback --to <revision>` refuses the revision that is already served (`invalid-input: That revision is the one already served.`). It writes a `theme.rollback` event and an audit line. The command takes under a second.
 
 **The time target is 5 minutes from deciding to healthy.** The command is a small part of it. The rest is people, and the time until readers stop getting the old page. The Nuxt module reads the pointer on every request and does not cache it. A shared cache in front of the app (a CDN, a reverse proxy) does cache pages: for themed pages keep its lifetime to 60 seconds or less, or the rollback is not complete until it expires.
 
@@ -115,4 +145,8 @@ If there is no earlier revision, the command says so (`no-previous`). Publish a 
 
 ## Who is on call
 
-Not named yet. This is open work for the design system owner (`docs/governance.md`). Until it is named, a theme problem has no owner out of hours. The runbook above has not been reviewed by the person who will be on call.
+Madhusudan, the design system owner, is the interim on-call (named 2026-12-20, `docs/governance.md`). There is no rota yet, and nobody is paged: alerts are not wired to a person. A theme problem out of hours is seen only when someone looks. The runbook above has not been reviewed by the person on call; that happens when they sign `docs/on-call-handover.md`.
+
+When someone takes the role, they read `docs/on-call-handover.md` with the design system owner, run the drill once, and sign the table at the end of that page. Only then is the runbook reviewed.
+
+For questions about a rule (for example the 10 degree hue rule), or a tenant that cannot change its brand colour, the contact is the design system owner named in `docs/governance.md`.
