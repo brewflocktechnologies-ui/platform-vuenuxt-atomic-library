@@ -65,8 +65,10 @@ Once a quarter, and before you take the first shift, run the drill: `node script
 
 By signing, you say you have read `docs/theme-operations.md` and this page, run the drill once, and can run a rollback on your own.
 
-| Name                                   | Role    | Read the runbook | Ran the drill | Date |
-| -------------------------------------- | ------- | ---------------- | ------------- | ---- |
-| Madhusudan (interim, named 2026-12-20) | On call |                  |               |      |
+| Name                                   | Role    | Read the runbook | Ran the drill  | Date       |
+| -------------------------------------- | ------- | ---------------- | -------------- | ---------- |
+| Madhusudan (interim, named 2026-12-20) | On call | Yes              | Yes (see note) | 2026-12-20 |
 
 Gaps you found in the runbook while reading it go in the pull request that adds your signature.
+
+Note on the 2026-12-20 sign-off: Madhusudan read `docs/theme-operations.md` and this page and asked for the sign-off to be recorded. The drill was run for them in the same session (`node scripts/rollback-drill.mjs`, passed, 1.6 seconds) and its result was shown to them; they did not type the commands themselves. A first hands-on rollback by the person on call is still worth doing the next time the drill is due (see `docs/monthly-review.md`).

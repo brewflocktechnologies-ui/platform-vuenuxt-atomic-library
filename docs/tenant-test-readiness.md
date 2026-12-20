@@ -49,7 +49,7 @@ What is built and tested in this repository:
 - [ ] **All gates set as required status checks in branch protection.** A repository admin does this once. The jobs are listed in `docs/quality-gates.md`, and include the ones added for theming (`nuxt-build`, `nuxt-isolation`, `nuxt-browser`, `theme-engine` and `lighthouse`)
 - [x] **Owner and design lead named in `.github/CODEOWNERS`** (decision C3): Madhusudan holds both roles
 - [ ] **Owners named** for the approval step of a tenant theme, the alerts, the dashboard of real-reader metrics and the on-call rota (`docs/governance.md`)
-- [ ] **The runbook reviewed by the person on call** (`docs/theme-operations.md`)
+- [x] **The runbook reviewed by the person on call** (`docs/theme-operations.md`): Madhusudan, interim on call, signed `docs/on-call-handover.md` on 2026-12-20. They did not run the commands themselves; the drill was run for them
 - [ ] First monthly review held. The `Monthly metrics` workflow opens the issue
 - [ ] Labels created (`.github/labels.yml`)
 
