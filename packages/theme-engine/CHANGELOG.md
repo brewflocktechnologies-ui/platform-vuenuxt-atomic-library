@@ -1,5 +1,11 @@
 # @brewflocktechnologies-ui/theme-engine
 
+## 0.1.1
+
+### Patch Changes
+
+- [#12](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/pull/12) [`f5f41c5`](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/commit/f5f41c53d8a79c5f92fa71e69a5e63238dc1e025) Thanks [@brewflocktechnologies-ui](https://github.com/brewflocktechnologies-ui)! - Make the command line kinder to a first-time user. A file that starts with a byte order mark is read. A folder that does not exist says so and exits with 2. A bad tenant id is explained in a sentence. `check` says why it could not reach the app (for example, that nothing is listening). `report` lists the logo, favicon, font files and icons that were used, and its contrast table has a header for the last column. `validate --stage b` says that the platform has stage B switched off.
+
 ## 0.1.0
 
 ### Minor Changes

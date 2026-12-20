@@ -1,5 +1,11 @@
 # @brewflocktechnologies-ui/eslint-plugin-ds
 
+## 0.2.1
+
+### Patch Changes
+
+- [#12](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/pull/12) [`f5f41c5`](https://github.com/brewflocktechnologies-ui/platform-vuenuxt-atomic-library/commit/f5f41c53d8a79c5f92fa71e69a5e63238dc1e025) Thanks [@brewflocktechnologies-ui](https://github.com/brewflocktechnologies-ui)! - Read `--!>` as the end of an HTML comment, as browsers do, when the exception report strips a comment end from a reason.
+
 ## 0.2.0
 
 ### Minor Changes
