@@ -43,7 +43,7 @@ Owners of the parts. The design system owner is Madhusudan. **The other areas ar
 | Legal review of font licences                                      | To be named                                                                                        |
 | Prompts and the evaluation set for AI-assisted mapping             | Design system owner (Madhusudan). Every change to a prompt runs the evaluation (`docs/ai-eval.md`) |
 
-The theme contract (`docs/rfc/theme-contract-v1.md`) is a draft until the owner and the design lead (Madhusudan) approve it. A tenant asks for something outside it through an RFC, not a pull request with CSS.
+The theme contract (`docs/rfc/theme-contract-v1.md`) was approved on 2026-12-20 by the owner and the design lead (Madhusudan). A tenant asks for something outside it through an RFC, not a pull request with CSS.
 
 ## How things change
 
