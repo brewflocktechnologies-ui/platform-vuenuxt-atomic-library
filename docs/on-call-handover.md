@@ -65,8 +65,8 @@ Once a quarter, and before you take the first shift, run the drill: `node script
 
 By signing, you say you have read `docs/theme-operations.md` and this page, run the drill once, and can run a rollback on your own.
 
-| Name | Role    | Read the runbook | Ran the drill | Date |
-| ---- | ------- | ---------------- | ------------- | ---- |
-|      | On call |                  |               |      |
+| Name                                   | Role    | Read the runbook | Ran the drill | Date |
+| -------------------------------------- | ------- | ---------------- | ------------- | ---- |
+| Madhusudan (interim, named 2026-12-20) | On call |                  |               |      |
 
 Gaps you found in the runbook while reading it go in the pull request that adds your signature.
