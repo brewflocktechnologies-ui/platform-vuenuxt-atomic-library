@@ -73,7 +73,7 @@ Needs a person. None of these can be done from the repository.
 - [ ] The licence of `vaul-vue` and the MPL-2.0 and CC-BY-4.0 packages are reviewed (`docs/allowed-licences.json`).
 - [ ] The runbook (`docs/theme-operations.md`) is read by whoever is on call, and the alert owners are named (`docs/observability.md`).
 - [ ] The pilot with a real tenant is done, and the usability test of the documents (`docs/pilot-record.md`).
-- [ ] The release workflow has run on `main`, with the SBOM attached and the attestation made, and the packages are visible on GitHub Packages at the versions above.
+- [x] The release workflow has run on `main` (2026-12-20, commit `317a5b6`), with the SBOM made and attached to a release for each package and the attestation made. The packages were published at the versions above; the Release run's log says "Successfully published" for all five.
 
 ## Sign-off
 
