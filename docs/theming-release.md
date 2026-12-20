@@ -68,7 +68,7 @@ Needs a person. None of these can be done from the repository.
 
 - [x] The owner and the design lead are named (Madhusudan, both roles), and `.github/CODEOWNERS` is turned on.
 - [x] The RFC `docs/rfc/theme-contract-v1.md` is approved (2026-12-20, Madhusudan).
-- [ ] The 32 tenant matrix baselines are approved by the design lead.
+- [x] The 32 tenant matrix baselines are approved by the design lead (2026-12-20, Madhusudan).
 - [ ] Branch protection lists the jobs, including `theme-engine`, `lighthouse`, `vulnerabilities`, `licences`, `sbom`, `secrets` and `codeql`. CodeQL needs code scanning enabled.
 - [ ] The licence of `vaul-vue` and the MPL-2.0 and CC-BY-4.0 packages are reviewed (`docs/allowed-licences.json`).
 - [ ] The runbook (`docs/theme-operations.md`) is read by whoever is on call, and the alert owners are named (`docs/observability.md`).
