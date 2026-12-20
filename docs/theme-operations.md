@@ -145,7 +145,7 @@ If there is no earlier revision, the command says so (`no-previous`). Publish a 
 
 ## Who is on call
 
-Madhusudan, the design system owner, is the interim on-call (named 2026-12-20, `docs/governance.md`). There is no rota yet, and nobody is paged: alerts are not wired to a person. A theme problem out of hours is seen only when someone looks. The runbook above has not been reviewed by the person on call; that happens when they sign `docs/on-call-handover.md`.
+Madhusudan, the design system owner, is the interim on-call (named 2026-12-20, `docs/governance.md`). There is no rota yet, and nobody is paged: alerts are not wired to a person. A theme problem out of hours is seen only when someone looks. The runbook above was reviewed by the person on call, who signed `docs/on-call-handover.md` on 2026-12-20.
 
 When someone takes the role, they read `docs/on-call-handover.md` with the design system owner, run the drill once, and sign the table at the end of that page. Only then is the runbook reviewed.
 
