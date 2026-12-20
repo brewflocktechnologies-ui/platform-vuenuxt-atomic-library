@@ -1,5 +1,5 @@
-# TODO (decision C3): replace with the design system owner and design lead GitHub handles or teams.
-# Invalid owners make GitHub ignore this file, so the rules stay commented out until then.
-# *                      @design-system-owner
-# /packages/tokens/      @design-system-owner @design-lead
-# **/__screenshots__/    @design-lead
+# Decision C3: Madhusudan is both the design system owner and the design lead.
+# GitHub reads the last matching rule, so the more specific rules come after the general one.
+*                      @brewflocktechnologies-ui
+/packages/tokens/      @brewflocktechnologies-ui
+**/__screenshots__/    @brewflocktechnologies-ui

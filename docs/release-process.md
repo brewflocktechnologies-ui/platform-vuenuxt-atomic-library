@@ -59,7 +59,7 @@ Steps, or "Nothing".
 
 1. Merge pull requests with their changesets. The release workflow opens "Version packages".
 2. The accessibility champion completes `docs/accessibility-release-checklist.md` (the screen-reader pass, the Theme review tab and the tenant matrix) and records it on the pull request.
-3. If the release changes any visual baseline in `apps/storybook/tests/__screenshots__`, the design lead approves the changed images in the pull request. CODEOWNERS is meant to require it for `**/__screenshots__/`, and the rule is commented out until the design lead is named (`docs/governance.md`). Until then, the approval is a person reading the pull request, and it is not enforced.
+3. If the release changes any visual baseline in `apps/storybook/tests/__screenshots__`, the design lead approves the changed images in the pull request. CODEOWNERS names the design lead (Madhusudan) for `**/__screenshots__/`. "Require review from Code Owners" is not turned on, because one person holds both roles and cannot approve their own pull request, so the approval is a person reading the pull request and is not enforced (`docs/governance.md`).
 4. Merge "Version packages". The workflow publishes to GitHub Packages (`https://npm.pkg.github.com`) and, when it published something:
    - makes a software bill of materials for each published package (`node scripts/sbom.mjs --out sbom`, CycloneDX);
    - attests the built files of `ui-tokens`, `ui-kit`, `theme-engine` and `nuxt-theme` and the bills of materials (`actions/attest-build-provenance`);

@@ -1,6 +1,6 @@
 # RFC: Theme contract, version 1
 
-**Status:** draft, waiting for approval by the design system owner and the design lead (names go in `docs/governance.md` when they approve).
+**Status:** approved on 2026-12-20 by Madhusudan, as design system owner and as design lead (the names are in `docs/governance.md`). A change to this contract is a new version of this RFC.
 **Package:** `@brewflocktechnologies-ui/theme-engine` (schemas in `packages/theme-engine/schemas/`, types in `src/contract.ts`).
 
 ## Why
@@ -57,10 +57,10 @@ A JSON document that holds only what the tenant changes: a path filled from the 
 
 How a tenant hex colour becomes a full scale (Step 02), asset safety checks (Step 03), runtime and server rendering (Steps 04 and 05), the review screens (Step 08), and the platform service, roles and audit log (a separate service; see `plan/00` decision D9).
 
-## Open questions
+## Questions answered at approval
 
-- Who owns the canonical model day to day, and who is the design lead who approves it? (Blocker 1 in the plan.) Until named, the design system owner named in `docs/governance.md` approves.
-- Should a tenant be able to ship a dark mode that differs from the generated one at stage A? The default is yes, through `tokens/dark.tokens.json`, with the same checks.
+- **Who owns the canonical model, and who approves it?** Madhusudan, as design system owner and as design lead (`docs/governance.md`). Answered at approval.
+- **Can a tenant ship a dark mode that differs from the generated one at stage A?** Yes, through `tokens/dark.tokens.json`, with the same checks. Answered at approval.
 
 ## Test fixtures
 
@@ -83,3 +83,14 @@ How a tenant hex colour becomes a full scale (Step 02), asset safety checks (Ste
 - **Stored names.** Every kept file is stored as `<first 16 hex of its SHA-256>.<ext>`, with the full `sha256-` integrity in the artefact. A changed byte is a new name and a new revision.
 - **Icons.** A tenant picks from the installed collection (`lucide`) for fixed slots (`assistant`, `brand`, `empty-state`, `inbox`). It cannot add a collection or a slot. Uploading its own icon files is **not** in this release, because the manifest format has no place for them. It needs a manifest change and a new RFC revision.
 - **The kit repeats the logo and favicon limits.** An app that installs the kit should not also install the engine's parsers, so `branding.ts` keeps its own two constants and a test in the kit fails if they drift from `ASSET_LIMITS`.
+
+## Decisions made while building the later steps (04 to 09)
+
+These sit in other documents and are listed here so the contract is complete. Each is part of what was approved.
+
+- **One theme per app, per request (Step 04).** The theme state belongs to an app, and on a server to one request, so nothing is shared between tenants. `<PThemeProvider>` draws a scope (`data-theme-scope`, a `light` or `dark` class and inline variables from the artefact). The kit checks every variable name and value against the same patterns as the engine before it writes one. One tenant per document is the production path. Scopes are for previews and admin screens (`docs/theming-vue.md`).
+- **The tenant comes from a source the visitor cannot choose (Step 05).** The Nuxt module resolves the tenant on each request from the host name or a signed-in session, never from a query string or a header the visitor sends. It writes the stylesheet in the head with a nonce, takes the mode from a cookie, and falls back to the last known good revision and then to the baseline instead of showing a blank page (`docs/theming-nuxt.md`).
+- **Components stay as they are (Step 06).** A tenant changes variables, never a component. The baseline tenant must match Nuxt UI exactly, and four tenants in both modes must pass axe, target size and rendered contrast.
+- **Publishing is controlled (Step 08).** The lifecycle is a function with forbidden moves tested. Roles are data (`roles.json`). A revision is published only if a person approved that exact revision, the pointer moves by compare and set, a rollback moves it back, and every action is written to an audit log that holds no personal data. A store must pass the exported conformance suite (`docs/theme-operations.md`).
+- **Agents suggest and never decide (Step 09).** An agent may write one suggestion file. If one suggestion fails the checks, the whole output is discarded. An agent cannot approve or publish (`docs/ai-operations.md`).
+- **Gates (Step 07).** The checks that hold all of this are listed in `docs/quality-gates.md`. The engine's coverage threshold is 90% and is never lowered.

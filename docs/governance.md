@@ -4,14 +4,14 @@ The design system has named roles instead of a team. Until the roles are named i
 
 ## Roles
 
-| Role                   | Who                                  | Responsibility                                                                                                                        | Time                    |
-| ---------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| Design system owner    | One developer (decision C3)          | Final call on API, tokens and patterns. Reviews every pull request that touches `packages/**`. Runs the monthly review                | About 20%               |
-| Design lead            | A designer or the product owner (C3) | Principles and visual quality. Approves visual baselines (`__screenshots__`), patterns and the presence and connection colour mapping | About 10%               |
-| Contributors           | All developers and AI agents         | Proposals, components, fixes and stories                                                                                              | As needed               |
-| Accessibility champion | Rotates each release                 | The manual screen-reader pass (`docs/accessibility-release-checklist.md`). Triages `a11y` issues                                      | A few hours per release |
+| Role                   | Who                          | Responsibility                                                                                                                        | Time                    |
+| ---------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| Design system owner    | Madhusudan (decision C3)     | Final call on API, tokens and patterns. Reviews every pull request that touches `packages/**`. Runs the monthly review                | About 20%               |
+| Design lead            | Madhusudan (C3)              | Principles and visual quality. Approves visual baselines (`__screenshots__`), patterns and the presence and connection colour mapping | About 10%               |
+| Contributors           | All developers and AI agents | Proposals, components, fixes and stories                                                                                              | As needed               |
+| Accessibility champion | Rotates each release         | The manual screen-reader pass (`docs/accessibility-release-checklist.md`). Triages `a11y` issues                                      | A few hours per release |
 
-**Open:** the owner and the design lead are not named yet. Fill in `.github/CODEOWNERS` (the rules are written and commented out, because GitHub ignores a file with unknown owners), then turn on "Require review from Code Owners".
+**Named:** Madhusudan holds both the design system owner and the design lead roles. `.github/CODEOWNERS` lists their GitHub account. While one person holds both roles, "Require review from Code Owners" cannot be turned on for their own pull requests (nobody else can approve), so the owner's review of a pull request that touches `packages/**` is by reading it, and a second reviewer is needed if the owner and the design lead become two people.
 
 ## Owners and approval roles for tenant themes
 
@@ -31,19 +31,19 @@ Publishing a tenant's theme changes what that tenant's users see. The theme engi
 - `publish` refuses a revision that was not approved as that exact revision.
 - Every put, publish, rollback and check is recorded in the audit log, refusals included.
 
-Owners of the parts. **None of these is named yet.** Until they are, the repository admin acts as owner, as above, and the gaps are real:
+Owners of the parts. The design system owner is Madhusudan. **The other areas are not named yet.** Until they are, the repository admin acts as owner, as above, and the gaps are real:
 
 | Area                                                               | Owner                                                                                              |
 | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| `theme-engine` and the theme contract (`docs/rfc/`)                | Design system owner, to be named                                                                   |
-| `nuxt-theme` and `apps/nuxt-fixture`                               | Design system owner, to be named                                                                   |
+| `theme-engine` and the theme contract (`docs/rfc/`)                | Design system owner (Madhusudan)                                                                   |
+| `nuxt-theme` and `apps/nuxt-fixture`                               | Design system owner (Madhusudan)                                                                   |
 | Approval of tenant themes, and how long it may take                | To be named. No time target is set                                                                 |
 | Alerts from theme events, and the dashboard of real-reader metrics | To be named                                                                                        |
 | On call for a theme problem, and the review of the runbook         | To be named. A problem out of hours has no owner                                                   |
 | Legal review of font licences                                      | To be named                                                                                        |
-| Prompts and the evaluation set for AI-assisted mapping             | Design system owner, to be named. Every change to a prompt runs the evaluation (`docs/ai-eval.md`) |
+| Prompts and the evaluation set for AI-assisted mapping             | Design system owner (Madhusudan). Every change to a prompt runs the evaluation (`docs/ai-eval.md`) |
 
-The theme contract (`docs/rfc/theme-contract-v1.md`) is a draft until the owner and the design lead approve it. A tenant asks for something outside it through an RFC, not a pull request with CSS.
+The theme contract (`docs/rfc/theme-contract-v1.md`) was approved on 2026-12-20 by the owner and the design lead (Madhusudan). A tenant asks for something outside it through an RFC, not a pull request with CSS.
 
 ## How things change
 

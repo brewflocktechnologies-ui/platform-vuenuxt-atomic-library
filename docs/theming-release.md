@@ -66,8 +66,8 @@ If anything on this list appears later, remove it or take it to the owner.
 
 Needs a person. None of these can be done from the repository.
 
-- [ ] The owner and the design lead are named, and `.github/CODEOWNERS` is turned on.
-- [ ] The RFC `docs/rfc/theme-contract-v1.md` is approved.
+- [x] The owner and the design lead are named (Madhusudan, both roles), and `.github/CODEOWNERS` is turned on.
+- [x] The RFC `docs/rfc/theme-contract-v1.md` is approved (2026-12-20, Madhusudan).
 - [ ] The 32 tenant matrix baselines are approved by the design lead.
 - [ ] Branch protection lists the jobs, including `theme-engine`, `lighthouse`, `vulnerabilities`, `licences`, `sbom`, `secrets` and `codeql`. CodeQL needs code scanning enabled.
 - [ ] The licence of `vaul-vue` and the MPL-2.0 and CC-BY-4.0 packages are reviewed (`docs/allowed-licences.json`).
@@ -77,7 +77,7 @@ Needs a person. None of these can be done from the repository.
 
 ## Sign-off
 
-| Role                | Name | Date |
-| ------------------- | ---- | ---- |
-| Design system owner |      |      |
-| Design lead         |      |      |
+| Role                | Name       | Date |
+| ------------------- | ---------- | ---- |
+| Design system owner | Madhusudan |      |
+| Design lead         | Madhusudan |      |

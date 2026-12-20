@@ -27,8 +27,8 @@ What is built and tested in this repository:
 - [x] An internal dry run of the whole path with the `northstar` test tenant (`docs/pilot-record.md`). It is a dry run: nobody outside the project took part
 - [ ] **A pilot with a real tenant.** Not done. It needs a tenant, and the people who approve and publish
 - [ ] **The documents tested by someone who did not build them.** Not done. If that person needs help, the documents are not finished
-- [ ] **The theme contract approved** (`docs/rfc/theme-contract-v1.md` is a draft, waiting for the design system owner and the design lead)
-- [x] **The 10 degree hue guard and blue brands.** Decided: the info colour is exempt, so blues such as `#2548b8` (the demo colour in the product requirements document) pass. Success, warning and error are still guarded, and a tenant cannot override that. The owner and the design lead still confirm it with the theme contract
+- [x] **The theme contract approved** (`docs/rfc/theme-contract-v1.md`, approved on 2026-12-20 by Madhusudan as owner and design lead)
+- [x] **The 10 degree hue guard and blue brands.** Decided: the info colour is exempt, so blues such as `#2548b8` (the demo colour in the product requirements document) pass. Success, warning and error are still guarded, and a tenant cannot override that. The owner and the design lead confirmed it when they approved the theme contract (2026-12-20)
 - [ ] **Font licences reviewed by legal.** The platform records the licence a tenant declares and does not check it
 - [ ] **Stage B** (neutrals, secondary and feedback colours) is built and tested, and switched off by policy. Turning it on is a decision for the owner
 - [ ] **`theme-engine` and `nuxt-theme` published.** They are at `0.0.0`. The release record is `docs/theming-release.md`
@@ -47,7 +47,7 @@ What is built and tested in this repository:
 
 - [x] Quality gates traced to jobs (`pnpm check:gates`, 40 gates)
 - [ ] **All gates set as required status checks in branch protection.** A repository admin does this once. The jobs are listed in `docs/quality-gates.md`, and include the ones added for theming (`nuxt-build`, `nuxt-isolation`, `nuxt-browser`, `theme-engine` and `lighthouse`)
-- [ ] **Owner and design lead named in `.github/CODEOWNERS`** (decision C3). Until then the file is commented out
+- [x] **Owner and design lead named in `.github/CODEOWNERS`** (decision C3): Madhusudan holds both roles
 - [ ] **Owners named** for the approval step of a tenant theme, the alerts, the dashboard of real-reader metrics and the on-call rota (`docs/governance.md`)
 - [ ] **The runbook reviewed by the person on call** (`docs/theme-operations.md`)
 - [ ] First monthly review held. The `Monthly metrics` workflow opens the issue
@@ -65,4 +65,4 @@ What is built and tested in this repository:
 
 ## Decisions still open
 
-Name of the design system owner and the design lead (C3), approval of the theme contract, the 27 contrast waivers, design tool confirmation (C2), the AI disclosure wording, and the chat widget timing. The platform's own agents and CI for the AI-assisted mapping are also not set up: the repository holds the checker, the permissions and the evaluation, and no agent runs against a real service yet.
+The 27 contrast waivers, design tool confirmation (C2), the AI disclosure wording, and the chat widget timing. The platform's own agents and CI for the AI-assisted mapping are also not set up: the repository holds the checker, the permissions and the evaluation, and no agent runs against a real service yet.
