@@ -1,6 +1,6 @@
 {
   "name": "@brewflocktechnologies-ui/theme-engine",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Turns a tenant's design tokens and assets into a validated, immutable theme artefact. No framework, no DOM",
   "type": "module",
   "sideEffects": false,
