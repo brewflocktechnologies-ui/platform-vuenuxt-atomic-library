@@ -79,7 +79,8 @@ Canary builds: label a pull request `canary` and `canary.yml` publishes `x.y.z-c
 
 `ui-kit`, `ui-tokens` and `eslint-plugin-ds` have been released (their changelogs record it). The workflows publish with the built-in `GITHUB_TOKEN`; apps need a token with `read:packages` (`docs/consuming.md`).
 
+The 32 tenant-matrix baselines in `apps/storybook/tests/__screenshots__` were approved by the design lead (Madhusudan) on 2026-12-20. Baselines are made on Linux (the `update-visual` workflow). A change to any of them needs the design lead's approval again.
+
 Not done yet:
 
 - The first release of `theme-engine` and `nuxt-theme`, and the first run of the software bill of materials and attestation steps, which only run when something was published. The changesets for it are in `.changeset/`. The record is `docs/theming-release.md`.
-- The approval, by the design lead, of the 32 tenant-matrix baselines already in `apps/storybook/tests/__screenshots__`. Baselines are made on Linux (the `update-visual` workflow). No approval is recorded.
