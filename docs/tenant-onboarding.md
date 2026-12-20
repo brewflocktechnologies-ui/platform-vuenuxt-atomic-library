@@ -35,6 +35,8 @@ assets/
   fonts/*.woff2         only if you use your own font
 ```
 
+Save every file as UTF-8 **without** a byte order mark. Windows PowerShell 5.1 `Set-Content -Encoding utf8` adds one, and the check then fails with `json-invalid` and an `Unexpected token` message at the very start of the file. Most editors (VS Code, for one) write UTF-8 without it. If you see that message, re-save the file as plain UTF-8.
+
 You can send it as a folder or as a zip. A zip may be at most 20 MB, expand to at most 60 MB, hold at most 200 files and nest folders at most 6 deep.
 
 ### The manifest
@@ -56,9 +58,45 @@ You can send it as a folder or as a zip. A zip may be at most 20 MB, expand to a
 }
 ```
 
-- `tenantId`: lower-case letters, digits and hyphens, 3 to 40 characters, starting and ending with a letter or digit.
+- `schema`, `tenantId`, `name` and `dtcg` are required. Everything else is optional.
+- `tenantId`: lower-case letters, digits and hyphens, 3 to 40 characters, starting and ending with a letter or digit. A wrong one is reported with the rule it must match, `^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$`.
 - `name`: up to 80 characters.
+- `tokens`: `base` is your values. `light` and `dark` are optional files for per-mode overrides. All three are paths.
+- `density`: `comfortable` or `compact`. If you leave it out, the platform uses its default.
+- `assets.logo`: `light`, and `dark` if you have one. `assets.favicon`: one path. Both are optional.
+- `assets.icons`: optional, up to 40 entries of `{ "slot": "brand", "id": "i-lucide-landmark" }`.
+- `assets.fonts`: optional, only for your own font files. One entry for each file:
+
+  ```json
+  {
+    "family": "Acme Sans",
+    "file": "assets/fonts/acme-sans-400.woff2",
+    "weight": 400,
+    "style": "normal",
+    "licence": "owned"
+  }
+  ```
+
+  `weight` is 100 to 900 in steps of 100, `style` is `normal` or `italic`, and `licence` is `owned`, `open-licence` or `licensed-to-tenant`.
+
 - Every path starts with `tokens/` or `assets/`. A path that goes up a folder (`..`) is refused.
+
+A complete small manifest with a dark logo and a favicon:
+
+```json
+{
+  "schema": "theme-package/1",
+  "tenantId": "acme-outdoors",
+  "name": "Acme Outdoors",
+  "dtcg": "2025.10",
+  "tokens": { "base": "tokens/base.tokens.json" },
+  "density": "compact",
+  "assets": {
+    "logo": { "light": "assets/logo.svg", "dark": "assets/logo-dark.svg" },
+    "favicon": "assets/favicon.svg"
+  }
+}
+```
 
 ### The tokens
 
@@ -83,6 +121,32 @@ Tokens are written in the DTCG 2025.10 format. A colour is an object, not a hex 
 ```
 
 A plain hex string (`"#3b43b8"`) is accepted, with the warning `color-hex-string`. Prefer the object.
+
+The radius is a dimension object with a number and a unit. A string such as `"12px"` is refused (`token-value-invalid`), and then the value counts as unused:
+
+```json
+{
+  "shape": {
+    "radius": { "md": { "$type": "dimension", "$value": { "value": 12, "unit": "px" } } }
+  }
+}
+```
+
+The fonts are lists. The first is the font, the rest are fallbacks used while it loads or if it is missing:
+
+```json
+{
+  "typography": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": { "$value": ["Inter", "system-ui", "sans-serif"] },
+      "mono": { "$value": ["ui-monospace", "monospace"] }
+    }
+  }
+}
+```
+
+Put all of these in one `tokens/base.tokens.json`. Start from `packages/theme-engine/fixtures/northstar/tokens/base.tokens.json` if you want a complete file to change: it already has the colour, the radius and both fonts.
 
 Stage A needs these five values. The check reports a missing one.
 
@@ -121,24 +185,30 @@ difference between a brand action and error, so choose a hue at least 10 degrees
 
 What to do:
 
-1. Move the hue a little until the check passes (towards orange or pink for a red, for example).
+1. Move the hue until the check passes, and run it again after each try. The message gives no direction. A red that is refused, `#dc2626`, is still refused as the pink `#e11d48`; the orange `#c2410c` passes, but orange sits close to the warning colour, so a little further and it is refused for that instead. A teal such as `#0f766e` is far from all three and passes.
 2. If you cannot change the brand colour, ask the platform team. A change to the 10 degree rule is a decision for the design system owner, not something a tenant folder can set.
 
 ## Contrast is checked in both modes
 
-For your colour, in light and in dark mode, the platform checks the pairs that matter: text on your colour, your colour as text on the page background, and the focus ring. A light colour such as `#f2c94c` fails, because white text on it has a contrast of 1.59:1 and it needs at least 2.21:1:
+For your colour, in light and in dark mode, the platform checks the pairs that matter: text on your colour, your colour as text on the page background, your colour behind its own 10% tint, and the focus ring. The needed ratios are set per pair and are not the usual 4.5:1 of body text. They are the platform's own limits for these Nuxt UI colours, and `docs/contrast-audit.md` lists them with the reasons.
+
+A light colour such as `#5eead4` fails several pairs at once, and the check reports each one:
 
 ```
-error contrast-too-low: Primary text (outline, ghost, link variants) has a contrast of 1.59:1
-in light mode. It needs at least 2.21:1. [feedback.primary.text]
-In light mode, a colour such as #c49c00 keeps this pair above 2.21:1.
+error contrast-too-low: Primary text (outline, ghost, link variants) has a contrast of 1.48:1 in light mode. It needs at least 2.21:1. [feedback.primary.text] In light mode, a colour such as #1abca8 keeps this pair above 2.21:1.
+error contrast-too-low: Primary text on its 10% tint (soft and subtle variants) has a contrast of 1.42:1 in light mode. It needs at least 2.03:1. [feedback.primary.soft] In light mode, a colour such as #1abca8 keeps this pair above 2.03:1.
+error contrast-too-low: Inverted text on a solid primary surface has a contrast of 1.48:1 in light mode. It needs at least 2.21:1. [feedback.primary.solid] In light mode, a colour such as #1abca8 keeps this pair above 2.21:1.
+error contrast-too-low: Button focus outline (primary at 25%) against the page has a contrast of 1.11:1 in light mode. It needs at least 1.24:1. [focus.button]
+Not valid. 4 errors, 0 warnings.
 ```
 
-When a pair fails, the message names the pair and the mode, and suggests the nearest colour that passes. The suggestion is a starting point. Choose the final colour with your design lead. The `report` command (below) lists every pair, with the ratio, the needed ratio and pass or fail.
+Each message names the pair and the mode, and suggests the nearest colour that passes. The suggestion is a starting point. Choose the final colour with your design lead, and run the check again, because a suggestion can still fail another rule. For `#f2c94c` (a yellow) the suggested `#c49c00` is too close in hue to the warning colour, so the check reports `hue-too-close` for it; a darker, browner `#a16207` passes. A suggestion is also not always given: the focus ring line above has none, and it usually clears when the colour is darker.
+
+The `report` command (below) lists every pair, with the ratio, the needed ratio and pass or fail.
 
 ## Fonts
 
-- Use a font from the approved list (28 families, plus the generic `system-ui`, `sans-serif`, `serif`, `monospace` and similar). The list is in `packages/theme-engine/src/assets/fonts.ts`. Using one from the list needs no file and no licence declaration.
+- Use a font from the approved list (28 families, plus the generic `system-ui`, `sans-serif`, `serif`, `monospace` and similar). Using one from the list needs no file and no licence declaration. The list: Arial, Courier New, DM Sans, Fira Code, Fira Sans, Georgia, Helvetica, IBM Plex Mono, IBM Plex Sans, Inter, JetBrains Mono, Lato, Merriweather, Montserrat, Noto Sans, Noto Serif, Open Sans, Playfair Display, Poppins, Public Sans, Roboto, Source Sans 3, Source Serif 4, Tahoma, Times New Roman, Trebuchet MS, Verdana, Work Sans. A font that is not on it is reported with `font-family-not-approved`.
 - To use your own font, send `woff2` files. Other formats are refused (`font-not-woff2`).
   - At most 6 files, at most 4 different weights, at most 400 KB per file.
   - For each file, say in the manifest which family, weight (100 to 900 in steps of 100) and style it is, and the licence: `owned`, `open-licence` or `licensed-to-tenant`.
@@ -153,7 +223,10 @@ The platform has not had the licence terms reviewed by legal. Until it does, the
 
 - Logo: `svg`, `png` or `webp`, at most 512 KB. Raster images may be at most 4096 px on a side.
 - Favicon: `svg`, `png` or `ico`, at most 128 KB.
-- SVG files are cleaned before use. Scripts, external links, embedded HTML and event handlers are removed or refused. If something was removed, the check says `svg-cleaned` and tells you what, so you can fix your source file. If the file cannot be made safe, it says `svg-forbidden`. An SVG may have at most 2000 elements and 32 levels of nesting.
+- SVG files are cleaned before use, and some things refuse the file outright.
+  - **Refused** (`svg-forbidden`, with the reason): scripts, event handlers such as `onclick`, links to other files or sites, embedded HTML and entities. The file is not used at all. Remove the thing from your source file.
+  - **Removed with a warning** (`svg-cleaned`, naming what): harmless things the platform does not keep, such as a `style` element, a `class` or an attribute it does not know. The rest of the file is used. Remove them from your source so what you see is what the platform shows.
+  - An SVG may have at most 2000 elements and 32 levels of nesting.
 - Icons: only the `lucide` collection, written as `i-lucide-<name>`, in the four slots listed above.
 
 Keep the logo readable at small sizes. The platform does not check how it looks.
@@ -185,7 +258,15 @@ It prints a short report you can read and share:
 - **Ignored**: values in your files that are not part of the theme contract.
 - **Contrast**: every pair, in both modes, with the ratio, the ratio needed and pass or fail.
 
-Both commands take `--json` (for `validate`) and `--stage a` or `--stage b`. Leave the stage alone. Use `a`.
+`validate` takes `--json`, for a machine-readable result. `report` always prints text and ignores `--json`. Both take `--stage a` or `--stage b`. Leave the stage alone and use `a`: the command does not tell you that the platform would refuse stage B, because the stage is the platform's choice.
+
+The **Mapped** list covers the colour, radius, fonts and density. Your logo, favicon and icons are not in it. The report states whether the package is valid, so a valid result means those files were accepted. To see exactly what the platform will serve, compile the folder:
+
+```
+theme-engine compile ./my-theme --out ./compiled
+```
+
+It writes `<tenantId>.artifact.json` (the checked result), `<tenantId>.css` (the stylesheet) and an `assets/` folder with your files under their content hashes. You do not send these. Send the folder; the platform compiles it again, and the same input always gives the same result. Compiling yourself is only for looking: for example, to see which shade of the scale your colour took (the `--ui-primary` line in the CSS: `600` in light mode and `500` in dark mode for a teal such as `#0f766e`).
 
 ## What happens after you send it
 
