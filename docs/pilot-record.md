@@ -90,10 +90,10 @@ It finished steps 1 to 4 and 6. It could not finish the `check` in step 5, becau
 | Store, salt, actor and role were not explained; "high risk" is a flag, not stored          | Explained in `docs/theme-operations.md`                                                                                                |
 | Rollback: a rolled-back revision can be published again without a warning                  | Said so, with the `no-previous` and `--to` outcomes                                                                                    |
 
-Left for the people who own the code, because they are about the tool and not the documents:
+Tool problems the cold read found were fixed in the engine afterwards (changeset `cold-read-engine-fixes`), each with a test:
 
-- `check` prints `The page could not be requested:` with an empty reason when nothing is listening. It should say it could not connect.
-- A byte order mark could be skipped by the parser, or `json-invalid` could name it.
-- `report` could list the logo, favicon and icons under "Mapped", and its contrast table has an empty last column header.
-- A bad `tenantId` shows the pattern and not a sentence, and a missing folder reports a missing manifest file instead of saying the folder was not found.
-- `validate --stage b` on a stage A package says "Valid" without saying the platform would refuse stage B.
+- `check` says why it could not reach the app (for example, "could not connect: nothing is listening at that address").
+- A byte order mark at the start of a file is ignored.
+- `report` has a section "Files and icons used", and its contrast table has a header for the last column.
+- A bad `tenantId` is explained in a sentence, and a missing folder says "was not found" and exits with 2.
+- `validate --stage b` prints a note that the platform has stage B switched off.

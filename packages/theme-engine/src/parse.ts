@@ -60,7 +60,9 @@ function readJson(
   problems: Problem[],
 ): { json: unknown; text: string } | undefined {
   const raw = files[file]
-  const text = raw instanceof Uint8Array ? new TextDecoder().decode(raw) : raw
+  const decoded = raw instanceof Uint8Array ? new TextDecoder().decode(raw) : raw
+  // A byte order mark (some editors and Windows PowerShell add one) is not part of the JSON.
+  const text = decoded?.replace(/^\uFEFF/, '')
   if (text === undefined) {
     problems.push(problem('file-missing', { file }, { file }))
     return undefined
@@ -105,7 +107,9 @@ export function parseManifest(
       const reason =
         e.keyword === 'required'
           ? `${(e.params as { missingProperty: string }).missingProperty} is required`
-          : `${where || 'the manifest'} ${e.message}`
+          : where === 'tenantId' && e.keyword === 'pattern'
+            ? 'tenantId must be 3 to 40 characters: lower-case letters, digits and hyphens, starting and ending with a letter or digit'
+            : `${where || 'the manifest'} ${e.message}`
       problems.push(
         problem(
           'manifest-invalid',

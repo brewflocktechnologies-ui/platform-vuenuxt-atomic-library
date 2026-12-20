@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   checkHealth,
+  requestFailure,
   compile,
   compileToCss,
   publishAndVerify,
@@ -614,5 +615,27 @@ describe('publishing and checking in one step', () => {
     const s = await setup()
     const r = await run(s, 'ffffffffffffffff')
     expect(r).toMatchObject({ ok: false, stage: 'publish', failure: { code: 'artifact-missing' } })
+  })
+})
+
+describe('requestFailure', () => {
+  it('names a refused connection, even when the error has no message', () => {
+    expect(requestFailure(Object.assign(new Error(''), { code: 'ECONNREFUSED' }))).toContain(
+      'nothing is listening',
+    )
+    expect(requestFailure({ errors: [{ code: 'ECONNREFUSED' }], message: '' })).toContain(
+      'could not connect',
+    )
+  })
+
+  it('names an unknown host and a timeout', () => {
+    expect(requestFailure({ code: 'ENOTFOUND' })).toContain('host name was not found')
+    expect(requestFailure({ code: 'ETIMEDOUT' })).toContain('timed out')
+  })
+
+  it('keeps the message when there is one, and says so when there is nothing', () => {
+    expect(requestFailure(new Error('The reply was too large'))).toBe('The reply was too large')
+    expect(requestFailure({})).toBe('no reason was given')
+    expect(requestFailure({ code: 'EWEIRD' })).toBe('failed (EWEIRD)')
   })
 })

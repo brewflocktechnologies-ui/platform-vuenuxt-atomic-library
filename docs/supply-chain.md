@@ -25,5 +25,5 @@ An exception has a reason, a date and an owner. It expires: after the date the c
 
 - `vaul-vue` (a dependency of `@nuxt/ui`, used by the drawer) declares no licence and ships no licence file. It is listed as an exception with no reviewer. Someone who owns legal review needs to decide: ask the maintainers for a licence, or stop using the drawer.
 - `lightningcss` is MPL-2.0 and `caniuse-lite` is CC-BY-4.0. Both are on the allow list with a note. Confirm that is acceptable.
-- CodeQL needs GitHub code scanning to be available for the repository. If the job fails with a message about that, a repository admin has to enable it.
+- CodeQL runs on every pull request and on `main`. If the job fails with a message that code scanning is not available, a repository admin has to enable it.
 - A secret scan before a push needs `gitleaks` installed on the developer's machine. Without it the hook says so and CI scans anyway.
